@@ -115,7 +115,7 @@ idx += f"""
 <h2>From {n(T["industrial"])} industrial parcels to {n(call["parcels"])} calls</h2>
 {bays([("Industrial, warehouse or flex parcels", T["industrial"], "var(--other)", ""),
        (f'With at least {n(D["min_sf"])} SF', T["sized"], "var(--ink2)", ""),
-       ("Private owners, not owner-users", tg["parcels"], "var(--ink)", ""),
+       ("Private ownership, removed owner-users", tg["parcels"], "var(--ink)", ""),
        ("Top tier: score 60+, held 15+ years", top["parcels"], "var(--top)", ""),
        ("Call first: score 75+", call["parcels"], "var(--call)", "")], T["industrial"])}
 <p class="small muted">Taken out between the second and third rows: {n(T["owner_users"])} parcels whose owner uses the building ({n(T["corporate"])} of them large corporate users), {n(inst["parcels"])} owned by REITs, funds and other institutions ({msf(inst["sf"])}, still shown on the map), {n(T["gov"])} public, utility, rail, church or school owners, and {n(T["speedbay"])} Speed Bay already owns in Commerce City.</p>
