@@ -1,0 +1,46 @@
+pattern,owner,source
+PROLOGIS|\bDCT\b|DUKE REALTY|LIBERTY PROPERTY,Prologis (incl. DCT and Duke),Public reporting
+LINK LOGISTICS|\bLINK INDUSTRIAL|BLACKSTONE|\bBRE\b|\bBREIT\b,Link Logistics / Blackstone,Public reporting
+EASTGROUP,EastGroup Properties,Public reporting
+\bSTAG\b,STAG Industrial,Public reporting
+ARES INDUSTRIAL|\bAIREIT\b|BLACK CREEK|INDUSTRIAL PROPERTY TRUST|\bBCI IV\b,Ares Industrial REIT / Black Creek,Public reporting
+DERMODY,Dermody Properties,Public reporting
+\bHINES\b,Hines,Public reporting
+CLARION PARTNERS,Clarion Partners,Public reporting
+INVESCO,Invesco Real Estate,Public reporting
+PRINCIPAL (LIFE|REAL ESTATE),Principal Real Estate,Public reporting
+CENTERPOINT,CenterPoint Properties,Public reporting
+BRIDGE INDUSTRIAL,Bridge Industrial,Public reporting
+EXETER,EQT Exeter,Public reporting
+CROW HOLDINGS|TRAMMELL CROW,Crow Holdings / Trammell Crow,Public reporting
+PANATTONI,Panattoni,Public reporting
+NUVEEN|\bTIAA\b|TEACHERS INSURANCE,Nuveen / TIAA,Public reporting
+J\s?P\s?MORGAN|\bJPMREIT\b,J.P. Morgan,Public reporting
+STOCKBRIDGE,Stockbridge,Public reporting
+\bSEALY\b,Sealy Industrial,Public reporting
+BROOKFIELD,Brookfield,Public reporting
+CABOT INDUSTRIAL,Cabot Properties,Public reporting
+PLYMOUTH INDUSTRIAL,Plymouth Industrial REIT,Public reporting
+TERRENO|REXFORD|FIRST INDUSTRIAL,Other industrial REITs,Public reporting
+^LIT |^LIT$|^144 BULL CROSSING,LIT Industrial (Clarion Partners),"SOS principal office 2323 Victory Ave Ste 1500, Dallas, the LIT Industrial office (TDLR filings); earlier address tied to Clarion Partners"
+^CSHV\b|^SUN EMPIRE\b|^CROSSROADS COMMERCE PARK\b,Principal Real Estate Investors,"SOS principal offices 801 Grand Ave and 711 High St, Des Moines: Principal Financial Group (801 Grand is Principal RE Investors per ADV)"
+^NP STAFFORD\b|^NP [A-Z]+ (II|III|IV)?\s*LLC,NorthPoint Development,"SOS principal office 3315 N Oak Trafficway, Kansas City MO, NorthPoint Development HQ"
+^STARBOARD\b,Starboard Realty Partners,"Starboard Realty Partners (Newport Beach) bought the 1.3M SF former Sears DC at 18824 E Bromley Ln; SOS office 1301 Dove St, Newport Beach"
+^CATELLUS\b,Catellus Development (national developer),"SOS principal office Emeryville CA; national developer of Stapleton (Central Park) industrial"
+^PR-STOLTZ\b|^PR STOLTZ\b,Stoltz Real Estate Partners (with PGIM Real Estate),"Stoltz bought the 30-acre former Pepsi RiNo site for about $158M; SOS office Bala Cynwyd PA, Stoltz HQ"
+^PEORIA HM\b|^76 COMMERCE CENTER\b,Hyde Development / Mortenson Properties,"Peoria Business Center bought from Invesco for about $74M; 76 Commerce Center developer; SOS office 5201 Eden Ave, Edina MN (Hyde)"
+^PECOS I HOLDING\b,J.P. Morgan Global Alternatives,"Pecos Logistics Park, 5725 Pecos St, bought for over $300M in Dec 2021 by investors advised by J.P. Morgan Global Alternatives; SOS office 383 Madison Ave NY (JPMorgan)"
+^FR [A-Z0-9 ]+LLC$|^FR [A-Z0-9 ]+ PHASE,First Industrial Realty Trust,"SOS principal office 1 N Wacker Dr, Chicago, First Industrial HQ (FR Aurora Commerce Center, FR Massachusetts 7)"
+^DENALI PA\b|^QUANTUM 56\b,Hines,"Denali Logistics Park and Quantum 56 are Hines developments; SOS office 845 Texas Ave, Houston, Hines HQ"
+^BRC BIG CO\b,Brennan Investment Group,"Brennan bought 5050 Ironton St (CoStar); SOS office 10275 W Higgins Rd, Rosemont IL, Brennan HQ"
+^MAJESTIC\b,Majestic Realty (national developer),"Majestic Commercenter phases in Aurora; SOS office City of Industry CA, Majestic Realty HQ"
+^UNITED PROPERTIES\b|^AERO 70 OWNER\b,United Properties (Pohlad),"United Properties bought the 129-acre Aero 70 site in Oct 2024 (Mile High CRE); SOS office 250 Nicollet Mall, Minneapolis"
+^22100 E 26TH OWNER\b,ASB Real Estate Investments,"SOS principal office c/o ASB Capital Management, Bethesda MD"
+^74TH AVENUE CLAYTON STREET\b,PCCP / Stonemont Financial Group,"7450 Clayton St sold Aug 14 2026 for $117M from Link Logistics to Stonemont and PCCP (traded.co)"
+^ASCENT COMMERCE CENTER\b,Ambrose Property Group,"Ambrose bought Ascent Commerce Center for $61M (Bisnow); SOS office 8888 Keystone Crossing, Indianapolis, Ambrose HQ"
+^AF5\b,Adler Real Estate Partners,"Adler bought Valley Business Center, 700 W Mississippi Ave, with $21M JLL acquisition loan (JLL, July 2024); SOS office 800 Brickell Ave, Miami, Adler HQ"
+^PARK 70 BUILDING VENTURE\b,PGIM Real Estate (by SOS address),"SOS principal office 655 Broad St, Newark NJ, PGIM / Prudential HQ; not confirmed by a press report"
+^QUINTERO OWNER\b,KKR (by SOS address),"SOS principal office 30 Hudson Yards, New York, KKR HQ; KKR has bought several Denver industrial assets; not confirmed for this parcel"
+^CABOT IV\b,Cabot Properties,"Cabot value fund naming; Colorado BAA order names CABOT IV-CO1M05-M07 LLC at 3201 S Platte River Dr"
+^BECKNELL\b,Becknell Industrial (national developer),"Becknell Industrial, Indiana based national industrial developer"
+\bQRS \d+,W. P. Carey (CPA program),"QRS entities are W. P. Carey CPA program subsidiaries by naming convention; not web-verified"

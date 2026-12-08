@@ -1,0 +1,172 @@
+# Speed Bay small bay prospecting map: every threshold, list and weight lives here.
+# Concept prototype by Drew Drury. Not affiliated with or endorsed by Speed Bay Warehouse Solutions.
+
+as_of_date: "2026-12-08"          # years held are measured to this date
+
+counties: [Denver, Jefferson, Arapahoe, Adams, Douglas, Broomfield, Boulder]
+
+# Statewide composite parcel extract pulled by the Flock project (read only, never written).
+# Fields used: parcel_id, account, owner, owner2, ownerAdd, ownAddCty, ownAddStt, ownAddZip,
+# situsAdd, sitAddCty, landUseDsc, saleDate, salePrice, _lat, _lon.
+composite:
+  extract_dir: "/Users/DrewsLaptop/Documents/5_Professional/Flock/flock-landlord-map/data/raw/2026-12-04/parcels"
+  layer_url: "https://gis.colorado.gov/public/rest/services/Address_and_Parcel/Colorado_Public_Parcels/FeatureServer/0"
+  outline_simplify_deg: 0.00002   # about 2 m; keeps the GeoJSON small
+  outline_batch: 100
+
+sos_entities_file: "/Users/DrewsLaptop/Documents/5_Professional/Flock/flock-landlord-map/data/raw/2026-12-04/sos_entities.csv.gz"
+
+# ---------------------------------------------------------------- filter
+filter:
+  min_building_sf: 20000
+  max_building_sf: null           # no max
+
+# Building types that count as industrial, warehouse or flex, per county source.
+# Self storage (mini warehouse) and auto service garages are left out on purpose.
+industrial_types:
+  Denver:      # D_CLASS_CN on the parcel (parcel level)
+    - INDUSTRIAL-WAREHOUSE
+    - INDUSTRIAL-FACTORY
+    - INDUSTRIAL-FOOD PROCESSING
+    - INDUSTRIAL-SHIPPING TERMINAL
+    - WAREHOUSE W/MIXED USE
+    - INDUSTRIAL-PRINTING PLANT
+    - INDUSTRIAL-MEAT PACKING
+    - INDUSTRIAL-BRICK PLANT
+  marshall_swift:   # Adams bltasdesc and Douglas BUILT_AS (building level)
+    - Distribution Warehouse
+    - Mega Warehouse
+    - Storage Warehouse
+    - Transit Warehouse
+    - Cold Storage Warehouse
+    - Industrial Flex Mall Building
+    - Indust Lght Manufacturing
+    - Indust Heavy Manufacturing
+    - Light Industrial Shell Buildings
+    - Industrial Engineering & Research
+    - Light Commercial - Manufacturing Utility Bldg
+  Arapahoe:    # Bld_Style (parcel level, primary building)
+    styles:
+      - "Industrial, Flex Building"
+      - "Warehouse, Storage"
+      - "Warehouse, Distribution"
+      - "Warehouse, Mega"
+      - "Warehouse, Transit"
+      - "Industrial, Light Manufacturing"
+      - "Industrial, Heavy Manufacturing"
+      - "Industrial, Engineering & Research Building"
+      - "Industrial - Shell"
+    dor_codes_when_style_blank: ["2235", "3215", "3230"]
+  Jefferson:   # Impr Type regex (parcel level)
+    include_regex: "R&D/Flex|Manufacturing Warehouse|Storage Warehouse|Office/Warehouse|Industrial|Mega Warehouse|Warehouse/Condo|Cold Storage|Distribution|Light Commercial Storage|Multi Use Storage"
+    exclude_regex: "Mini"
+  Boulder:     # Buildings.csv (building level)
+    include_classes: ["2235", "3215", "3230"]
+    include_design_regex: "IND FLEX"
+    exclude_design_regex: "MINI WAREHOUSE|PARKING|RETAIL|SUPERMARKET|DISCOUNT|HOTEL|APTS|RESTAURANT"
+  Broomfield:  # Architectural Style regex (building level)
+    include_regex: "(?i)industrial|warehouse|flex|distribution|manufact"
+    exclude_regex: "(?i)mini"
+    multi_tenant_regex: "(?i)industrial multi"
+
+# ---------------------------------------------------------------- sales / hold start
+sales:
+  min_price_for_hold_start: 10000   # Douglas rule: ignore deeds under this when picking the hold start
+
+# ---------------------------------------------------------------- multi-tenant estimate
+multi_tenant:
+  min_county_units: 2
+  min_overture_unit_addresses: 3
+  footprint_agreement_tolerance: 0.25   # |footprint - county SF| / county SF within this = agree
+
+# ---------------------------------------------------------------- Overture
+overture:
+  release: "2026-11-18.0"
+  bbox: [-105.70, 39.12, -103.70, 40.27]    # xmin, ymin, xmax, ymax over the 7 counties
+  min_building_m2: 200
+
+# ---------------------------------------------------------------- owners
+owners:
+  institutions_file: inputs/institutional_owners.csv
+  institution_word_regex: "\\bREIT\\b|REAL ESTATE INCOME TRUST|\\bFUND\\b|\\bFUNDS\\b|PENSION|RETIREMENT SYSTEM|INSURANCE CO|LIFE INSURANCE|OPERATING PARTNERSHIP|\\bINS CO\\b|INSURANCE|\\bINDUSTRIAL REIT\\b"
+  excluded_regex: "CITY OF|COUNTY OF|CITY AND COUNTY|CITY & COUNTY|STATE OF|UNITED STATES|\\bUSA\\b|\\bUS POSTAL|POSTAL SERVICE|SCHOOL|DISTRICT|AUTHORITY|\\bRTD\\b|REGIONAL TRANSPORTATION|HOUSING AUTH|RAILROAD|RAILWAY|\\bRR\\b|UNION PACIFIC|BNSF|BURLINGTON NORTHERN|XCEL|PUBLIC SERVICE CO|UTILIT|WATER AND SANITATION|SANITATION|METRO WASTEWATER|CHURCH|PARISH|DIOCESE|ARCHDIOCESE|MINISTR|CONGREGATION|UNIVERSITY|COLLEGE|BOARD OF|REGENTS|DEPARTMENT OF|DEPT OF|AIRPORT|FIRE PROTECTION|\\bMETRO DIST|METROPOLITAN DISTRICT|\\bDIST\\b|JOINT DIST|SOUTHERN PACIFIC|PACIFIC TRANSPORTATION|IMPROVEMENT DISTRICT|DOWNTOWN DEVELOPMENT|URBAN RENEWAL"
+  # Operating companies confirmed at their property (Overture place or a web source): owner-users.
+  corporate_users_file: inputs/corporate_users.csv
+  # Same family or company under several names or mailings (evidence per line).
+  owner_aliases_file: inputs/owner_aliases.csv
+  # Names with these words are entities, never individuals (fixes e.g. "HIGHLAND SQUARE CENTER").
+  entity_words_regex: "\\b(CENTER|CENTRE|SQUARE|PLAZA|PARK|BUILDING|BLDG|VENTURE|VENTURES|JOINT|ASSOCIATES|PROPCO|OWNER|BORROWER|OPERATING|INDUSTRIAL|PARTNERSHIP|COMPLEX|COMPANY|CO|CORP|INC|LLC|LTD)\\b"
+  # Review flag only (never excludes): looks like an operating company, not a landlord.
+  operating_company_regex: "MANUFACTUR|\\bFOODS?\\b|BAKER|BAKING|BOTTLING|BEVERAGE|BREW|DISTRIBUT|TRUCKING|FREIGHT|TRANSPORT|CONSTRUCTION|CONCRETE|ELECTRIC|PLUMBING|MOTORS?\\b|\\bAUTO\\b|LUMBER|STEEL|METALS?\\b|PRINTING|GRAPHICS|PACKAGING|CHEMICAL|SCIENTIFIC|LIGHTING|TECHNOLOG|EQUIPMENT|MACHINE|TRACTOR|PAPER|PLASTIC|FURNITURE|DATACENTER|ENERGY|POWER\\b|SUPPLY|SUPPLIES|WHOLESALE|PHARMA|BIOLOGIC|SEMICONDUCTOR|AEROSPACE|RAYTHEON|LOCKHEED|STORAGE"
+  real_estate_word_regex: "PROPERT|REALTY|INVEST|HOLDING|\\bLAND\\b|DEVELOPMENT|ASSOCIATES|PARTNERS|\\bLP\\b|LLLP|TRUST|OWNER|BORROWER|VENTURE|ESTATE|CAPITAL|EQUITIES|LEASING|RENTAL|\\bPARK\\b|CENTER|CENTRE|PLAZA|SQUARE|BUILDING"
+  speed_bay_regex: "SPEED ?BAY|\\bSB COMMERCE CITY"
+  # Speed Bay's Park Industrial portfolio in Commerce City (JLL release, June 2026). Parcels at these
+  # situs addresses are flagged as Speed Bay owned and the recorded owner name is reported.
+  speed_bay_known_addresses:
+    - {street: "E 56TH AVE", from: 5690, to: 5710}
+    - {street: "E 56TH AVE", from: 6125, to: 6125}
+    - {street: "E 58TH AVE", from: 5750, to: 6100}
+    - {street: "E 58TH AVE", from: 6300, to: 6360}
+  speed_bay_known_city: "COMMERCE CITY"
+  entity_linking:
+    max_entities_per_agent: 25
+    max_entities_per_principal_address: 25
+    commercial_agent_patterns:
+      - "REGISTERED AGENT"
+      - "CORPORATION SERVICE|\\bCSC\\b|CT CORPORATION|NATIONAL REGISTERED|INCORP SERVICES|COGENCY|LEGALZOOM|NORTHWEST REGISTERED|UNITED STATES CORPORATION AGENTS|HARBOR COMPLIANCE|BUSINESS FILINGS|LEGALINC|ZENBUSINESS|VCORP|SPIEGEL|A REGISTERED AGENT"
+  # Owner-user test: the owner name shares a distinctive token with an Overture place inside the parcel.
+  owner_user_min_token_len: 4
+  owner_user_max_token_places: 40     # token must appear in at most this many metro place names
+  owner_user_ignore_place_regex: "(?i)business park|commerce cent|industrial|distribution cent|logistics cent|business cent|corporate cent|tech cent|office park|\\bpark\\b|\\bplaza\\b|\\bcenter\\b|\\bcentre\\b|\\bbuilding\\b"
+  owner_user_stopwords: [LLC, INC, CORP, LTD, LLLP, TRUST, TRUSTEE, PROPERTIES, PROPERTY, HOLDINGS, INVESTMENTS, INVESTMENT,
+    PARTNERS, PARTNERSHIP, GROUP, ENTERPRISES, VENTURES, CAPITAL, REALTY, MANAGEMENT, ASSOCIATES, COMPANY, DENVER,
+    COLORADO, AURORA, LAKEWOOD, ARVADA, GOLDEN, LITTLETON, ENGLEWOOD, CENTENNIAL, BOULDER, LONGMONT, BROOMFIELD,
+    COMMERCE, CITY, WESTMINSTER, THORNTON, NORTHGLENN, BRIGHTON, HENDERSON, CASTLE, ROCK, PARKER, LOUISVILLE,
+    LAFAYETTE, SUPERIOR, WHEAT, RIDGE, NORTH, SOUTH, EAST, WEST, CENTER, CENTRE, PARK, BUSINESS, INDUSTRIAL,
+    WAREHOUSE, SERVICES, SERVICE, SUPPLY, AMERICA, AMERICAN, NATIONAL, UNITED, FIRST, MOUNTAIN, ROCKY, FRONT,
+    RANGE, STREET, AVENUE, FAMILY, LIVING, REVOCABLE, ESTATE, THE, AND, OF, HOLDING, DEVELOPMENT, LAND, ASSETS,
+    INDUSTRIES, INTERNATIONAL, SOLUTIONS, SYSTEMS, PRODUCTS, COMPANIES, BUILDING, OFFICE, PLAZA, PLACE]
+
+# ---------------------------------------------------------------- Fit Score (0 to 100)
+fit_score:
+  years_held:            # max 30; lower bound inclusive
+    - {min: 30, points: 30}
+    - {min: 20, points: 24}
+    - {min: 15, points: 18}
+    - {min: 10, points: 10}
+  building_sf:           # max 20
+    - {min: 100000, points: 20}
+    - {min: 60000, points: 15}
+    - {min: 35000, points: 10}
+    - {min: 20000, points: 5}
+  owner_type:            # max 20
+    individual: 20
+    trust_estate: 20
+    private_entity: 10   # placeholder until Drew confirms
+    institution: 0
+  older_building:        # max 10; built before
+    - {before: 1990, points: 10}
+    - {before: 2005, points: 5}
+  out_of_state_owner: 10
+  multi_building_owner: {min_buildings: 2, points: 10}
+
+tiers:
+  top_tier_min_score: 60
+  top_tier_min_years_held: 15
+  call_first_min_score: 75
+  # Hold-unknown targets that would be top tier if held this many years.
+  hold_hint_min_years: 15
+  # Drew, 2026-12-08: those parcels form their own group "Hold unknown, worth a look". Not top tier,
+  # not call first; shown in every export with tier value hold_unknown_watch.
+  hold_unknown_watch:
+    enabled: true
+    tier_value: hold_unknown_watch
+    label: "Hold unknown, worth a look"
+    # a building newer than hold_hint_min_years cannot have been held that long: leave it out
+    require_built_before_cutoff: true
+
+outputs:
+  dir: outputs
+  geojson_target_mb: 8
+  top_owners_in_summary: 15
+  largest_owners_report: 25
