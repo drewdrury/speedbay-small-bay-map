@@ -34,6 +34,8 @@ input[type=search],select{width:100%;font:inherit;font-size:16px;padding:9px 10p
 .pt .bar{height:10px;border-radius:2px}.pt .bar i{background:var(--ink)}
 .legend{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;margin-top:6px}
 .place{font:600 12px Inter,sans-serif;color:var(--muted);white-space:nowrap;text-shadow:0 0 3px var(--bg),0 0 3px var(--bg);transform:translate(-50%,-50%);display:inline-block}
+.lm{font:600 11.5px Inter,sans-serif;color:var(--ink2);white-space:nowrap;text-shadow:0 0 3px var(--bg),0 0 3px var(--bg),0 0 2px var(--bg);transform:translate(-5px,-50%);display:inline-flex;align-items:center;gap:4px}.lm::before{content:"";width:7px;height:7px;border:1.5px solid var(--ink2);background:var(--bg);transform:rotate(45deg);flex:none}
+.sname{display:inline-block;font:500 11px Inter,sans-serif;color:var(--ink2);white-space:nowrap;text-shadow:0 0 3px var(--bg),0 0 3px var(--bg),0 0 2px var(--bg)}
 .shield{display:inline-block;font:700 10px Inter,sans-serif;color:#fff;background:#2c5aa0;border-radius:3px;padding:1px 4px}
 #load{position:absolute;inset:auto 12px 12px auto;z-index:600;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:6px 10px;font-size:13px}
 @media(max-width:820px){.wrap{grid-template-columns:1fr;grid-template-rows:62vh auto}.mapwrap{order:-1;height:62vh}aside{border-right:0;border-top:1px solid var(--line)}#map{height:62vh}}
@@ -96,6 +98,32 @@ function basemap(B,C){
   const labels=B.places.map(([n,la,lo,km])=>({km,m:L.marker([la,lo],{pane:"places",interactive:false,icon:L.divIcon({className:"",iconSize:[0,0],html:`<span class="place">${esc(n)}</span>`})})}));
   const show=()=>{const z=map.getZoom(),min=z>=13?0:z>=12?2:z>=11?8:z>=10?25:60;labels.forEach(l=>{const on=l.km>=min;if(on&&!map.hasLayer(l.m))l.m.addTo(map);else if(!on&&map.hasLayer(l.m))l.m.remove()})};
   map.on("zoomend",show);show();
+  B.roads.forEach(([n,c,p])=>{if(n&&!/^I- ?\d/.test(n))segs.push([n,p.map(q=>[q[1],q[0]]),12])});
+}
+const segs=[];let names;
+function labelStreets(){
+  if(!names){const pn=map.createPane("snames");pn.style.zIndex=440;pn.style.pointerEvents="none";names=L.layerGroup().addTo(map)}
+  names.clearLayers();const z=map.getZoom();if(z<12)return;
+  const b=map.getBounds().pad(-.04),best={};
+  for(const [n,ll,mz] of segs){if(z<mz)continue;for(let i=0;i+1<ll.length;i++){if(!b.contains(ll[i])||!b.contains(ll[i+1]))continue;
+    const p=map.latLngToContainerPoint(ll[i]),q=map.latLngToContainerPoint(ll[i+1]),d=p.distanceTo(q);if(d>60&&(!best[n]||d>best[n][0]))best[n]=[d,p,q]}}
+  const placed=[];Object.entries(best).sort((u,v)=>v[1][0]-u[1][0]).slice(0,90).forEach(([n,[d,p,q]])=>{const m=p.add(q).divideBy(2);if(placed.some(o=>o.distanceTo(m)<55))return;placed.push(m);
+    let a=Math.atan2(q.y-p.y,q.x-p.x)*180/Math.PI;if(a>90)a-=180;if(a<-90)a+=180;
+    L.marker(map.containerPointToLatLng(m),{pane:"snames",interactive:false,keyboard:false,icon:L.divIcon({className:"",iconSize:null,html:`<span class="sname" style="transform:translate(-50%,-50%) rotate(${a.toFixed(1)}deg)">${esc(n)}</span>`})}).addTo(names)});
+}
+function streetTiles(S){
+  const T=S.tile,have=new Set(S.tiles),got={},layer=L.layerGroup(),rr=L.canvas({pane:"roads"});
+  const draw=rows=>rows.forEach(([n,f])=>{const ll=[];let x=0,y=0;for(let i=0;i<f.length;i+=2){x+=f[i];y+=f[i+1];ll.push([y/1e5,x/1e5])}
+    L.polyline(ll,{renderer:rr,color:css("--street"),weight:1,interactive:false}).addTo(layer);if(n)segs.push([n,ll,15])});
+  const update=()=>{if(map.getZoom()<13){if(map.hasLayer(layer))layer.remove();return}if(!map.hasLayer(layer))layer.addTo(map);
+    const b=map.getBounds();for(let tx=Math.floor(b.getWest()/T);tx<=Math.floor(b.getEast()/T);tx++)for(let ty=Math.floor(b.getSouth()/T);ty<=Math.floor(b.getNorth()/T);ty++){
+      const k=tx+"_"+ty;if(!have.has(k)||got[k])continue;got[k]=1;fetch("streets/"+k+".json").then(r=>r.ok?r.json():[]).then(draw).then(labelStreets).catch(()=>{got[k]=0})}};
+  map.on("moveend",update);update();
+}
+function landmarks(LM){
+  const ms=LM.map(([lv,n,la,lo])=>({lv,m:L.marker([la,lo],{pane:"places",interactive:false,keyboard:false,icon:L.divIcon({className:"",iconSize:[0,0],html:`<span class="lm">${esc(n)}</span>`})})}));
+  const show=()=>{const z=map.getZoom();ms.forEach(o=>{const on=z>=(o.lv===1?10:12);if(on&&!map.hasLayer(o.m))o.m.addTo(map);else if(!on&&map.hasLayer(o.m))o.m.remove()})};
+  map.on("zoomend",show);show();
 }
 function lotsLayer(O){
   map.createPane("lots").style.zIndex=380;const rr=L.canvas({pane:"lots"});lots=L.layerGroup();
@@ -129,6 +157,7 @@ function show(r){
   <dt>Owner type</dt><dd>${esc(r.t==="sb"?"Speed Bay":r.oc)}${r.inst?` (${esc(r.inst)})`:""}</dd>
   <dt>Mailing</dt><dd>${esc(r.mc)}${r.ms?", "+esc(r.ms):""}${r.oos?" <span class='pill'>Out of state</span>":""}</dd>
   <dt>Building SF</dt><dd>${fmt(r.sf)} in ${fmt(r.b)} building${r.b===1?"":"s"}</dd>
+  ${r.av?`<dt>Assessor value</dt><dd>$${fmt(r.av)}</dd>`:""}
   <dt>Oldest built</dt><dd>${esc(r.yb??"Unknown")}</dd>
   <dt>Held</dt><dd>${r.yh!=null?esc(r.yh)+" years (since "+esc(r.hs)+")":"Unknown: no usable sale on record"}</dd>
   <dt>Multi-tenant</dt><dd>${r.mt?"Likely ("+esc(r.mtr)+")":"Not verified"}</dd>
@@ -145,10 +174,10 @@ let qt;document.getElementById("q").addEventListener("input",e=>{clearTimeout(qt
 (async()=>{
   const ld=document.getElementById("load");
   try{
-    const [d,b,c,o]=await Promise.all(["data.json","basemap.json","counties.geojson","outlines.json"].map(u=>fetch(u).then(r=>r.ok?r.json():null).catch(()=>null)));
+    const [d,b,c,o,si,lm]=await Promise.all(["data.json","basemap.json","counties.geojson","outlines.json","streets_index.json","landmarks.json"].map(u=>fetch(u).then(r=>r.ok?r.json():null).catch(()=>null)));
     if(!d)throw new Error("no data");D=d;
     document.getElementById("asof").textContent=`Industrial, warehouse and flex buildings of ${fmt(d.min_sf)} SF or more in 7 counties, public records as of ${d.asof}. Click any dot for the owner and score.`;
-    basemap(b,c);const rr=L.canvas({padding:.3});
+    basemap(b,c);if(si)streetTiles(si);if(lm)landmarks(lm);map.on("moveend",labelStreets);labelStreets();const rr=L.canvas({padding:.3});
     const order={other:0,inst:1,hold:2,top:3,sb:4,call:5};
     all=d.parcels.sort((a,b)=>order[a.t]-order[b.t]||(b.sf||0)-(a.sf||0));
     all.forEach(r=>{r.m=L.circleMarker([r.lat,r.lon],{renderer:rr,radius:rad(r)});r.m.on("click",()=>show(r));r.m.bindTooltip(()=>`${esc(r.o)}<br>${fmt(r.sf)} SF`,{direction:"top"})});

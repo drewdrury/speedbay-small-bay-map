@@ -9,7 +9,7 @@
 --ink2:light-dark(#3a3d40,#c9c7c2);--muted:light-dark(#62666a,#9a9894);--line:light-dark(#d8d5cd,#33363a);
 --call:#d9480f;--top:light-dark(#e0a100,#f2b705);--hold:light-dark(#2f6ea8,#5b9bd5);--other:light-dark(#8a8f95,#73787e);
 --inst:light-dark(#4a4f55,#a2a7ad);--sb:light-dark(#17191b,#eeece8);--act:light-dark(#1f5f99,#7ab3e6);
---road:light-dark(#d2cec4,#3a3d41);--hwy:light-dark(#b9b2a3,#55595e);--county:light-dark(#9c978c,#6a6e73)}
+--road:light-dark(#d2cec4,#3a3d41);--hwy:light-dark(#b9b2a3,#55595e);--county:light-dark(#9c978c,#6a6e73);--street:light-dark(#dedad2,#2c2f33)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;overflow-x:clip;font-feature-settings:"lnum","tnum"}

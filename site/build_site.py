@@ -17,8 +17,9 @@ DEST.mkdir(parents=True, exist_ok=True)
 subprocess.run([sys.executable, str(HERE / "build_data.py"), str(SRC), str(DEST)], check=True)
 for f in ["site.css", "map.html", "contribution.html"]:
     shutil.copy(HERE / f, DEST / f)
-for f in ["basemap.json", "counties.geojson"]:
+for f in ["basemap.json", "counties.geojson", "streets_index.json", "landmarks.json"]:
     shutil.copy(HERE / "assets" / f, DEST / f)
+shutil.copytree(HERE / "assets" / "streets", DEST / "streets", dirs_exist_ok=True)
 
 D = json.loads((DEST / "data.json").read_text())
 T, E = D["totals"], html.escape
@@ -31,6 +32,11 @@ def n(v):
 def msf(v):
     v = float(v or 0)
     return f"{v / 1e6:.1f}M SF" if v >= 1e6 else f"{v / 1e3:,.0f}K SF"
+
+
+def money(v):
+    v = float(v or 0)
+    return f"${v / 1e6:.1f}M" if v >= 1e6 else f"${v / 1e3:,.0f}K"
 
 
 def yrs(v):
@@ -72,6 +78,7 @@ TL = {"call": "Call first", "top": "Top tier", "hold": "Hold unknown", "other": 
 
 
 def owner_table(rows, cols):
+    cols = [c for c in cols if c[0] != "Assessor value" or any(r.get("val") for r in rows)]
     th = "".join(f'<th{" class=n" if c[2] else ""}>{c[0]}</th>' for c in cols)
     body = "".join("<tr>" + "".join(f'<td{" class=n" if c[2] else ""}>{c[1](r)}</td>' for c in cols) + "</tr>" for r in rows)
     return f'<div class="scroll"><table class="stack"><thead><tr>{th}</tr></thead><tbody>{body}</tbody></table></div>'
@@ -80,6 +87,7 @@ def owner_table(rows, cols):
 OWN = ("Owner", lambda r: f'<span class="dot d-{r["tier"]}"></span><b>{E(r["owner"])}</b>', False)
 BLD = ("Buildings", lambda r: n(r["b"]), True)
 SF = ("Building SF", lambda r: n(r["sf"]), True)
+VAL = ("Assessor value", lambda r: money(r["val"]) if r.get("val") else "", True)
 YRS = ("Years held", lambda r: yrs(r["yrs"]), True)
 OLD = ("Oldest built", lambda r: str(r["oldest"] or ""), True)
 SC = ("Best score", lambda r: str(r["score"] or ""), True)
@@ -144,16 +152,16 @@ idx += f"""
 <section class="band" style="background:var(--card);border-block:1px solid var(--line)"><div class="inner">
 <h2>Largest private LLC and partnership portfolios</h2>
 <p>Ranked by qualifying building SF in the seven counties, with related LLCs combined where they share an owner. These are the portfolios big enough to move the needle in one transaction.</p>
-{owner_table(D["private_top"], [OWN, BLD, SF, YRS, OLD, MAIL, TIER])}
+{owner_table(D["private_top"], [OWN, BLD, SF, VAL, YRS, OLD, MAIL, TIER])}
 </div></section>
 
 <section class="band"><div class="inner">
 <h2>DST and contribution prospects</h2>
 <p>Call first owners: Fit Score 75 or more and held at least 15 years. Long holds mean low basis, which is where deferring the tax is worth the most. <a href="contribution.html">How the two routes work</a>.</p>
-{owner_table(D["call_owners"], [OWN, BLD, SF, SC, YRS, OLD, MAIL])}
+{owner_table(D["call_owners"], [OWN, BLD, SF, VAL, SC, YRS, OLD, MAIL])}
 <h3>Worth a look: no usable sale on record</h3>
 <p class="small">These would be top tier if they have owned the building 15 years or more. Some counties publish no deed history, so the hold date is missing. The building is old enough, and a quick title check settles it.</p>
-{owner_table(D["hold_owners"], [OWN, BLD, SF, OLD, MAIL])}
+{owner_table(D["hold_owners"], [OWN, BLD, SF, VAL, OLD, MAIL])}
 </div></section>
 """
 idx += FOOT.format(asof=D["asof"])

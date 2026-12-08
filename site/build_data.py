@@ -17,6 +17,9 @@ SRC, DEST = Path(sys.argv[1]), Path(sys.argv[2])
 DEST.mkdir(parents=True, exist_ok=True)
 
 p = pd.read_csv(SRC / "parcels_all.csv", low_memory=False)
+for _c in ["actual_value", "assessed_value"]:
+    if _c not in p.columns:
+        p[_c] = float("nan")
 o = pd.read_csv(SRC / "owners_ranked.csv")
 s = json.loads((SRC / "summary.json").read_text())
 
@@ -51,7 +54,7 @@ for r in show.itertuples():
         "id": f"{r.county}|{r.parcel_id}", "c": r.county, "a": txt(r.situs).title(), "ci": txt(r.situs_city).title(),
         "o": txt(r.group_name) or txt(r.owner_name), "on": txt(r.owner_name), "oc": CLASS.get(r.owner_class, "Other"),
         "inst": txt(r.institution_name), "t": r.t, "s": nz(r.fit_score), "sf": nz(r.bldg_sf), "b": nz(r.bldg_count),
-        "yb": nz(r.year_built_oldest), "yh": nz(r.years_held, 1), "hu": bool(r.hold_unknown) if r.t != "sb" else False,
+        "yb": nz(r.year_built_oldest), "av": nz(r.actual_value), "asv": nz(r.assessed_value), "yh": nz(r.years_held, 1), "hu": bool(r.hold_unknown) if r.t != "sb" else False,
         "oos": bool(r.out_of_state), "mc": txt(r.mail_city).title(), "ms": txt(r.mail_state).upper(),
         "mt": txt(r.multi_tenant) == "likely", "mtr": txt(r.multi_tenant_reason), "rf": txt(r.review_flag),
         "osf": nz(r.owner_qualifying_sf), "ob": nz(r.owner_qualifying_buildings), "op": nz(r.owner_qualifying_parcels),
@@ -63,7 +66,7 @@ for r in show.itertuples():
 # owner rollups for tables (targets only, institutions out)
 tg = show[show.t.isin(["call", "top", "hold", "other"])]
 own = (tg.groupby(tg.group_name.fillna(tg.owner_name))
-       .agg(sf=("bldg_sf", "sum"), bldgs=("bldg_count", "sum"), parcels=("parcel_id", "count"), cls=("owner_class", "first"),
+       .agg(sf=("bldg_sf", "sum"), val=("actual_value", lambda x: x.sum(min_count=1)), bldgs=("bldg_count", "sum"), parcels=("parcel_id", "count"), cls=("owner_class", "first"),
             best=("fit_score", "max"), yrs=("years_held", "max"), oldest=("year_built_oldest", "min"),
             state=("mail_state", "first"), city=("mail_city", "first"),
             call=("t", lambda x: (x == "call").sum()), top=("t", lambda x: (x == "top").sum()),
@@ -74,7 +77,7 @@ own["best_tier"] = own.apply(lambda r: "call" if r.call else "top" if r.top else
 
 
 def orow(r):
-    return {"owner": r.owner, "cls": CLASS.get(r.cls, "Other"), "sf": nz(r.sf), "b": nz(r.bldgs), "p": nz(r.parcels),
+    return {"owner": r.owner, "cls": CLASS.get(r.cls, "Other"), "sf": nz(r.sf), "val": nz(r.val), "b": nz(r.bldgs), "p": nz(r.parcels),
             "score": nz(r.best), "yrs": nz(r.yrs, 1), "oldest": nz(r.oldest), "state": txt(r.state).upper(),
             "city": txt(r.city).title(), "tier": r.best_tier, "counties": r.counties,
             "call": nz(r.call), "top": nz(r.top), "hold": nz(r.hold)}
@@ -88,7 +91,7 @@ holdo = own[own.best_tier == "hold"].sort_values("sf", ascending=False).head(10)
 
 def agg(mask):
     d = show[mask]
-    return {"parcels": int(len(d)), "buildings": nz(d.bldg_count.sum()), "sf": nz(d.bldg_sf.sum()),
+    return {"parcels": int(len(d)), "buildings": nz(d.bldg_count.sum()), "sf": nz(d.bldg_sf.sum()), "val": nz(d.actual_value.sum(min_count=1)),
             "owners": int(d.group_name.fillna(d.owner_name).nunique())}
 
 
