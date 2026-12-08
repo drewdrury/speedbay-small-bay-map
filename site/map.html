@@ -157,7 +157,8 @@ function show(r){
   <dt>Owner type</dt><dd>${esc(r.t==="sb"?"Speed Bay":r.oc)}${r.inst?` (${esc(r.inst)})`:""}</dd>
   <dt>Mailing</dt><dd>${esc(r.mc)}${r.ms?", "+esc(r.ms):""}${r.oos?" <span class='pill'>Out of state</span>":""}</dd>
   <dt>Building SF</dt><dd>${fmt(r.sf)} in ${fmt(r.b)} building${r.b===1?"":"s"}</dd>
-  ${r.av?`<dt>Assessor value</dt><dd>$${fmt(r.av)}</dd>`:""}
+  ${r.av?`<dt>Actual value (assessor)</dt><dd>$${fmt(r.av)}</dd>`:""}
+  ${r.asv?`<dt>Assessed value</dt><dd>$${fmt(r.asv)}</dd>`:""}
   <dt>Oldest built</dt><dd>${esc(r.yb??"Unknown")}</dd>
   <dt>Held</dt><dd>${r.yh!=null?esc(r.yh)+" years (since "+esc(r.hs)+")":"Unknown: no usable sale on record"}</dd>
   <dt>Multi-tenant</dt><dd>${r.mt?"Likely ("+esc(r.mtr)+")":"Not verified"}</dd>

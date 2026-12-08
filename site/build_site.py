@@ -78,7 +78,7 @@ TL = {"call": "Call first", "top": "Top tier", "hold": "Hold unknown", "other": 
 
 
 def owner_table(rows, cols):
-    cols = [c for c in cols if c[0] != "Assessor value" or any(r.get("val") for r in rows)]
+    cols = [c for c in cols if c[0] != "Actual value" or any(r.get("val") for r in rows)]
     th = "".join(f'<th{" class=n" if c[2] else ""}>{c[0]}</th>' for c in cols)
     body = "".join("<tr>" + "".join(f'<td{" class=n" if c[2] else ""}>{c[1](r)}</td>' for c in cols) + "</tr>" for r in rows)
     return f'<div class="scroll"><table class="stack"><thead><tr>{th}</tr></thead><tbody>{body}</tbody></table></div>'
@@ -87,7 +87,7 @@ def owner_table(rows, cols):
 OWN = ("Owner", lambda r: f'<span class="dot d-{r["tier"]}"></span><b>{E(r["owner"])}</b>', False)
 BLD = ("Buildings", lambda r: n(r["b"]), True)
 SF = ("Building SF", lambda r: n(r["sf"]), True)
-VAL = ("Assessor value", lambda r: money(r["val"]) if r.get("val") else "", True)
+VAL = ("Actual value", lambda r: money(r["val"]) if r.get("val") else "", True)
 YRS = ("Years held", lambda r: yrs(r["yrs"]), True)
 OLD = ("Oldest built", lambda r: str(r["oldest"] or ""), True)
 SC = ("Best score", lambda r: str(r["score"] or ""), True)
@@ -220,6 +220,7 @@ meth += f"""
 <li>The statewide parcel layer was loaded in April 2026, so recent sales may show the prior owner. Speed Bay's own purchase is one example.</li>
 <li>Building SF is measured differently by county: Arapahoe is heated area of the main building, Jefferson is total gross area from 2025, Boulder is finished area.</li>
 <li>Owner-user and institution screens use names, addresses and business listings. A name can slip through either way, so the review flag marks owners that look like operating companies for a manual check before outreach.</li>
+<li>Values are the assessor's actual (market) value for tax year 2026: county files for Denver, Adams, Douglas and Boulder, and the statewide parcel layer for Arapahoe, Jefferson and Broomfield. Actual value is set by mass appraisal, so it can sit well below a sale price. Assessed value (about 25% of actual for commercial property) is shown on the map only where the county publishes it.</li>
 <li>Owner names are shown as recorded in public records. Contact details are not included.</li>
 </ul>
 <p class="small muted">Code: <a href="https://github.com/drewdrury/speedbay-small-bay-map">github.com/drewdrury/speedbay-small-bay-map</a>.</p>
