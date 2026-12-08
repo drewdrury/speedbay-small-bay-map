@@ -13,7 +13,7 @@
 .stackbar i{display:flex;align-items:center;padding:0 10px;font-style:normal;font-weight:600;font-size:13.5px;white-space:nowrap;overflow:hidden}
 .keep{background:var(--ink);color:var(--bg)}.tax{background:var(--call);color:#fff}.work{background:var(--top);color:#17191b}
 .big{font-family:Archivo,Inter,sans-serif;font-size:clamp(30px,4vw,46px);font-weight:800;letter-spacing:-.03em;line-height:1}
-.taxrows{font-size:14px;margin-top:8px}.taxrows td{padding:5px 8px}
+.taxrows{font-size:14px;margin-top:8px}.taxrows td{padding:5px 8px}.taxrows tr.tot td{font-weight:700;border-top:2px solid var(--ink)}
 .flow{display:grid;gap:22px;margin-top:14px}
 .lanecard{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
 .lanecard h3{margin:0 0 2px}
@@ -36,7 +36,7 @@
 <section class="band"><div class="inner">
 <h1>A long-time owner can trade a building for REIT units and pay no tax today</h1>
 <p class="lede">The owners at the top of this list bought decades ago and have little tax basis left, so a cash sale hands a large share of the price to taxes. A contribution into an operating partnership, directly or by way of a DST, keeps the full value invested. The calculator below shows the difference for a building like the ones on the map.</p>
-<p class="note small">Assumes a Speed Bay non-traded REIT with an operating partnership that accepts property contributions and runs a DST program. I've heard such a vehicle is planned, but nothing public confirms it, so treat the structure as an assumption to verify.</p>
+<p class="note small">Illustrative only, based on market DST and UPREIT structures today: a non-traded REIT whose operating partnership accepts property contributions and runs a DST program. Terms vary by sponsor and should be confirmed.</p>
 
 <div class="calc">
   <form class="card" id="f" autocomplete="off">
@@ -62,7 +62,7 @@
    <div class="step"><b>Agree on value</b>Speed Bay underwrites the building and the owner agrees on a price, just as in a sale.</div>
    <div class="step taxfree"><b>Contribute</b>The owner contributes the building to the OP. No sale, so no tax today.</div>
    <div class="step taxfree"><b>Receive OP units</b>Units equal to the agreed value, priced at the REIT's share value.</div>
-   <div class="step taxfree"><b>Collect income</b>Distributions on the units, usually monthly or quarterly. No tenants or roofs to manage.</div>
+   <div class="step taxfree"><b>Collect income</b>Distributions on the units, usually monthly or quarterly. No tenants, structural work or roofs to manage.</div>
    <div class="step taxed"><b>Redeem if needed</b>Units can be redeemed for cash or REIT shares, a little at a time. Each redemption is taxable.</div>
    <div class="step taxfree"><b>Pass to heirs</b>Under current law, heirs get a stepped-up basis, which generally erases the deferred gain.</div>
   </div></div>
@@ -76,7 +76,7 @@
    <div class="step taxfree"><b>Pass to heirs</b>The same step-up in basis applies to the units.</div>
   </div></div>
 </div>
-<p class="join">The OP-unit swap in Route B happens at the sponsor's choice, not the investor's, and the J.P. Morgan Real Estate Income Trust's new DST program works this way: its operating partnership holds an option to buy the DST interests back for OP units or cash.</p>
+<p class="join">The OP-unit swap in Route B happens at the sponsor's choice, not the investor's. That is how market DST structures work today: the sponsor's operating partnership typically holds an option to buy the DST interests back for OP units or cash, so an owner who needs a guaranteed path into OP units should confirm it in writing.</p>
 </div></section>
 
 <section class="band"><div class="inner grid">
@@ -94,8 +94,8 @@
 </div></section>
 </main>
 <footer class="band"><div class="inner">
-<p>Sources: 26 U.S.C. 721 and 1031; IRS Revenue Ruling 2004-86 (DSTs as replacement property); IRS Topic 559 (net investment income tax, 3.8%); Bradford Tax Institute, 2026 capital gains rates (20% top rate; 25% on unrecaptured Section 1250 gain); NerdWallet, Colorado income tax rate (4.4% for tax year 2025); Crowe, "REIT DST 1031/721 exchanges"; J.P. Morgan Real Estate Income Trust, Form 8-K on its DST program (signed December 8, 2026). Read December 2026.</p>
-<p>A general illustration, not tax, legal or investment advice. Each owner should review this with their own advisors. Concept prototype by Drew Drury, built from public information. Not affiliated with or endorsed by Speed Bay Warehouse Solutions or J.P. Morgan.</p>
+<p>Sources: 26 U.S.C. 721 and 1031; IRS Revenue Ruling 2004-86 (DSTs as replacement property); IRS Topic 559 (net investment income tax, 3.8%); Bradford Tax Institute, 2026 capital gains rates (20% top rate; 25% on unrecaptured Section 1250 gain); NerdWallet, Colorado income tax rate (4.4% for tax year 2025); Crowe, "REIT DST 1031/721 exchanges". Read December 2026.</p>
+<p>A general illustration, not tax, legal or investment advice. Each owner should review this with their own advisors. Concept prototype by Drew Drury, built from public information. Not affiliated with or endorsed by Speed Bay Warehouse Solutions.</p>
 </div></footer>
 <script>
 {
@@ -109,6 +109,7 @@ function run(){
   const rec=Math.min(dep,gain),rest=gain-rec;
   const t={rec:rec*R.rec,cg:rest*R.cg,niit:gain*R.niit,co:gain*R.co};const tax=t.rec+t.cg+t.niit+t.co,keep=value-tax;
   const pct=v=>value>0?Math.max(0,v/value*100):0;
+  const gp=v=>gain>0?(v/gain*100).toFixed(1):"0.0";
   document.getElementById("res").innerHTML=`
   <div class="lane"><h3>Sell for cash</h3><div class="stackbar"><i class="keep" style="width:${pct(keep)}%">${usd(keep)} kept</i><i class="tax" style="width:${pct(tax)}%">${usd(tax)} tax</i></div></div>
   <div class="lane"><h3>Contribute for OP units, or 1031 into the DST</h3><div class="stackbar"><i class="work" style="width:100%">${usd(value)} still invested, tax deferred</i></div></div>
@@ -120,7 +121,9 @@ function run(){
    <tr><td>25% on depreciation taken</td><td class="n">${usd(t.rec)}</td></tr>
    <tr><td>20% federal capital gains</td><td class="n">${usd(t.cg)}</td></tr>
    <tr><td>3.8% net investment income tax</td><td class="n">${usd(t.niit)}</td></tr>
-   <tr><td>4.4% Colorado income tax</td><td class="n">${usd(t.co)}</td></tr></tbody></table>`;
+   <tr><td>4.4% Colorado income tax</td><td class="n">${usd(t.co)}</td></tr>
+   <tr class="tot"><td>Total tax on a sale (${gp(tax)}% of the gain)</td><td class="n">${usd(tax)}</td></tr>
+   <tr class="tot"><td>Net profit after tax (${gp(gain-tax)}% of the gain)</td><td class="n">${usd(gain-tax)}</td></tr></tbody></table>`;
   try{localStorage.setItem("sb-calc",JSON.stringify({price,year,value,land:land*100}))}catch(e){}
 }
 try{const s=JSON.parse(localStorage.getItem("sb-calc")||"null");if(s)for(const k of ["price","year","value","land"])document.getElementById(k).value=k==="year"||k==="land"?s[k]:Math.round(s[k]).toLocaleString("en-US")}catch(e){}
