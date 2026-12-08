@@ -16,22 +16,24 @@ rows = "".join(f"<tr><td><b>{E(o['owner'])}</b></td><td class=n>{o['b']}</td><td
 def tile(label, t, cls):
     return f'<div class="tile {cls}"><div class=l>{label}</div><div class=big>{n(t["parcels"])}</div><div class=s>parcels, {n(t["owners"])} owners<br>{msf(t["sf"])}, {usd(t["val"])}</div></div>'
 html = f"""<!DOCTYPE html><html lang=en><head><meta charset=utf-8><title>Denver Metro Small Bay Landscape: summary</title>
-<style>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"><style>
 @page{{size:Letter;margin:0.45in}}
-body{{font:10.3px/1.42 Inter,Arial,sans-serif;color:#17191b;margin:0}}
-h1{{font:800 22px/1.1 Archivo,Arial,sans-serif;margin:0 0 3px}}h2{{font:700 12.5px Archivo,Arial,sans-serif;margin:12px 0 4px;text-transform:uppercase;letter-spacing:.04em;border-bottom:2px solid #17191b;padding-bottom:2px}}
-.sub{{color:#62666a;margin:0 0 8px}}p{{margin:0 0 5px}}ul{{margin:0;padding-left:15px}}li{{margin:0 0 3px}}
-.tiles{{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:8px 0 2px}}
-.tile{{border:1px solid #d8d5cd;border-top:5px solid #8a8f95;padding:6px 8px;background:#fbfaf7}}.tile .l{{font-weight:700}}.tile .big{{font:800 20px Archivo,Arial,sans-serif}}.tile .s{{color:#3a3d40}}
-.t1{{border-top-color:#17191b}}.t2{{border-top-color:#e0a100}}.t3{{border-top-color:#d9480f}}.t4{{border-top-color:#2f6ea8}}
-table{{width:100%;border-collapse:collapse}}td,th{{padding:3px 5px;border-bottom:1px solid #d8d5cd;text-align:left}}th{{font-size:9.5px;color:#62666a}}.n{{text-align:right}}
-.cols{{display:grid;grid-template-columns:1fr 1fr;gap:18px}}
-.foot{{margin-top:10px;color:#62666a;font-size:8.8px}}
+body{{font:10.2px/1.45 Inter,Helvetica,Arial,sans-serif;color:#14263b;margin:0}}
+.eyebrow{{font:600 8.5px Inter,sans-serif;text-transform:uppercase;letter-spacing:.2em;color:#2958a1;margin:0 0 5px}}
+h1{{font:400 28px/1.08 "Source Serif 4",Georgia,serif;letter-spacing:-.012em;color:#082442;margin:0 0 6px}}
+h2{{font:600 8.5px Inter,sans-serif;margin:14px 0 6px;text-transform:uppercase;letter-spacing:.2em;color:#082442;border-bottom:1px solid #082442;padding-bottom:4px}}
+.sub{{color:#6a7a8c;margin:0 0 8px}}p{{margin:0 0 5px}}ul{{margin:0;padding-left:14px}}li{{margin:0 0 3px}}b{{color:#082442}}
+.tiles{{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:10px 0 2px;background:#082442;color:rgb(255 255 255/.78)}}
+.tile{{padding:10px 12px;border-left:1px solid rgb(255 255 255/.14)}}.tile:first-child{{border-left:0}}
+.tile .l{{font:600 7.5px Inter,sans-serif;text-transform:uppercase;letter-spacing:.16em;color:#70a6d9}}.tile .big{{font:400 26px/1.1 "Source Serif 4",Georgia,serif;color:#fff;margin:3px 0}}.tile .s{{font-size:9.3px}}
+table{{width:100%;border-collapse:collapse}}td,th{{padding:3.5px 5px;border-bottom:1px solid #d3d7dd;text-align:left}}th{{font:600 7.5px Inter,sans-serif;text-transform:uppercase;letter-spacing:.12em;color:#6a7a8c}}.n{{text-align:right}}
+.cols{{display:grid;grid-template-columns:1fr 1fr;gap:20px}}
+.foot{{margin-top:12px;color:#6a7a8c;font-size:8.6px;border-top:1px solid #d3d7dd;padding-top:6px}}
 </style></head><body>
-<h1>Denver Metro Small Bay Landscape</h1>
+<p class=eyebrow>Small bay industrial prospects</p>\n<h1>Denver Metro Small Bay Landscape</h1>
 <p class=sub>A prospecting tool for small bay industrial owners who could sell or contribute their buildings through a DST or UPREIT structure. Concept prototype by Drew Drury, built from public records, December 2026.</p>
 <p>Every industrial, warehouse and flex parcel with at least {n(d["min_sf"])} SF of building across the seven metro counties (Denver, Jefferson, Arapahoe, Adams, Douglas, Broomfield, Boulder). Owner-users, government, institutions and Speed Bay's own buildings are set aside, and each remaining building gets a 100-point Fit Score for how likely its owner is to want a tax-deferred exit.</p>
-<div class=tiles>{tile("Private targets", T["targets"], "t1")}{tile("Top tier", T["top"], "t2")}{tile("Call first", T["call"], "t3")}{tile("Hold unknown, worth a look", T["hold"], "t4")}</div>
+<div class=tiles>{tile("Private targets", T["targets"], "t1")}{tile("Top tier", T["top"], "t2")}{tile("Call first", T["call"], "t3")}{tile("Hold unknown", T["hold"], "t4")}</div>
 <p class=sub style="margin-top:4px">From {n(T["sized"])} parcels of {n(d["min_sf"])}+ SF. Values are assessor actual (market) value for tax year 2026. Top tier includes call first.</p>
 <h2>Largest private owners in the top groups</h2>
 <table><thead><tr><th>Owner</th><th class=n>Bldgs</th><th class=n>Building SF</th><th class=n>Actual value</th><th class=n>Yrs held</th><th>Mailing</th><th>Group</th></tr></thead><tbody>{rows}</tbody></table>

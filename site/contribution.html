@@ -2,38 +2,39 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>DST and contribution path</title>
 <meta name="claude:search" content="Explainer and calculator showing how a long-time owner of an industrial building could move into a REIT operating partnership without paying tax today, either by contributing the building for OP units under Section 721 or by selling into a DST through a 1031 exchange. Change the purchase price, year and value to compare an outright sale with a contribution. A tax-deferral explainer like a broker's one-page handout.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css">
 <style>
 .calc{display:grid;gap:22px;grid-template-columns:minmax(0,300px) minmax(0,1fr);align-items:start;margin-top:18px}
 .calc label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin:10px 0 4px}
-.calc input{width:100%;font:inherit;font-size:16px;padding:9px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);min-height:44px}
+.calc input{width:100%;font:inherit;font-size:16px;padding:9px 10px;border:1px solid var(--line);border-radius:3px;background:var(--bg);color:var(--ink);min-height:44px}
 .res .lane{margin:0 0 18px}.res .lane h3{margin:0 0 6px;font-size:16px}
-.stackbar{display:flex;height:54px;border-radius:4px;overflow:hidden;border:1px solid var(--line)}
+.stackbar{display:flex;height:54px;border-radius:2px;overflow:hidden;border:1px solid var(--line)}
 .stackbar i{display:flex;align-items:center;padding:0 10px;font-style:normal;font-weight:600;font-size:13.5px;white-space:nowrap;overflow:hidden}
-.keep{background:var(--ink);color:var(--bg)}.tax{background:var(--call);color:#fff}.work{background:var(--top);color:#17191b}
-.big{font-family:Archivo,Inter,sans-serif;font-size:clamp(30px,4vw,46px);font-weight:800;letter-spacing:-.03em;line-height:1}
+.keep{background:var(--ink);color:#fff}.tax{background:#c2a469;color:var(--ink)}.work{background:var(--top);color:#fff}
+.big{font-family:"Source Serif 4",Georgia,serif;font-weight:400;font-size:clamp(34px,4.4vw,52px);letter-spacing:-.012em;color:var(--ink);line-height:1}
 .taxrows{font-size:14px;margin-top:8px}.taxrows td{padding:5px 8px}.taxrows tr.tot td{font-weight:700;border-top:2px solid var(--ink)}
 .flow{display:grid;gap:22px;margin-top:14px}
-.lanecard{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.lanecard{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:16px 18px}
 .lanecard h3{margin:0 0 2px}
 .steps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;margin-top:14px;counter-reset:s}
 .step{position:relative;padding:40px 12px 0 0;font-size:14px}
-.step::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:700 14px Archivo,Inter,sans-serif;background:var(--ink);color:var(--bg);z-index:1}
-.step::after{content:"";position:absolute;left:30px;right:0;top:14px;height:2px;background:repeating-linear-gradient(90deg,var(--ink) 0 8px,transparent 8px 14px)}
+.step::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:500 14px Inter,sans-serif;background:var(--ink);color:var(--bg);z-index:1}
+.step::after{content:"";position:absolute;left:30px;right:0;top:14px;height:2px;background:var(--line)}
 .step:last-child::after{display:none}
 .step b{display:block;font-size:14.5px;margin-bottom:2px}
-.step.taxfree::before{background:var(--top);color:#17191b}.step.taxed::before{background:var(--call);color:#fff}
+.step.taxfree::before{background:var(--top);color:#fff}.step.taxed::before{background:#c2a469;color:var(--ink)}
 .join{font-size:14px;color:var(--ink2);margin-top:10px}
 .key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--muted);margin-top:8px}
 .key span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px;background:var(--ink)}
-.key .k2::before{background:var(--top)}.key .k3::before{background:var(--call)}
+.key .k2::before{background:var(--top)}.key .k3::before{background:#c2a469}
 @media(max-width:860px){.calc{grid-template-columns:1fr}.steps{grid-template-columns:1fr;gap:14px}.step{padding:0 0 0 44px}.step::after{left:14px;right:auto;top:32px;bottom:-14px;width:2px;height:auto;background:repeating-linear-gradient(180deg,var(--ink) 0 6px,transparent 6px 11px)}}
 </style></head><body>
 <nav class="nav"><span class="brand">Small bay prospects, Denver metro</span><a href="index.html">Overview</a><a href="map.html">Map</a><a href="contribution.html" aria-current="page">DST and contribution path</a><a href="methodology.html">Methodology</a></nav>
 <div class="stripe"></div>
 <main>
 <section class="band"><div class="inner">
+<p class="eyebrow">DST and UPREIT contributions</p>
 <h1>A long-time owner can trade a building for REIT units and pay no tax today</h1>
 <p class="lede">The owners at the top of this list bought decades ago and have little tax basis left, so a cash sale hands a large share of the price to taxes. A contribution into an operating partnership, directly or by way of a DST, keeps the full value invested. The calculator below shows the difference for a building like the ones on the map.</p>
 <p class="note small">Illustrative only, based on market DST and UPREIT structures today: a non-traded REIT whose operating partnership accepts property contributions and runs a DST program. Terms vary by sponsor and should be confirmed.</p>
@@ -53,7 +54,7 @@
 <p class="small muted">Tax figures use top rates: 20% federal long-term capital gains, 25% on depreciation taken (unrecaptured Section 1250 gain), 3.8% net investment income tax and Colorado's 4.4% flat income tax (the 2025 rate). Depreciation is straight-line over 39 years on the building share of the price. Selling costs, mortgage payoff, state credits and each owner's own bracket are left out. This is a simplified illustration, not tax advice.</p>
 </div></section>
 
-<section class="band" style="background:var(--card);border-block:1px solid var(--line)"><div class="inner">
+<section class="band alt"><div class="inner">
 <h2>Two ways in, one place to end up</h2>
 <p>Either route ends with the owner holding operating partnership (OP) units in the REIT, with the gain still deferred. Route A suits an owner whose building Speed Bay wants to own. Route B lets an owner sell any building and still get in.</p>
 <div class="flow">

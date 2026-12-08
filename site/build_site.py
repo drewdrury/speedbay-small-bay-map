@@ -47,7 +47,7 @@ HEAD = """<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title>
 <meta name="claude:search" content="{search}">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css"></head><body>
 <nav class="nav"><span class="brand">Small bay prospects, Denver metro</span>{nav}</nav><div class="stripe"></div><main>
 """
@@ -108,6 +108,7 @@ maxc = max(c["sf"] for c in D["by_county"])
 vint_order = ["Before 1970", "1970s", "1980s", "1990 to 2004", "2005 or later", "Unknown"]
 idx += f"""
 <section class="band"><div class="inner">
+<p class="eyebrow">Small bay industrial prospects</p>
 <h1>Denver Metro Small Bay Landscape</h1>
 <p class="lede">I screened every industrial, warehouse and flex building of {n(D["min_sf"])} SF or more in the seven metro counties, took out owner-users, public owners and institutions, and scored what was left on how likely each owner is to sell or contribute the building into a Speed Bay vehicle. {n(top["parcels"])} parcels make the top tier, and {n(call["parcels"])} of those are call first.</p>
 <div class="figs">
@@ -119,7 +120,7 @@ idx += f"""
 <p><a class="btn" href="map.html">Open the map</a> <a class="btn sec" href="contribution.html">See the DST and contribution path</a></p>
 </div></section>
 
-<section class="band" style="background:var(--card);border-block:1px solid var(--line)"><div class="inner">
+<section class="band alt"><div class="inner">
 <h2>From {n(T["industrial"])} industrial parcels to {n(call["parcels"])} calls</h2>
 {bays([("Industrial, warehouse or flex parcels", T["industrial"], "var(--other)", ""),
        (f'With at least {n(D["min_sf"])} SF', T["sized"], "var(--ink2)", ""),
@@ -149,7 +150,7 @@ idx += f"""
 </tbody></table></div>
 </div></section>
 
-<section class="band" style="background:var(--card);border-block:1px solid var(--line)"><div class="inner">
+<section class="band alt"><div class="inner">
 <h2>Largest private LLC and partnership portfolios</h2>
 <p>Ranked by qualifying building SF in the seven counties, with related LLCs combined where they share an owner. These are the portfolios big enough to move the needle in one transaction.</p>
 {owner_table(D["private_top"], [OWN, BLD, SF, VAL, YRS, OLD, MAIL, TIER])}
@@ -174,6 +175,7 @@ meth = head("Small bay methodology",
             "methodology.html")
 meth += f"""
 <section class="band"><div class="inner narrow">
+<p class="eyebrow">Methodology</p>
 <h1>How the list was built</h1>
 <p class="lede">Public records only, run as one Python script that anyone can rerun. Every threshold and weight below sits in one configuration file.</p>
 
