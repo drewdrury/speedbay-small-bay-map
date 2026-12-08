@@ -114,7 +114,7 @@ idx += f"""
 <section class="band" style="background:var(--card);border-block:1px solid var(--line)"><div class="inner">
 <h2>From {n(T["industrial"])} industrial parcels to {n(call["parcels"])} calls</h2>
 {bays([("Industrial, warehouse or flex parcels", T["industrial"], "var(--other)", ""),
-       (f'With {n(D["min_sf"])} SF or more of buildings', T["sized"], "var(--ink2)", ""),
+       (f'With at least {n(D["min_sf"])} SF', T["sized"], "var(--ink2)", ""),
        ("Private owners, not owner-users", tg["parcels"], "var(--ink)", ""),
        ("Top tier: score 60+, held 15+ years", top["parcels"], "var(--top)", ""),
        ("Call first: score 75+", call["parcels"], "var(--call)", "")], T["industrial"])}
