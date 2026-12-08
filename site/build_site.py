@@ -100,7 +100,7 @@ maxc = max(c["sf"] for c in D["by_county"])
 vint_order = ["Before 1970", "1970s", "1980s", "1990 to 2004", "2005 or later", "Unknown"]
 idx += f"""
 <section class="band"><div class="inner">
-<h1>{n(call["owners"])} long-time owners are the place to start on {msf(tg["sf"]).replace(" SF", "")} square feet of Denver small bay industrial</h1>
+<h1>Denver Metro Small Bay Landscape</h1>
 <p class="lede">I screened every industrial, warehouse and flex building of {n(D["min_sf"])} SF or more in the seven metro counties, took out owner-users, public owners and institutions, and scored what was left on how likely each owner is to sell or contribute the building into a Speed Bay vehicle. {n(top["parcels"])} parcels make the top tier, and {n(call["parcels"])} of those are call first.</p>
 <div class="figs">
  <div class="fig"><b>{n(tg["parcels"])}</b><span>target parcels, {msf(tg["sf"])} held by {n(tg["owners"])} private owners</span></div>
