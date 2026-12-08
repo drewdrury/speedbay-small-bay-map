@@ -4,6 +4,7 @@
   owner_users_excluded.csv   owner-users kept out of the targets, with the reason
   owners_ranked.csv          one row per target owner group, ranked by owner Fit Score then SF
   top_tier.csv               top-tier buildings (call first marked)
+  institutional_owners.csv   one row per institutional owner group (not targets; separate map layer)
   map.geojson                points for every filtered parcel plus simplified parcel outlines
   summary.json               funnel per county, score distribution, tier counts, largest owners
 """
@@ -67,7 +68,6 @@ def owner_rollup(t: pd.DataFrame) -> pd.DataFrame:
     return r
 
 
-
 def geojson(df: pd.DataFrame, cfg: dict, path) -> float:
     keep = {(c, p) for c, p in zip(df.county, df.parcel_id)}
     props = df.set_index(["county", "parcel_id"])
@@ -113,6 +113,14 @@ def main() -> None:
     t.loc[t.top_tier, COLS].to_csv(od / "top_tier.csv", index=False)
     r = owner_rollup(t)
     r.to_csv(od / "owners_ranked.csv", index=False)
+    inst = df[df.status == "institutional owner"]
+    ir = (inst.groupby("group_key").agg(
+        owner=("group_name", "first"), institution=("institution_name", lambda x: next((v for v in x if v), "")),
+        parcels=("parcel_id", "size"), buildings=("bldg_count", "sum"), total_sf=("bldg_sf", "sum"),
+        counties=("county", lambda x: ", ".join(sorted(set(x)))), member_names=("group_member_names", "first"),
+        mail_city=("mail_city", "first"), mail_state=("mail_state", "first"))
+          .sort_values("total_sf", ascending=False).reset_index())
+    ir.to_csv(od / "institutional_owners.csv", index=False)
     mb = geojson(df, cfg, od / "map.geojson")
 
     # ---- summary
@@ -163,7 +171,10 @@ def main() -> None:
         "filter": cfg["filter"],
         "funnel_by_county": funnel,
         "totals": {"parcels_after_size_filter": len(df), "targets": len(t),
+                   "institutional_owner_parcels": len(inst), "institutional_owner_groups": int(inst.group_key.nunique()),
+                   "institutional_owner_sf": int(inst.bldg_sf.sum()),
                    "owner_users_excluded": int((df.status == "excluded: owner-user").sum()),
+                   "self_storage_parcels": int(df.self_storage.sum()),
                    "government_etc_excluded": int(df.status.str.startswith("excluded: government").sum()),
                    "speed_bay_owned": int(df.speed_bay.sum()),
                    "multi_tenant_likely_targets": int((t.multi_tenant == "likely").sum()),
@@ -184,6 +195,8 @@ def main() -> None:
                                    "total_sf", ascending=False).head(cfg["outputs"]["top_owners_in_summary"])[
                                    ["owner", "owner_class", "buildings", "total_sf", "hold_unknown_parcels",
                                     "oldest_year_built", "out_of_state", "mail_state"]].to_dict("records")},
+        "institutional_owners_top": ir.head(cfg["outputs"]["largest_owners_report"])[
+            ["owner", "institution", "parcels", "total_sf", "counties"]].to_dict("records"),
         "largest_call_first_owners": cf.head(cfg["outputs"]["top_owners_in_summary"])[
             ["owner", "owner_class", "owner_fit_score", "buildings", "total_sf", "max_years_held", "counties", "mail_state"]
         ].to_dict("records"),

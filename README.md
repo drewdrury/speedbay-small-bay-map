@@ -46,8 +46,14 @@ Every threshold, type list and weight is in `config.yaml`. Each run appends to `
   operating word such as FOODS, MANUFACTURING, STORAGE) are flagged for a manual check. The flag never excludes.
 - **Institutions**: `inputs/institutional_owners.csv`, each line with its evidence (press report or the
   Secretary of State principal office). Names with CENTER, SQUARE, PLAZA, PARK, BUILDING, VENTURE, OWNER and
-  similar words are entities, never individuals.
-- **Excluded owners**: government, utilities, railroads, churches, schools and districts.
+  similar words are entities, never individuals. Institutional owners are not targets: status
+  "institutional owner", tier value `institutional`. They stay in `parcels_all.csv`, `map.geojson` and summary.json
+  so the map can show them as their own layer, and `institutional_owners.csv` rolls them up by owner group.
+- **Self-storage**: not small bay. Owners whose name marks them as self-storage (Extra Space, CubeSmart, SELF STORAGE,
+  MINI STORAGE and similar), or whose name has STORAGE with a self-storage business on the parcel, are owner-users
+  with reason "self-storage".
+- **Excluded owners**: government (including county names such as ARAPAHOE COUNTY), utilities, railroads,
+  churches, schools, districts and hospitals.
 - **Speed Bay owned**: owner name contains Speed Bay, or the parcel is in the Park Industrial portfolio and
   the latest deed went to a Speed Bay entity.
 - **Fit Score**: years held 30, building SF 20, owner type 20, older building 10, out-of-state owner 10,
@@ -62,4 +68,8 @@ Every threshold, type list and weight is in `config.yaml`. Each run appends to `
 ## Outputs (`outputs/<run date>/`)
 
 `parcels_all.csv`, `owner_users_excluded.csv`, `owners_ranked.csv`, `top_tier.csv`,
-`hold_unknown_hint.csv`, `map.geojson`, `summary.json`. Owner names are not masked.
+`institutional_owners.csv`, `hold_unknown_hint.csv`, `map.geojson`, `summary.json`. Owner names are not masked.
+
+## Hub pages
+
+`site/build_site.py outputs/<date> <out dir>` builds the overview, map, methodology and DST and contribution pages from one run, so every number ties to the outputs.

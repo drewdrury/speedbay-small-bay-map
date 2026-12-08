@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DST and contribution path</title>
+<meta name="claude:search" content="Explainer and calculator showing how a long-time owner of an industrial building could move into a REIT operating partnership without paying tax today, either by contributing the building for OP units under Section 721 or by selling into a DST through a 1031 exchange. Change the purchase price, year and value to compare an outright sale with a contribution. A tax-deferral explainer like a broker's one-page handout.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<style>
+.calc{display:grid;gap:22px;grid-template-columns:minmax(0,300px) minmax(0,1fr);align-items:start;margin-top:18px}
+.calc label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin:10px 0 4px}
+.calc input{width:100%;font:inherit;font-size:16px;padding:9px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);min-height:44px}
+.res .lane{margin:0 0 18px}.res .lane h3{margin:0 0 6px;font-size:16px}
+.stackbar{display:flex;height:54px;border-radius:4px;overflow:hidden;border:1px solid var(--line)}
+.stackbar i{display:flex;align-items:center;padding:0 10px;font-style:normal;font-weight:600;font-size:13.5px;white-space:nowrap;overflow:hidden}
+.keep{background:var(--ink);color:var(--bg)}.tax{background:var(--call);color:#fff}.work{background:var(--top);color:#17191b}
+.big{font-family:Archivo,Inter,sans-serif;font-size:clamp(30px,4vw,46px);font-weight:800;letter-spacing:-.03em;line-height:1}
+.taxrows{font-size:14px;margin-top:8px}.taxrows td{padding:5px 8px}
+.flow{display:grid;gap:22px;margin-top:14px}
+.lanecard{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.lanecard h3{margin:0 0 2px}
+.steps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;margin-top:14px;counter-reset:s}
+.step{position:relative;padding:40px 12px 0 0;font-size:14px}
+.step::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:700 14px Archivo,Inter,sans-serif;background:var(--ink);color:var(--bg);z-index:1}
+.step::after{content:"";position:absolute;left:30px;right:0;top:14px;height:2px;background:repeating-linear-gradient(90deg,var(--ink) 0 8px,transparent 8px 14px)}
+.step:last-child::after{display:none}
+.step b{display:block;font-size:14.5px;margin-bottom:2px}
+.step.taxfree::before{background:var(--top);color:#17191b}.step.taxed::before{background:var(--call);color:#fff}
+.join{font-size:14px;color:var(--ink2);margin-top:10px}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--muted);margin-top:8px}
+.key span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px;background:var(--ink)}
+.key .k2::before{background:var(--top)}.key .k3::before{background:var(--call)}
+@media(max-width:860px){.calc{grid-template-columns:1fr}.steps{grid-template-columns:1fr;gap:14px}.step{padding:0 0 0 44px}.step::after{left:14px;right:auto;top:32px;bottom:-14px;width:2px;height:auto;background:repeating-linear-gradient(180deg,var(--ink) 0 6px,transparent 6px 11px)}}
+</style></head><body>
+<nav class="nav"><span class="brand">Small bay prospects, Denver metro</span><a href="index.html">Overview</a><a href="map.html">Map</a><a href="contribution.html" aria-current="page">DST and contribution path</a><a href="methodology.html">Methodology</a></nav>
+<div class="stripe"></div>
+<main>
+<section class="band"><div class="inner">
+<h1>A long-time owner can trade a building for REIT units and pay no tax today</h1>
+<p class="lede">The owners at the top of this list bought decades ago and have little tax basis left, so a cash sale hands a large share of the price to taxes. A contribution into an operating partnership, directly or by way of a DST, keeps the full value invested. The calculator below shows the difference for a building like the ones on the map.</p>
+<p class="note small">Assumes a Speed Bay non-traded REIT with an operating partnership that accepts property contributions and runs a DST program. I've heard such a vehicle is planned, but nothing public confirms it, so treat the structure as an assumption to verify.</p>
+
+<div class="calc">
+  <form class="card" id="f" autocomplete="off">
+    <b>An example building</b>
+    <label for="price">Purchase price ($)</label><input id="price" inputmode="numeric" value="2,400,000">
+    <label for="year">Year purchased</label><input id="year" inputmode="numeric" value="1998">
+    <label for="value">Value today ($)</label><input id="value" inputmode="numeric" value="9,000,000">
+    <label for="land">Share of the price that was land (%)</label><input id="land" inputmode="numeric" value="25">
+    <p class="small muted">Sample figures for a 1970s building of about 60,000 SF bought in 1998. Change any of them.</p>
+  </form>
+  <div class="res" id="res" aria-live="polite"></div>
+</div>
+<div class="key"><span>Kept by the owner after tax</span><span class="k2">Still invested, tax deferred</span><span class="k3">Paid in tax at closing</span></div>
+<p class="small muted">Tax figures use top rates: 20% federal long-term capital gains, 25% on depreciation taken (unrecaptured Section 1250 gain), 3.8% net investment income tax and Colorado's 4.4% flat income tax (the 2025 rate). Depreciation is straight-line over 39 years on the building share of the price. Selling costs, mortgage payoff, state credits and each owner's own bracket are left out. This is a simplified illustration, not tax advice.</p>
+</div></section>
+
+<section class="band" style="background:var(--card);border-block:1px solid var(--line)"><div class="inner">
+<h2>Two ways in, one place to end up</h2>
+<p>Either route ends with the owner holding operating partnership (OP) units in the REIT, with the gain still deferred. Route A suits an owner whose building Speed Bay wants to own. Route B lets an owner sell any building and still get in.</p>
+<div class="flow">
+ <div class="lanecard"><h3>Route A: contribute the building directly</h3><span class="small muted">Section 721 contribution to the operating partnership</span>
+  <div class="steps">
+   <div class="step"><b>Agree on value</b>Speed Bay underwrites the building and the owner agrees on a price, just as in a sale.</div>
+   <div class="step taxfree"><b>Contribute</b>The owner contributes the building to the OP. No sale, so no tax today.</div>
+   <div class="step taxfree"><b>Receive OP units</b>Units equal to the agreed value, priced at the REIT's share value.</div>
+   <div class="step taxfree"><b>Collect income</b>Distributions on the units, usually monthly or quarterly. No tenants or roofs to manage.</div>
+   <div class="step taxed"><b>Redeem if needed</b>Units can be redeemed for cash or REIT shares, a little at a time. Each redemption is taxable.</div>
+   <div class="step taxfree"><b>Pass to heirs</b>Under current law, heirs get a stepped-up basis, which generally erases the deferred gain.</div>
+  </div></div>
+ <div class="lanecard"><h3>Route B: sell, then 1031 into the vehicle's DST</h3><span class="small muted">1031 exchange into DST interests, then a Section 721 exchange for OP units</span>
+  <div class="steps">
+   <div class="step"><b>Sell the building</b>To any buyer. The proceeds go to a qualified intermediary, not to the owner.</div>
+   <div class="step taxfree"><b>Identify the DST</b>Name the replacement within 45 days and close within 180, the normal 1031 rules.</div>
+   <div class="step taxfree"><b>Own DST interests</b>A share of a trust holding properties the sponsor picked, leased back under a master lease.</div>
+   <div class="step taxfree"><b>Sponsor's option</b>After about two years, the OP can buy the DST interests for OP units. That swap is a Section 721 exchange.</div>
+   <div class="step taxfree"><b>Hold OP units</b>From here it works like Route A: income, gradual redemptions and the 1031 chain ends.</div>
+   <div class="step taxfree"><b>Pass to heirs</b>The same step-up in basis applies to the units.</div>
+  </div></div>
+</div>
+<p class="join">The OP-unit swap in Route B happens at the sponsor's choice, not the investor's, and the J.P. Morgan Real Estate Income Trust's new DST program works this way: its operating partnership holds an option to buy the DST interests back for OP units or cash.</p>
+</div></section>
+
+<section class="band"><div class="inner grid">
+ <div><h2 style="margin-top:0">Why these owners</h2>
+ <ul><li><b>Held 15 to 50 years.</b> Low basis and depreciation mostly used up, so a sale triggers the largest tax bill. Years held carry the most weight in the Fit Score.</li>
+ <li><b>Individuals, trusts and family companies.</b> They are the likeliest to plan for their estate, where the step-up in basis matters most.</li>
+ <li><b>Out-of-state owners.</b> They manage from a distance and often want out of day-to-day operations.</li>
+ <li><b>Owners of several buildings.</b> One contribution can turn a concentrated local holding into a share of a diversified portfolio.</li></ul></div>
+ <div><h2 style="margin-top:0">What to settle with the sponsor first</h2>
+ <ul><li><b>Debt.</b> Paying off or shifting a mortgage can create taxable gain under the partnership debt rules (Section 752). Ask how the OP allocates debt.</li>
+ <li><b>Tax protection.</b> Whether the REIT agrees not to sell the contributed building for a set period, and what happens if it does.</li>
+ <li><b>Lock-up and redemptions.</b> The minimum hold, any limits on redemptions, and how units are priced.</li>
+ <li><b>Fees and value.</b> How the building is valued at contribution and what the vehicle charges.</li>
+ <li><b>No more 1031s.</b> Once the owner holds OP units, the 1031 chain ends.</li></ul></div>
+</div></section>
+</main>
+<footer class="band"><div class="inner">
+<p>Sources: 26 U.S.C. 721 and 1031; IRS Revenue Ruling 2004-86 (DSTs as replacement property); IRS Topic 559 (net investment income tax, 3.8%); Bradford Tax Institute, 2026 capital gains rates (20% top rate; 25% on unrecaptured Section 1250 gain); NerdWallet, Colorado income tax rate (4.4% for tax year 2025); Crowe, "REIT DST 1031/721 exchanges"; J.P. Morgan Real Estate Income Trust, Form 8-K on its DST program (signed December 8, 2026). Read December 2026.</p>
+<p>A general illustration, not tax, legal or investment advice. Each owner should review this with their own advisors. Concept prototype by Drew Drury, built from public information. Not affiliated with or endorsed by Speed Bay Warehouse Solutions or J.P. Morgan.</p>
+</div></footer>
+<script>
+{
+const num=id=>+String(document.getElementById(id).value).replace(/[^0-9.]/g,"")||0;
+const usd=n=>"$"+(Math.abs(n)>=1e6?(n/1e6).toFixed(2)+"M":Math.round(n).toLocaleString("en-US"));
+const R={cg:.20,rec:.25,niit:.038,co:.044};
+function run(){
+  const price=num("price"),year=Math.round(num("year")),value=num("value"),land=Math.min(100,num("land"))/100;
+  const yrs=Math.max(0,Math.min(39,2026-year));
+  const dep=price*(1-land)*yrs/39,basis=price-dep,gain=Math.max(0,value-basis);
+  const rec=Math.min(dep,gain),rest=gain-rec;
+  const t={rec:rec*R.rec,cg:rest*R.cg,niit:gain*R.niit,co:gain*R.co};const tax=t.rec+t.cg+t.niit+t.co,keep=value-tax;
+  const pct=v=>value>0?Math.max(0,v/value*100):0;
+  document.getElementById("res").innerHTML=`
+  <div class="lane"><h3>Sell for cash</h3><div class="stackbar"><i class="keep" style="width:${pct(keep)}%">${usd(keep)} kept</i><i class="tax" style="width:${pct(tax)}%">${usd(tax)} tax</i></div></div>
+  <div class="lane"><h3>Contribute for OP units, or 1031 into the DST</h3><div class="stackbar"><i class="work" style="width:100%">${usd(value)} still invested, tax deferred</i></div></div>
+  <p><span class="big">${usd(tax)}</span><br><span class="muted">more stays invested by contributing than by selling, ${value>0?Math.round(tax/value*100):0}% of the building's value.</span></p>
+  <table class="taxrows"><tbody>
+   <tr><td>Depreciation taken over ${yrs} years</td><td class="n">${usd(dep)}</td></tr>
+   <tr><td>Tax basis left</td><td class="n">${usd(basis)}</td></tr>
+   <tr><td>Taxable gain on a sale</td><td class="n">${usd(gain)}</td></tr>
+   <tr><td>25% on depreciation taken</td><td class="n">${usd(t.rec)}</td></tr>
+   <tr><td>20% federal capital gains</td><td class="n">${usd(t.cg)}</td></tr>
+   <tr><td>3.8% net investment income tax</td><td class="n">${usd(t.niit)}</td></tr>
+   <tr><td>4.4% Colorado income tax</td><td class="n">${usd(t.co)}</td></tr></tbody></table>`;
+  try{localStorage.setItem("sb-calc",JSON.stringify({price,year,value,land:land*100}))}catch(e){}
+}
+try{const s=JSON.parse(localStorage.getItem("sb-calc")||"null");if(s)for(const k of ["price","year","value","land"])document.getElementById(k).value=k==="year"||k==="land"?s[k]:Math.round(s[k]).toLocaleString("en-US")}catch(e){}
+document.getElementById("f").addEventListener("input",run);document.getElementById("f").addEventListener("submit",e=>e.preventDefault());run();
+}
+</script></body></html>

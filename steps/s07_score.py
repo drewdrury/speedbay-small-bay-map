@@ -2,7 +2,7 @@
 
 Years held run from the hold start (latest sale at or above the minimum price) to as_of_date. A parcel
 with no priced sale on record gets 0 years-held points and cannot reach the top tier (needs 15+ years).
-Owner-level score = the owner's best building. Only status == "target" rows are tiered.
+Owner-level score = the owner's best building. Only status == "target" rows are tiered; institutional owners get tier "institutional" (a map layer).
 """
 from __future__ import annotations
 
@@ -43,7 +43,8 @@ def main() -> None:
     t = df.status == "target"
     df["top_tier"] = t & (df.fit_score >= tiers["top_tier_min_score"]) & (df.years_held >= tiers["top_tier_min_years_held"])
     df["call_first"] = df.top_tier & (df.fit_score >= tiers["call_first_min_score"])
-    df["tier"] = np.select([df.call_first, df.top_tier, t], ["call first", "top tier", "other target"], "excluded")
+    df["tier"] = np.select([df.call_first, df.top_tier, t, df.status == "institutional owner"],
+                           ["call first", "top tier", "other target", "institutional"], "excluded")
     # ---- hold source and hold-unknown hint (report only, never scored)
     src = df.hold_start_source.fillna("")
     df["hold_source"] = np.select([src.str.contains("history"), src != ""], ["deed", "county sales table"], "none")

@@ -7,8 +7,9 @@ Group key
     agent are joined (commercial agents and busy addresses never link; config owners.entity_linking)
 Owner class: excluded (government, utility, railroad, church, school...), institution (institutional
 list or REIT and fund words), trust_estate, individual, private_entity.
-Owner-user (excluded from targets, kept in a separate list): mailing street equals situs street, or the
-owner name shares a distinctive token with an Overture place inside the parcel.
+Owner-user (excluded from targets, kept in a separate list): mailing street equals situs street, the owner name
+shares a distinctive token with an Overture place inside the parcel, a confirmed corporate user, or self-storage.
+Institutional owners get status "institutional owner": not targets, kept in every export and on the map.
 """
 from __future__ import annotations
 
@@ -223,9 +224,16 @@ def main() -> None:
         hits = [p for p in places.split(" | ") if not prop_re.search(p) and ot & tokens(p, stop, minlen)]
         place_hit.append(hits[0] if hits else "")
     df["owner_user_place"] = place_hit
+    # self-storage is not small bay: by name, or a STORAGE-named owner with a self-storage business on site
+    ss_name, ss_place = re.compile(oc["self_storage_name_regex"]), re.compile(oc["self_storage_place_regex"])
+    df["self_storage"] = df.owner_norm.str.contains(ss_name) | (
+        df.owner_norm.str.contains(r"STORAGE") & df.places_inside.fillna("").str.contains(ss_place))
+    log(STEP, "self_storage_parcels", int(df.self_storage.sum()), f"SF {int(df.loc[df.self_storage, 'bldg_sf'].sum())}")
     reasons = []
-    for s, p, c in zip(same_street, df.owner_user_place, df.corporate_user):
+    for s, p, c, ss in zip(same_street, df.owner_user_place, df.corporate_user, df.self_storage):
         r = []
+        if ss:
+            r.append("self-storage")
         if c:
             r.append(f"corporate user: {c}")
         if s:
@@ -268,6 +276,8 @@ def main() -> None:
 
     # ---- exclusion status
     df["status"] = "target"
+    # institutions leave the target list but stay in every export and on the map as their own layer
+    df.loc[df.owner_class == "institution", "status"] = "institutional owner"
     df.loc[df.owner_user, "status"] = "excluded: owner-user"
     df.loc[df.speed_bay, "status"] = "excluded: Speed Bay owned"
     df.loc[df.owner_class == "excluded", "status"] = "excluded: government/utility/rail/church/school"

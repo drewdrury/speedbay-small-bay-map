@@ -8,7 +8,7 @@ pattern,company,evidence
 ^BOTTLING GROUP\b,PepsiCo,"SOS principal office is PepsiCo HQ, Purchase NY; Vending Times (2021): PepsiCo and Bottling Group LLC bought the 148-acre site at 19300 E 72nd Ave for a beverage plant and warehouse"
 ^DG STRATEGIC\b,Dollar General,"SOS principal office is Dollar General HQ, Goodlettsville TN; Dollar General Aurora DC opened Nov 2024 at E 64th Ave and Gun Club Rd (job listing gives 6600 N Gun Club Rd)"
 ^HUNTER DOUGLAS\b,Hunter Douglas,"Overture shows Hunter Douglas Business Park, Building 5 and Training Facility at 601 Alter St, Broomfield"
-^AMAZON\b,Amazon,"Amazon paid $91M in 2024 for DIA Logistics Park Building 1 at 6300 N Powhaton Rd plus the adjacent parcel (The Real Deal); 6150 N Powhaton Rd is that site"
+^AMAZON(COM)?\b,Amazon,"Amazon paid $91M in 2024 for DIA Logistics Park Building 1 at 6300 N Powhaton Rd plus the adjacent parcel (The Real Deal); 6150 N Powhaton Rd is that site"
 ^TRADER JOE,Trader Joe's,"Trader Joe's bought Lovett 76 Logistics Center, 6196 E Bridge St, Brighton, for $69.35M as its Colorado DC (Bisnow)"
 ^BALL METAL\b|^BALL CORP\b,Ball Corporation,"Overture shows Ball Corporation and Ball Metal Beverage Packaging at 4525 Indiana St"
 ^GATES CORP\b,Gates Corporation,"Overture shows Gates Customer Solutions Center at 330 Inverness Dr S"
@@ -34,3 +34,35 @@ pattern,company,evidence
 ^PERFORMANCE FOOD GROUP\b,Performance Food Group (Vistar),"Overture shows Vistar Denver, a Performance Food Group company, at 6721 York St"
 ^RAINBO BREAD\b,Bimbo Bakeries USA,"Overture shows Bimbo Bakeries USA at 7300 Brighton Rd; Rainbo is a Bimbo Bakeries brand"
 ^ALPINE LUMBER\b,Alpine Lumber (Builders FirstSource),"Overture shows Alpine Lumber Company and Builders FirstSource at 5800 Pecos St"
+^IRON MOUNTAIN\b|^MAG DATACENTERS\b,Iron Mountain,"Overture shows Iron Mountain at 11333 E 53rd Ave and 3576 Moline St; Iron Mountain bought FORTRUST's parent Mag Datacenters in 2017 for $128M and runs DEN-1 at 4300 Brighton Blvd (Data Center Frontier, Iron Mountain site); MAG and Iron Mountain share the 1101 Enterprise Dr, Royersford PA tax mailing"
+^NATIONAL DIGITAL TELEVISION\b,Comcast (NBCUniversal),"Mailing 1 Comcast Center, Philadelphia; Overture shows NBC Dry Creek, NBCUniversal and KDEN Telemundo Denver at 4100 E Dry Creek Rd"
+^LOCKHEED MARTIN\b,Lockheed Martin,"Lockheed Martin Space campus at Waterton Canyon, 12259 S Platte Canyon Rd; mailing is Lockheed's King of Prussia tax office"
+^SKW-MBT\b,"Master Builders (construction chemicals, now Sika)","SKW-MBT was the Master Builders Technologies admixture business; mailing 201 Polito Ave, Lyndhurst NJ is Sika USA HQ; plant at 10601 Fulton St"
+^RAYTHEON COMPANY\b,Raytheon (RTX),Raytheon's Aurora campus on E Centretech Pkwy (Overture shows Raytheon at 16800 Centretech next door); mailing Raytheon Dallas tax PO box
+^FISHER SCIENTIFIC\b,Thermo Fisher Scientific,"Fisher Scientific is a Thermo Fisher company; Overture shows Thermo Fisher Scientific on the adjoining Moline St parcel; mailing 300 Industry Dr, Pittsburgh (Fisher HQ)"
+^STEWART AND STEVENSON\b,Stewart and Stevenson (Kirby Corp),"Engine and power equipment distributor; Overture shows Thermo King of Denver service on site; mailing c/o CPC tax, Houston"
+^KERR-MCGEE\b,Occidental (Kerr-McGee gas gathering),"Kerr-McGee Gathering is the Anadarko, now Occidental, gas gathering unit; a field facility, not small bay"
+^AMALGAMATED SUGAR\b,Amalgamated Sugar,Sugar beet processor (Boise HQ mailing); sugar industry property
+^HILLESHOG SEED\b,Hilleshog Seed (sugar beet seed),"Overture shows Hilleshog Seed and Magno Seed at 1020 Sugarmill Rd, Longmont; the three parcels are its Sugarmill Rd seed facility"
+^UFP REAL ESTATE\b,UFP Industries,"Overture shows UFP Lafayette and Universal Forest Products at 1201 S Boulder Rd; mailing UFP HQ, Grand Rapids"
+^MYR REAL ESTATE\b,MYR Group (Sturgeon Electric),"Overture shows Sturgeon Electric, a MYR Group company, at 12150 E 112th Ave"
+^BUILDING MATERIALS HOLDING\b,Builders FirstSource (BMC),Overture shows Builders FirstSource at 7881 S Wheeling Ct; BMC merged into Builders FirstSource
+^VEOLIA\b,Veolia,Overture shows Veolia Environmental Services at 9131 E 96th Ave; Veolia Transportation's Englewood transit yard at 2775 S Vallejo St
+^ALTER TRADING\b,Alter Trading (scrap metal),Scrap metal recycler; Overture shows Iron And Metals Inc scrap yard at 5555 N Franklin St
+^GENERAL SHALE\b,General Shale (brick),Overture shows Robinson Brick and General Shale Brick at 1845 W Dartmouth Ave; 3001 S Platte River Dr is the brick plant
+^FOREMOST-MC ?KESSON\b,McKesson,Foremost-McKesson is McKesson's former name; mailing is McKesson's Southlake TX tax PO box
+^RALSTON PURINA\b,Nestle Purina,Overture shows the Purina Dog Chow factory at 4555 N York St; 2255 E 44th Ave adjoins it
+^CENTENNIAL COLLISION\b,AutoNation,"Mailing 200 SW 1st Ave, Fort Lauderdale is AutoNation HQ; Overture shows Mile High Auto Auction on site (auto use, not small bay)"
+^WEATHERSTRONG\b,Kaycan / KBP Coil Coaters,Overture shows KBP Coil Coaters and Kaycan at 3600 E 44th Ave
+^DARLING NATIONAL\b,Darling Ingredients,Overture shows DAR PRO Solutions and Darling Ingredients at 5701 and 5800 York St
+^GATES AND SONS\b,Gates and Sons (concrete forming),Denver concrete forming equipment maker; owns its Elati St and W Bayaud Ave buildings near its HQ
+^THOUTT BROTHERS\b,Thoutt Brothers Concrete,Concrete contractor; mailing 5460 Tennyson St is next door to the 5384 Tennyson St parcel
+^WRIGHT AND MC ?GILL\b,Wright and McGill (Eagle Claw),Overture shows Eagle Claw Fishing Tackle and Wright and McGill at 4245 E 46th Ave
+^HOFF COMPANIES\b,Hoff Companies (Trimco Millwork),Overture shows Trimco Millwork at 15000 E 39th Ave; Hoff Companies is an Idaho building products group
+^EMERSUB\b,Emerson (Micro Motion),Emersub entities are Emerson subsidiaries; 5601 N 71st St is the Micro Motion campus in Boulder
+^RIO GRANDE CO\b,Rio Grande Co (building supply),Overture shows Rio Grande Co at 265 N Santa Fe Dr; the other parcels are its yards and warehouses on Santa Fe Dr and nearby
+^HERCULES CAPITAL\b|^HERCULES INDUSTRIES\b,Hercules Industries (HVAC),"Overture shows Hercules Industries at 5050 N Florence, 490 E 52nd and 1300 W Evans; Hercules Capital is its real estate arm (same mailing)"
+^1480 WELTON\b,Public Service Co (Xcel Energy),Overture shows the Public Service Company MDC heliport at 9580 Highway 85; utility property
+^BT-OH\b,UPS,"Mailing 55 Glenlake Pkwy NE, Atlanta is UPS HQ; Overture shows UPS Customer Center at 13101 James E Casey Ave and UPS at 5020 Ivy St"
+^5990 WASHINGTON STREET\b,The Denver Post (MediaNews Group),Overture shows Denver Newspaper Agency and MediaNews Group; the Post prints at 5990 Washington St (Denver Gazette)
+^MRE PROPCO\b,Medline Industries,"Mailing 3 Lakes Dr, Northfield IL is Medline HQ; Overture shows Medline Industries Distribution Center at 21111 E 36th Dr"
