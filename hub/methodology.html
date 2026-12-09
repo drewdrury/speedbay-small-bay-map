@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Small bay methodology</title>
+<meta name="claude:search" content="Methodology for the Denver small bay industrial prospect map: the public sources for each county, the 20,000 SF filter, how owner-users, institutions and public owners are removed, how related LLCs are combined, the Fit Score weights and tier cutoffs, and known limits of the data.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css"></head><body>
+<nav class="nav"><span class="brand">Small bay prospects, Denver metro</span><a href="index.html">Overview</a><a href="map.html">Map</a><a href="contribution.html">DST and contribution path</a><a href="methodology.html" aria-current="page">Methodology</a></nav><div class="stripe"></div><main>
+
+<section class="band"><div class="inner narrow">
+<p class="eyebrow">Methodology</p>
+<h1>How the list was built</h1>
+<p class="lede">Public records only, run as one Python script that anyone can rerun. Every threshold and weight below sits in one configuration file.</p>
+
+<h2>1. Find the buildings</h2>
+<p>The statewide parcel layer has owners and sales but no building size, so each county's assessor data supplies building square feet, year built and use type. A parcel counts when its industrial, warehouse or flex buildings total 20,000 SF or more. There is no upper limit. Self-storage and auto service buildings are left out.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>County</th><th>Building data</th><th class="n">20K+ SF parcels</th></tr></thead><tbody>
+<tr><td>Denver</td><td>City open data parcels (CC BY 3.0) and deed history</td><td class="n">961</td></tr>
+<tr><td>Adams</td><td>Assessor improvements, one row per building, and sales table</td><td class="n">796</td></tr>
+<tr><td>Arapahoe</td><td>Assessor map service; main building per parcel only</td><td class="n">341</td></tr>
+<tr><td>Jefferson</td><td>Assessor 2025 commercial reappraisal spreadsheet</td><td class="n">290</td></tr>
+<tr><td>Boulder</td><td>Assessor public data files, per building, with sales</td><td class="n">351</td></tr>
+<tr><td>Douglas</td><td>County open data, per building, with sales</td><td class="n">118</td></tr>
+<tr><td>Broomfield</td><td>Assessor commercial extract, which also marks multi-tenant buildings</td><td class="n">72</td></tr>
+</tbody></table></div>
+<p class="small muted">Building outlines from Overture Maps were used as a cross-check: the outline area agrees with the county figure within 25% on most parcels, from about 73% of parcels in Boulder (finished SF) to 90% in the best-matched county.</p>
+
+<h2>2. Decide who is a prospect</h2>
+<ul>
+<li><b>Owner-users are out</b> (611 parcels): the owner's mailing street matches the property, a business at the address shares the owner's name, or the owner is a known corporate user such as a grocer, brewer or distributor (163 parcels, each with an evidence note). Drew's rule: keep them out unless public information shows the business is for sale.</li>
+<li><b>Institutions are set aside</b> (271 parcels, 53.6M SF): REITs, funds, insurers and national developers, matched by name and checked against public sources. They appear on the map as outlines, not as targets.</li>
+<li><b>Public and nonprofit owners are out</b> (94 parcels): government, utilities, railroads, churches and schools.</li>
+<li><b>Speed Bay's own buildings are out</b> (10 parcels): the Park Industrial parcels in Commerce City, found by the May 2026 deed to SB Commerce City EAT LLC.</li>
+<li><b>Related owners are combined</b>: LLCs that share a principal address or registered agent with the Colorado Secretary of State, plus a reviewed alias list for family groups that file under several names.</li>
+</ul>
+
+<h2>3. Score each building</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>Trait</th><th class="n">Points</th><th>How it is measured</th></tr></thead><tbody>
+<tr><td>Years held</td><td class="n">30</td><td>Since the last sale of $10,000 or more: 10 to 15 years 10, 15 to 20 years 18, 20 to 30 years 24, 30+ years 30</td></tr>
+<tr><td>Building size</td><td class="n">20</td><td>20K to 35K SF 5, 35K to 60K 10, 60K to 100K 15, 100K+ 20</td></tr>
+<tr><td>Owner type</td><td class="n">20</td><td>Individual or trust 20, private LLC or partnership 10, institution 0</td></tr>
+<tr><td>Older building</td><td class="n">10</td><td>Built before 1990 10, 1990 to 2004 5</td></tr>
+<tr><td>Out-of-state owner</td><td class="n">10</td><td>Mailing address outside Colorado</td></tr>
+<tr><td>Owns 2+ qualifying buildings</td><td class="n">10</td><td>Across the seven counties, after combining related owners</td></tr>
+</tbody></table></div>
+<p><b>Top tier</b>: score 60 or more and held at least 15 years. <b>Call first</b>: top tier with a score of 75 or more. <b>Hold unknown, worth a look</b>: no usable sale on record, but the parcel would be top tier with a 15-year hold and the building is at least 15 years old.</p>
+<p class="small muted">Score spread across targets: 0-9: 0, 10-19: 21, 20-29: 270, 30-39: 547, 40-49: 509, 50-59: 374, 60-69: 150, 70-79: 46, 80-89: 10, 90-99: 3.</p>
+
+<h2>4. Estimate multi-tenant buildings</h2>
+<p>A building is marked likely multi-tenant when the county records two or more units, Broomfield marks it "Industrial Multi", or the state address points list three or more suite addresses inside the parcel. Everything else says "not verified". Suite addresses are sparse in Adams and Douglas, so "not verified" there usually means no data, not a single tenant.</p>
+
+<h2>Known limits</h2>
+<ul>
+<li>519 targets have no usable sale date. Jefferson, Arapahoe and Broomfield publish no deed history, so a quitclaim or a transfer into an LLC hides the original purchase.</li>
+<li>The statewide parcel layer was loaded in April 2026, so recent sales may show the prior owner. Speed Bay's own purchase is one example.</li>
+<li>Building SF is measured differently by county: Arapahoe is heated area of the main building, Jefferson is total gross area from 2025, Boulder is finished area.</li>
+<li>Owner-user and institution screens use names, addresses and business listings. A name can slip through either way, so the review flag marks owners that look like operating companies for a manual check before outreach.</li>
+<li>Values are the assessor's actual (market) value for tax year 2026: county files for Denver, Adams, Douglas and Boulder, and the statewide parcel layer for Arapahoe, Jefferson and Broomfield. Actual value is set by mass appraisal, so it can sit well below a sale price. Assessed value (about 25% of actual for commercial property) is shown on the map only where the county publishes it.</li>
+<li>Owner names are shown as recorded in public records. Contact details are not included.</li>
+</ul>
+<p class="small muted">Code: <a href="https://github.com/drewdrury/speedbay-small-bay-map">github.com/drewdrury/speedbay-small-bay-map</a>.</p>
+</div></section>
+</main><footer class="band"><div class="inner">
+<p>Parcel and assessor data: State of Colorado OIT and the Assessors of Adams, Arapahoe, Boulder, Broomfield, Denver, Douglas and Jefferson counties. Building and address data: Overture Maps Foundation (ODbL, CDLA). Public records as of 2026-12-08; owners can change after a county's last load.</p>
+<p>Concept prototype by Drew Drury, built only from public information and meant to be illustrative. Not a valuation, offer, or tax or investment advice. Not affiliated with or endorsed by Speed Bay Warehouse Solutions.</p>
+</div></footer>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</body></html>

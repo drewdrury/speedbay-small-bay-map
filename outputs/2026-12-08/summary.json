@@ -1,0 +1,1607 @@
+{
+ "run_date": "2026-12-08",
+ "as_of_date": "2026-12-08",
+ "filter": {
+  "min_building_sf": 20000,
+  "max_building_sf": null
+ },
+ "funnel_by_county": {
+  "Denver": {
+   "composite_parcels": 240257,
+   "industrial_type_parcels": 2526,
+   "matched_to_composite": 2518,
+   "sf_ge_min": 964,
+   "sf_ge_min_in_composite": 961,
+   "after_size_filter": 961,
+   "target": 626,
+   "excluded: owner-user": 194,
+   "institutional owner": 81,
+   "excluded: government/utility/rail/church/school": 56,
+   "excluded: no owner name": 4,
+   "top_tier": 32,
+   "call_first": 7,
+   "multi_tenant_likely": 144
+  },
+  "Jefferson": {
+   "composite_parcels": 258817,
+   "industrial_type_parcels": 1822,
+   "matched_to_composite": 1816,
+   "sf_ge_min": 294,
+   "sf_ge_min_in_composite": 290,
+   "after_size_filter": 290,
+   "target": 205,
+   "excluded: owner-user": 77,
+   "institutional owner": 6,
+   "excluded: government/utility/rail/church/school": 2,
+   "top_tier": 8,
+   "call_first": 1,
+   "multi_tenant_likely": 52
+  },
+  "Arapahoe": {
+   "composite_parcels": 231438,
+   "industrial_type_parcels": 1052,
+   "matched_to_composite": 1044,
+   "sf_ge_min": 342,
+   "sf_ge_min_in_composite": 341,
+   "after_size_filter": 341,
+   "target": 213,
+   "excluded: owner-user": 79,
+   "institutional owner": 30,
+   "excluded: government/utility/rail/church/school": 14,
+   "excluded: no owner name": 5,
+   "top_tier": 11,
+   "call_first": 2,
+   "multi_tenant_likely": 79
+  },
+  "Adams": {
+   "composite_parcels": 188475,
+   "industrial_type_parcels": 1704,
+   "matched_to_composite": 1700,
+   "sf_ge_min": 797,
+   "sf_ge_min_in_composite": 796,
+   "after_size_filter": 796,
+   "target": 457,
+   "excluded: owner-user": 177,
+   "institutional owner": 135,
+   "excluded: government/utility/rail/church/school": 13,
+   "excluded: Speed Bay owned": 10,
+   "excluded: no owner name": 4,
+   "top_tier": 39,
+   "call_first": 4,
+   "multi_tenant_likely": 24
+  },
+  "Douglas": {
+   "composite_parcels": 164818,
+   "industrial_type_parcels": 591,
+   "matched_to_composite": 586,
+   "sf_ge_min": 118,
+   "sf_ge_min_in_composite": 118,
+   "after_size_filter": 118,
+   "target": 87,
+   "excluded: owner-user": 23,
+   "excluded: government/utility/rail/church/school": 6,
+   "institutional owner": 2,
+   "top_tier": 1,
+   "call_first": 1,
+   "multi_tenant_likely": 20
+  },
+  "Broomfield": {
+   "composite_parcels": 27476,
+   "industrial_type_parcels": 147,
+   "matched_to_composite": 146,
+   "sf_ge_min": 73,
+   "sf_ge_min_in_composite": 72,
+   "after_size_filter": 72,
+   "target": 58,
+   "excluded: owner-user": 10,
+   "institutional owner": 3,
+   "excluded: government/utility/rail/church/school": 1,
+   "top_tier": 5,
+   "call_first": 1,
+   "multi_tenant_likely": 53
+  },
+  "Boulder": {
+   "composite_parcels": 144551,
+   "industrial_type_parcels": 1268,
+   "matched_to_composite": 1049,
+   "sf_ge_min": 353,
+   "sf_ge_min_in_composite": 351,
+   "after_size_filter": 351,
+   "target": 284,
+   "excluded: owner-user": 51,
+   "institutional owner": 14,
+   "excluded: government/utility/rail/church/school": 2,
+   "top_tier": 42,
+   "call_first": 9,
+   "multi_tenant_likely": 17
+  }
+ },
+ "totals": {
+  "parcels_after_size_filter": 2929,
+  "targets": 1930,
+  "institutional_owner_parcels": 271,
+  "institutional_owner_groups": 55,
+  "institutional_owner_sf": 53616113,
+  "owner_users_excluded": 611,
+  "self_storage_parcels": 35,
+  "government_etc_excluded": 94,
+  "speed_bay_owned": 10,
+  "multi_tenant_likely_targets": 280,
+  "corporate_user_parcels": 163,
+  "review_flag_targets": 129,
+  "hold_start_unknown_targets": 519
+ },
+ "hold_unknown_hint": {
+  "note": "Report only, not scored. Hold-unknown targets that would reach the top tier if held 15+ years; year built and SOS entity formation date are rough hints of a long hold.",
+  "hold_unknown_targets": 519,
+  "hold_source_counts_targets": {
+   "county sales table": 900,
+   "none": 519,
+   "deed": 511
+  },
+  "would_be_top_tier": {
+   "parcels": 101,
+   "owners": 70,
+   "sf": 9426781
+  },
+  "of_which_built_15y_ago": 95,
+  "of_which_entity_formed_15y_ago": 36,
+  "of_which_both": 36,
+  "would_be_call_first_score_75": 10,
+  "by_county": {
+   "Denver": 42,
+   "Jefferson": 20,
+   "Adams": 15,
+   "Boulder": 11,
+   "Arapahoe": 6,
+   "Broomfield": 5,
+   "Douglas": 2
+  }
+ },
+ "assessor_values": {
+  "note": "actual_value is the county's own total actual value where that source is newer than the statewide composite, else the composite apprValTot. assessed_value only where the county publishes it (Denver, Adams, Douglas, Boulder); never computed. Totals cover parcels with a value.",
+  "targets": {
+   "parcels": 1930,
+   "with_actual_value": 1929,
+   "actual_value_coverage": 0.9995,
+   "total_actual_value": 16798319464,
+   "with_assessed_value": 1452,
+   "total_assessed_value": 3307206256
+  },
+  "targets_by_county": {
+   "Adams": {
+    "parcels": 457,
+    "with_actual_value": 456,
+    "actual_value_coverage": 0.9978,
+    "total_actual_value": 4878559780,
+    "with_assessed_value": 456,
+    "total_assessed_value": 1228004580
+   },
+   "Arapahoe": {
+    "parcels": 213,
+    "with_actual_value": 213,
+    "actual_value_coverage": 1.0,
+    "total_actual_value": 1730205872,
+    "with_assessed_value": 0,
+    "total_assessed_value": 0
+   },
+   "Boulder": {
+    "parcels": 284,
+    "with_actual_value": 284,
+    "actual_value_coverage": 1.0,
+    "total_actual_value": 2742483729,
+    "with_assessed_value": 283,
+    "total_assessed_value": 683078466
+   },
+   "Broomfield": {
+    "parcels": 58,
+    "with_actual_value": 58,
+    "actual_value_coverage": 1.0,
+    "total_actual_value": 556799720,
+    "with_assessed_value": 0,
+    "total_assessed_value": 0
+   },
+   "Denver": {
+    "parcels": 626,
+    "with_actual_value": 626,
+    "actual_value_coverage": 1.0,
+    "total_actual_value": 4805173500,
+    "with_assessed_value": 626,
+    "total_assessed_value": 1204758920
+   },
+   "Douglas": {
+    "parcels": 87,
+    "with_actual_value": 87,
+    "actual_value_coverage": 1.0,
+    "total_actual_value": 742638048,
+    "with_assessed_value": 87,
+    "total_assessed_value": 191364290
+   },
+   "Jefferson": {
+    "parcels": 205,
+    "with_actual_value": 205,
+    "actual_value_coverage": 1.0,
+    "total_actual_value": 1342458815,
+    "with_assessed_value": 0,
+    "total_assessed_value": 0
+   }
+  },
+  "top_tier": {
+   "parcels": 138,
+   "with_actual_value": 138,
+   "actual_value_coverage": 1.0,
+   "total_actual_value": 1263986437,
+   "with_assessed_value": 114,
+   "total_assessed_value": 265315398
+  },
+  "call_first": {
+   "parcels": 25,
+   "with_actual_value": 25,
+   "actual_value_coverage": 1.0,
+   "total_actual_value": 305303167,
+   "with_assessed_value": 21,
+   "total_assessed_value": 66108487
+  },
+  "actual_value_source_counts_targets": {
+   "Denver parcels layer": 626,
+   "composite apprValTot": 477,
+   "Adams Property_Values": 456,
+   "Boulder Values.csv tax year 2026": 283,
+   "Douglas Property_Values_Data": 87,
+   "none": 1
+  }
+ },
+ "corporate_users": [
+  {
+   "corporate_user": "Molson Coors",
+   "parcels": 10,
+   "sf": 3010695.0,
+   "evidence": "Overture shows MillerCoors Engineering Center, Coors Brewery and Coors distribution centers on the Golden parcels"
+  },
+  {
+   "corporate_user": "Kroger (King Soopers)",
+   "parcels": 7,
+   "sf": 2474210.0,
+   "evidence": "Dillon Companies is Kroger's King Soopers unit (SOS principal office is Kroger HQ, Cincinnati); Overture shows Kroger DC operators Advantage Logistics and Compass Logistics at 10251 E 51st Ave"
+  },
+  {
+   "corporate_user": "Kyndryl (former IBM)",
+   "parcels": 2,
+   "sf": 2454006.0,
+   "evidence": "Kyndryl-operated data center at 6300 Diagonal Hwy, Boulder, carried over from IBM (Baxtel); Overture shows IBM Quarter Century Club on site"
+  },
+  {
+   "corporate_user": "Public Storage",
+   "parcels": 18,
+   "sf": 1706282.0,
+   "evidence": "Self-storage operator; Overture shows Public Storage on most of these parcels (PS Mountain West SOS office is Public Storage, Glendale CA)"
+  },
+  {
+   "corporate_user": "Furniture Row (Denver Mattress)",
+   "parcels": 10,
+   "sf": 1668802.0,
+   "evidence": "Overture shows Denver Mattress at 4000 N Forest St"
+  },
+  {
+   "corporate_user": "Shamrock Foods",
+   "parcels": 2,
+   "sf": 1264816.0,
+   "evidence": "Overture shows Shamrock Foods Delivery, Receiving and Distribution Center at 21910 E 38th Ave and Shamrock Foods at 5199 Ivy St"
+  },
+  {
+   "corporate_user": "PepsiCo",
+   "parcels": 1,
+   "sf": 1254825.0,
+   "evidence": "SOS principal office is PepsiCo HQ, Purchase NY; Vending Times (2021): PepsiCo and Bottling Group LLC bought the 148-acre site at 19300 E 72nd Ave for a beverage plant and warehouse"
+  },
+  {
+   "corporate_user": "Dollar General",
+   "parcels": 1,
+   "sf": 926846.0,
+   "evidence": "SOS principal office is Dollar General HQ, Goodlettsville TN; Dollar General Aurora DC opened Nov 2024 at E 64th Ave and Gun Club Rd (job listing gives 6600 N Gun Club Rd)"
+  },
+  {
+   "corporate_user": "BAE Systems (former Ball Aerospace)",
+   "parcels": 2,
+   "sf": 817663.0,
+   "evidence": "Overture shows Ball Aerospace and Technologies at 9675 W 108th Cir, Westminster; BAE Systems bought Ball Aerospace in 2024"
+  },
+  {
+   "corporate_user": "UPS",
+   "parcels": 2,
+   "sf": 803985.0,
+   "evidence": "Mailing 55 Glenlake Pkwy NE, Atlanta is UPS HQ; Overture shows UPS Customer Center at 13101 James E Casey Ave and UPS at 5020 Ivy St"
+  },
+  {
+   "corporate_user": "Hunter Douglas",
+   "parcels": 6,
+   "sf": 675820.0,
+   "evidence": "Overture shows Hunter Douglas Business Park, Building 5 and Training Facility at 601 Alter St, Broomfield"
+  },
+  {
+   "corporate_user": "CoorsTek",
+   "parcels": 4,
+   "sf": 639299.0,
+   "evidence": "Overture shows CoorsTek NTM and CoorsTek Armor Solutions on the Table Mountain parcels"
+  },
+  {
+   "corporate_user": "Amazon",
+   "parcels": 1,
+   "sf": 624560.0,
+   "evidence": "Amazon paid $91M in 2024 for DIA Logistics Park Building 1 at 6300 N Powhaton Rd plus the adjacent parcel (The Real Deal); 6150 N Powhaton Rd is that site"
+  },
+  {
+   "corporate_user": "Trader Joe's",
+   "parcels": 1,
+   "sf": 614010.0,
+   "evidence": "Trader Joe's bought Lovett 76 Logistics Center, 6196 E Bridge St, Brighton, for $69.35M as its Colorado DC (Bisnow)"
+  },
+  {
+   "corporate_user": "Ball Corporation",
+   "parcels": 2,
+   "sf": 593977.0,
+   "evidence": "Overture shows Ball Corporation and Ball Metal Beverage Packaging at 4525 Indiana St"
+  },
+  {
+   "corporate_user": "Medline Industries",
+   "parcels": 1,
+   "sf": 545010.0,
+   "evidence": "Mailing 3 Lakes Dr, Northfield IL is Medline HQ; Overture shows Medline Industries Distribution Center at 21111 E 36th Dr"
+  },
+  {
+   "corporate_user": "Nestle Purina",
+   "parcels": 2,
+   "sf": 500823.0,
+   "evidence": "Overture shows the Purina Dog Chow factory at 4555 N York St; 2255 E 44th Ave adjoins it"
+  },
+  {
+   "corporate_user": "Safeway (Albertsons)",
+   "parcels": 3,
+   "sf": 499442.0,
+   "evidence": "Overture shows Safeway at 4360 N Dahlia St, the Safeway Denver distribution campus (Safeway Stores 44 and 47 and Safeway Inc on N Dahlia and N Forest St)"
+  },
+  {
+   "corporate_user": "Iron Mountain",
+   "parcels": 4,
+   "sf": 487507.0,
+   "evidence": "Overture shows Iron Mountain at 11333 E 53rd Ave and 3576 Moline St; Iron Mountain bought FORTRUST's parent Mag Datacenters in 2017 for $128M and runs DEN-1 at 4300 Brighton Blvd (Data Center Frontier, Iron Mountain site); MAG and Iron Mountain share the 1101 Enterprise Dr, Royersford PA tax mailing"
+  },
+  {
+   "corporate_user": "Hercules Industries (HVAC)",
+   "parcels": 5,
+   "sf": 481068.0,
+   "evidence": "Overture shows Hercules Industries at 5050 N Florence, 490 E 52nd and 1300 W Evans; Hercules Capital is its real estate arm (same mailing)"
+  },
+  {
+   "corporate_user": "The Denver Post (MediaNews Group)",
+   "parcels": 2,
+   "sf": 468217.0,
+   "evidence": "Overture shows Denver Newspaper Agency and MediaNews Group; the Post prints at 5990 Washington St (Denver Gazette)"
+  },
+  {
+   "corporate_user": "U-Haul",
+   "parcels": 8,
+   "sf": 464568.0,
+   "evidence": "Self-storage operator; Overture shows U-Haul Moving and Storage at 615 S Havana St"
+  },
+  {
+   "corporate_user": "Terumo Blood and Cell Technologies",
+   "parcels": 2,
+   "sf": 444756.0,
+   "evidence": "Terumo BCT global HQ is 10811 W Collins Ave, Lakewood, with offices at 10810 W Collins (company site, RI SOS filing)"
+  },
+  {
+   "corporate_user": "International Paper",
+   "parcels": 2,
+   "sf": 383715.0,
+   "evidence": "Overture shows International Paper Co at 4565 Indiana St; IP EAT is an exchange accommodation titleholder for IP; TIN Inc is the former Temple-Inland, now IP"
+  },
+  {
+   "corporate_user": "Alpine Lumber (Builders FirstSource)",
+   "parcels": 5,
+   "sf": 363179.0,
+   "evidence": "Overture shows Alpine Lumber Company and Builders FirstSource at 5800 Pecos St"
+  },
+  {
+   "corporate_user": "Rio Grande Co (building supply)",
+   "parcels": 7,
+   "sf": 344801.0,
+   "evidence": "Overture shows Rio Grande Co at 265 N Santa Fe Dr; the other parcels are its yards and warehouses on Santa Fe Dr and nearby"
+  },
+  {
+   "corporate_user": "US Foods",
+   "parcels": 1,
+   "sf": 337765.0,
+   "evidence": "Overture shows US Foods at 11955 E Peakview Ave; SOS principal office 9399 W Higgins Rd, Rosemont IL, US Foods HQ"
+  },
+  {
+   "corporate_user": "Comcast (NBCUniversal)",
+   "parcels": 1,
+   "sf": 290221.0,
+   "evidence": "Mailing 1 Comcast Center, Philadelphia; Overture shows NBC Dry Creek, NBCUniversal and KDEN Telemundo Denver at 4100 E Dry Creek Rd"
+  },
+  {
+   "corporate_user": "Gates Corporation",
+   "parcels": 1,
+   "sf": 279084.0,
+   "evidence": "Overture shows Gates Customer Solutions Center at 330 Inverness Dr S"
+  },
+  {
+   "corporate_user": "Winsupply",
+   "parcels": 2,
+   "sf": 275316.0,
+   "evidence": "Wholesalers Property Company LLC is Winsupply's real estate arm (Winsupply press release); Overture shows WinSupply at 1990 Gun Club Rd"
+  },
+  {
+   "corporate_user": "Public Service Co (Xcel Energy)",
+   "parcels": 1,
+   "sf": 258279.0,
+   "evidence": "Overture shows the Public Service Company MDC heliport at 9580 Highway 85; utility property"
+  },
+  {
+   "corporate_user": "Wright and McGill (Eagle Claw)",
+   "parcels": 2,
+   "sf": 239213.0,
+   "evidence": "Overture shows Eagle Claw Fishing Tackle and Wright and McGill at 4245 E 46th Ave"
+  },
+  {
+   "corporate_user": "Jeppesen (Boeing)",
+   "parcels": 1,
+   "sf": 222931.0,
+   "evidence": "Jeppesen world HQ is 55 Inverness Dr E, Englewood (company site)"
+  },
+  {
+   "corporate_user": "Lowe's",
+   "parcels": 1,
+   "sf": 208864.0,
+   "evidence": "Overture shows Lowe's FDC at 7725 E 88th Ave"
+  },
+  {
+   "corporate_user": "Boise Cascade",
+   "parcels": 3,
+   "sf": 195320.0,
+   "evidence": "Overture shows Boise Cascade Building Materials Distribution at 1565 E 66th Ave"
+  },
+  {
+   "corporate_user": "Cooper Lighting Solutions",
+   "parcels": 1,
+   "sf": 193200.0,
+   "evidence": "Overture shows Cooper Lighting Solutions at 18001 E Colfax Ave"
+  },
+  {
+   "corporate_user": "General Shale (brick)",
+   "parcels": 2,
+   "sf": 167816.0,
+   "evidence": "Overture shows Robinson Brick and General Shale Brick at 1845 W Dartmouth Ave; 3001 S Platte River Dr is the brick plant"
+  },
+  {
+   "corporate_user": "Lockheed Martin",
+   "parcels": 1,
+   "sf": 162433.0,
+   "evidence": "Lockheed Martin Space campus at Waterton Canyon, 12259 S Platte Canyon Rd; mailing is Lockheed's King of Prussia tax office"
+  },
+  {
+   "corporate_user": "Wagner Equipment (Caterpillar dealer)",
+   "parcels": 2,
+   "sf": 159424.0,
+   "evidence": "Overture shows Wagner Equipment Co. and Wagner Truck Shop at 18021 E 22nd Ave, Aurora"
+  },
+  {
+   "corporate_user": "Master Builders (construction chemicals, now Sika)",
+   "parcels": 1,
+   "sf": 156516.0,
+   "evidence": "SKW-MBT was the Master Builders Technologies admixture business; mailing 201 Polito Ave, Lyndhurst NJ is Sika USA HQ; plant at 10601 Fulton St"
+  },
+  {
+   "corporate_user": "WM",
+   "parcels": 2,
+   "sf": 155274.0,
+   "evidence": "Overture shows WM South Metro Hauling and Transfer Station at 24755 E Quincy Ave"
+  },
+  {
+   "corporate_user": "Dawn Foods",
+   "parcels": 2,
+   "sf": 147199.0,
+   "evidence": "Overture shows Dawn Food Products at 4500 N Lipan St"
+  },
+  {
+   "corporate_user": "McKesson",
+   "parcels": 1,
+   "sf": 131142.0,
+   "evidence": "Foremost-McKesson is McKesson's former name; mailing is McKesson's Southlake TX tax PO box"
+  },
+  {
+   "corporate_user": "Builders FirstSource (BMC)",
+   "parcels": 1,
+   "sf": 129000.0,
+   "evidence": "Overture shows Builders FirstSource at 7881 S Wheeling Ct; BMC merged into Builders FirstSource"
+  },
+  {
+   "corporate_user": "Thermo Fisher Scientific",
+   "parcels": 1,
+   "sf": 118815.0,
+   "evidence": "Fisher Scientific is a Thermo Fisher company; Overture shows Thermo Fisher Scientific on the adjoining Moline St parcel; mailing 300 Industry Dr, Pittsburgh (Fisher HQ)"
+  },
+  {
+   "corporate_user": "Veolia",
+   "parcels": 2,
+   "sf": 118425.0,
+   "evidence": "Overture shows Veolia Environmental Services at 9131 E 96th Ave; Veolia Transportation's Englewood transit yard at 2775 S Vallejo St"
+  },
+  {
+   "corporate_user": "RRD (Frederic Printing)",
+   "parcels": 1,
+   "sf": 117280.0,
+   "evidence": "Overture shows Frederic Printing, an RRD Company, at 14701 E 38th Ave; Consolidated Graphics is an RRD company"
+  },
+  {
+   "corporate_user": "Genuine Parts (NAPA)",
+   "parcels": 1,
+   "sf": 116660.0,
+   "evidence": "Overture shows NAPA Distribution Center at 2101 Highway 224"
+  },
+  {
+   "corporate_user": "Performance Food Group (Vistar)",
+   "parcels": 1,
+   "sf": 114362.0,
+   "evidence": "Overture shows Vistar Denver, a Performance Food Group company, at 6721 York St"
+  },
+  {
+   "corporate_user": "Hilleshog Seed (sugar beet seed)",
+   "parcels": 3,
+   "sf": 89148.0,
+   "evidence": "Overture shows Hilleshog Seed and Magno Seed at 1020 Sugarmill Rd, Longmont; the three parcels are its Sugarmill Rd seed facility"
+  },
+  {
+   "corporate_user": "Gates and Sons (concrete forming)",
+   "parcels": 2,
+   "sf": 87697.0,
+   "evidence": "Denver concrete forming equipment maker; owns its Elati St and W Bayaud Ave buildings near its HQ"
+  },
+  {
+   "corporate_user": "Bimbo Bakeries USA",
+   "parcels": 1,
+   "sf": 84550.0,
+   "evidence": "Overture shows Bimbo Bakeries USA at 7300 Brighton Rd; Rainbo is a Bimbo Bakeries brand"
+  },
+  {
+   "corporate_user": "UFP Industries",
+   "parcels": 1,
+   "sf": 78548.0,
+   "evidence": "Overture shows UFP Lafayette and Universal Forest Products at 1201 S Boulder Rd; mailing UFP HQ, Grand Rapids"
+  },
+  {
+   "corporate_user": "Kaycan / KBP Coil Coaters",
+   "parcels": 1,
+   "sf": 78110.0,
+   "evidence": "Overture shows KBP Coil Coaters and Kaycan at 3600 E 44th Ave"
+  },
+  {
+   "corporate_user": "Earle M. Jorgensen (Reliance)",
+   "parcels": 1,
+   "sf": 77096.0,
+   "evidence": "Overture shows EMJ Co at 6050 Downing St"
+  },
+  {
+   "corporate_user": "AutoNation",
+   "parcels": 1,
+   "sf": 76507.0,
+   "evidence": "Mailing 200 SW 1st Ave, Fort Lauderdale is AutoNation HQ; Overture shows Mile High Auto Auction on site (auto use, not small bay)"
+  },
+  {
+   "corporate_user": "Hoff Companies (Trimco Millwork)",
+   "parcels": 1,
+   "sf": 76160.0,
+   "evidence": "Overture shows Trimco Millwork at 15000 E 39th Ave; Hoff Companies is an Idaho building products group"
+  },
+  {
+   "corporate_user": "Gexpro (Rexel)",
+   "parcels": 1,
+   "sf": 65736.0,
+   "evidence": "General Supply and Services Inc does business as Gexpro, a Rexel company; Overture shows Rexel USA at 425 N Quivas St"
+  },
+  {
+   "corporate_user": "Alter Trading (scrap metal)",
+   "parcels": 1,
+   "sf": 65725.0,
+   "evidence": "Scrap metal recycler; Overture shows Iron And Metals Inc scrap yard at 5555 N Franklin St"
+  },
+  {
+   "corporate_user": "Thoutt Brothers Concrete",
+   "parcels": 1,
+   "sf": 60800.0,
+   "evidence": "Concrete contractor; mailing 5460 Tennyson St is next door to the 5384 Tennyson St parcel"
+  },
+  {
+   "corporate_user": "MYR Group (Sturgeon Electric)",
+   "parcels": 1,
+   "sf": 60548.0,
+   "evidence": "Overture shows Sturgeon Electric, a MYR Group company, at 12150 E 112th Ave"
+  },
+  {
+   "corporate_user": "Amalgamated Sugar",
+   "parcels": 1,
+   "sf": 56847.0,
+   "evidence": "Sugar beet processor (Boise HQ mailing); sugar industry property"
+  },
+  {
+   "corporate_user": "Darling Ingredients",
+   "parcels": 2,
+   "sf": 56837.0,
+   "evidence": "Overture shows DAR PRO Solutions and Darling Ingredients at 5701 and 5800 York St"
+  },
+  {
+   "corporate_user": "Emerson (Micro Motion)",
+   "parcels": 1,
+   "sf": 39052.0,
+   "evidence": "Emersub entities are Emerson subsidiaries; 5601 N 71st St is the Micro Motion campus in Boulder"
+  },
+  {
+   "corporate_user": "Stewart and Stevenson (Kirby Corp)",
+   "parcels": 1,
+   "sf": 29406.0,
+   "evidence": "Engine and power equipment distributor; Overture shows Thermo King of Denver service on site; mailing c/o CPC tax, Houston"
+  },
+  {
+   "corporate_user": "Occidental (Kerr-McGee gas gathering)",
+   "parcels": 1,
+   "sf": 26524.0,
+   "evidence": "Kerr-McGee Gathering is the Anadarko, now Occidental, gas gathering unit; a field facility, not small bay"
+  }
+ ],
+ "score_distribution_targets": {
+  "0-9": 0,
+  "10-19": 21,
+  "20-29": 270,
+  "30-39": 547,
+  "40-49": 509,
+  "50-59": 374,
+  "60-69": 150,
+  "70-79": 46,
+  "80-89": 10,
+  "90-99": 3
+ },
+ "top_tier": {
+  "buildings": 213,
+  "parcels": 138,
+  "owners": 101,
+  "sf": 11280991
+ },
+ "call_first": {
+  "buildings": 45,
+  "parcels": 25,
+  "owners": 20,
+  "sf": 3353127
+ },
+ "hold_unknown_watch": {
+  "buildings": 149,
+  "parcels": 95,
+  "owners": 66,
+  "sf": 8087222,
+  "label": "Hold unknown, worth a look",
+  "by_county": {
+   "Adams": {
+    "buildings": 30,
+    "parcels": 14,
+    "owners": 14,
+    "sf": 1011109
+   },
+   "Arapahoe": {
+    "buildings": 6,
+    "parcels": 6,
+    "owners": 5,
+    "sf": 521011
+   },
+   "Boulder": {
+    "buildings": 19,
+    "parcels": 11,
+    "owners": 6,
+    "sf": 927428
+   },
+   "Broomfield": {
+    "buildings": 6,
+    "parcels": 4,
+    "owners": 3,
+    "sf": 263648
+   },
+   "Denver": {
+    "buildings": 40,
+    "parcels": 40,
+    "owners": 26,
+    "sf": 4010413
+   },
+   "Douglas": {
+    "buildings": 3,
+    "parcels": 2,
+    "owners": 2,
+    "sf": 185774
+   },
+   "Jefferson": {
+    "buildings": 45,
+    "parcels": 18,
+    "owners": 10,
+    "sf": 1167839
+   }
+  },
+  "top_owners_by_sf": [
+   {
+    "owner": "Port Jeff family of LLCs (Boulder)",
+    "owner_class": "private_entity",
+    "buildings": 8,
+    "total_sf": 1723764.0,
+    "hold_unknown_parcels": 1,
+    "oldest_year_built": 1952.0,
+    "out_of_state": false,
+    "mail_state": "CO"
+   },
+   {
+    "owner": "5920 BOULDER LLC",
+    "owner_class": "private_entity",
+    "buildings": 7,
+    "total_sf": 453565.0,
+    "hold_unknown_parcels": 6,
+    "oldest_year_built": 1976.0,
+    "out_of_state": true,
+    "mail_state": "CA"
+   },
+   {
+    "owner": "COLE ID DENVER CO LLC",
+    "owner_class": "private_entity",
+    "buildings": 2,
+    "total_sf": 381144.0,
+    "hold_unknown_parcels": 1,
+    "oldest_year_built": 1974.0,
+    "out_of_state": true,
+    "mail_state": "MA"
+   },
+   {
+    "owner": "INDUSTRIAL PARTNERS LLC",
+    "owner_class": "private_entity",
+    "buildings": 2,
+    "total_sf": 359027.0,
+    "hold_unknown_parcels": 2,
+    "oldest_year_built": 1971.0,
+    "out_of_state": false,
+    "mail_state": "CO"
+   },
+   {
+    "owner": "TMP VENTURES LLC",
+    "owner_class": "private_entity",
+    "buildings": 5,
+    "total_sf": 217767.0,
+    "hold_unknown_parcels": 2,
+    "oldest_year_built": 1906.0,
+    "out_of_state": false,
+    "mail_state": "CO"
+   },
+   {
+    "owner": "ALTORFER COLORADO LLC",
+    "owner_class": "private_entity",
+    "buildings": 1,
+    "total_sf": 204000.0,
+    "hold_unknown_parcels": 1,
+    "oldest_year_built": 1982.0,
+    "out_of_state": true,
+    "mail_state": "IL"
+   },
+   {
+    "owner": "BUREAUCRAT REQUIRED SPE LLC",
+    "owner_class": "private_entity",
+    "buildings": 3,
+    "total_sf": 196100.0,
+    "hold_unknown_parcels": 2,
+    "oldest_year_built": 1977.0,
+    "out_of_state": true,
+    "mail_state": "CA"
+   },
+   {
+    "owner": "4800 E 48TH AVE LLC",
+    "owner_class": "private_entity",
+    "buildings": 2,
+    "total_sf": 192637.0,
+    "hold_unknown_parcels": 2,
+    "oldest_year_built": 1949.0,
+    "out_of_state": false,
+    "mail_state": "CO"
+   },
+   {
+    "owner": "SCG TABLE MOUNTAIN COMMERCE CENTER LLC",
+    "owner_class": "private_entity",
+    "buildings": 1,
+    "total_sf": 192500.0,
+    "hold_unknown_parcels": 1,
+    "oldest_year_built": 1998.0,
+    "out_of_state": true,
+    "mail_state": "IL"
+   },
+   {
+    "owner": "WONG LAI INC",
+    "owner_class": "private_entity",
+    "buildings": 1,
+    "total_sf": 165000.0,
+    "hold_unknown_parcels": 1,
+    "oldest_year_built": 1974.0,
+    "out_of_state": true,
+    "mail_state": "CA"
+   },
+   {
+    "owner": "RBF FAMILY LIMITED PARTNERSHIP",
+    "owner_class": "private_entity",
+    "buildings": 3,
+    "total_sf": 160213.0,
+    "hold_unknown_parcels": 3,
+    "oldest_year_built": 1972.0,
+    "out_of_state": false,
+    "mail_state": "CO"
+   },
+   {
+    "owner": "BDS IV CO 40TH AVENUE INDUSTRIAL LLC",
+    "owner_class": "private_entity",
+    "buildings": 1,
+    "total_sf": 157970.0,
+    "hold_unknown_parcels": 1,
+    "oldest_year_built": 1961.0,
+    "out_of_state": true,
+    "mail_state": "NY"
+   },
+   {
+    "owner": "W6TH LLC",
+    "owner_class": "private_entity",
+    "buildings": 2,
+    "total_sf": 141496.0,
+    "hold_unknown_parcels": 1,
+    "oldest_year_built": 1949.0,
+    "out_of_state": false,
+    "mail_state": "CO"
+   },
+   {
+    "owner": "H M PARTNERS",
+    "owner_class": "private_entity",
+    "buildings": 1,
+    "total_sf": 131343.0,
+    "hold_unknown_parcels": 1,
+    "oldest_year_built": 1999.0,
+    "out_of_state": true,
+    "mail_state": "KS"
+   },
+   {
+    "owner": "TURNPIKE FORESIGHT LLC",
+    "owner_class": "private_entity",
+    "buildings": 2,
+    "total_sf": 130600.0,
+    "hold_unknown_parcels": 2,
+    "oldest_year_built": 1970.0,
+    "out_of_state": false,
+    "mail_state": "CO"
+   }
+  ]
+ },
+ "institutional_owners_top": [
+  {
+   "owner": "Prologis",
+   "institution": "Prologis (incl. DCT and Duke)",
+   "parcels": 37,
+   "total_sf": 8371133.0,
+   "counties": "Adams, Denver"
+  },
+  {
+   "owner": "Majestic Realty",
+   "institution": "Majestic Realty (national developer)",
+   "parcels": 23,
+   "total_sf": 6160645.0,
+   "counties": "Adams"
+  },
+  {
+   "owner": "LIT Industrial (Clarion Partners)",
+   "institution": "LIT Industrial (Clarion Partners)",
+   "parcels": 22,
+   "total_sf": 4480155.0,
+   "counties": "Adams"
+  },
+  {
+   "owner": "First Industrial Realty Trust",
+   "institution": "Other industrial REITs",
+   "parcels": 26,
+   "total_sf": 3202259.0,
+   "counties": "Adams, Arapahoe, Broomfield, Denver, Jefferson"
+  },
+  {
+   "owner": "Hyde Development",
+   "institution": "Hyde Development / Mortenson Properties",
+   "parcels": 10,
+   "total_sf": 2865072.0,
+   "counties": "Adams, Arapahoe, Denver"
+  },
+  {
+   "owner": "St. Paul Fire and Marine Insurance (Travelers)",
+   "institution": "",
+   "parcels": 16,
+   "total_sf": 2447119.0,
+   "counties": "Adams, Denver"
+  },
+  {
+   "owner": "NorthPoint Development",
+   "institution": "NorthPoint Development",
+   "parcels": 3,
+   "total_sf": 1767008.0,
+   "counties": "Arapahoe"
+  },
+  {
+   "owner": "United Properties (Pohlad)",
+   "institution": "United Properties (Pohlad)",
+   "parcels": 5,
+   "total_sf": 1604524.0,
+   "counties": "Adams, Denver"
+  },
+  {
+   "owner": "STARBOARD PLATFORM BRIGHTON JV LLC",
+   "institution": "Starboard Realty Partners",
+   "parcels": 2,
+   "total_sf": 1372472.0,
+   "counties": "Adams"
+  },
+  {
+   "owner": "Hines",
+   "institution": "Hines",
+   "parcels": 6,
+   "total_sf": 1341650.0,
+   "counties": "Adams"
+  },
+  {
+   "owner": "Brennan Investment Group",
+   "institution": "Brennan Investment Group",
+   "parcels": 10,
+   "total_sf": 1340581.0,
+   "counties": "Adams, Arapahoe, Denver"
+  },
+  {
+   "owner": "CSHV MILE HIGH LOGISTICS LLC",
+   "institution": "Principal Real Estate Investors",
+   "parcels": 5,
+   "total_sf": 1181763.0,
+   "counties": "Denver"
+  },
+  {
+   "owner": "LBA Realty",
+   "institution": "LBA Realty (LBA Logistics funds)",
+   "parcels": 10,
+   "total_sf": 1173920.0,
+   "counties": "Adams, Arapahoe, Denver"
+  },
+  {
+   "owner": "PECOS I HOLDING ACQUISITION LLC",
+   "institution": "J.P. Morgan Global Alternatives",
+   "parcels": 3,
+   "total_sf": 1144875.0,
+   "counties": "Adams"
+  },
+  {
+   "owner": "PR-STOLTZ PROPCO RINO LLC",
+   "institution": "Stoltz Real Estate Partners (with PGIM Real Estate)",
+   "parcels": 3,
+   "total_sf": 1038275.0,
+   "counties": "Adams, Denver"
+  },
+  {
+   "owner": "PARK 70 BUILDING VENTURE #11 LLC",
+   "institution": "PGIM Real Estate (by SOS address)",
+   "parcels": 1,
+   "total_sf": 1016116.0,
+   "counties": "Adams"
+  },
+  {
+   "owner": "QUINTERO OWNER LLC",
+   "institution": "KKR (by SOS address)",
+   "parcels": 1,
+   "total_sf": 999780.0,
+   "counties": "Adams"
+  },
+  {
+   "owner": "74TH AVENUE CLAYTON STREET DENVER LLC",
+   "institution": "PCCP / Stonemont Financial Group",
+   "parcels": 2,
+   "total_sf": 930707.0,
+   "counties": "Adams, Jefferson"
+  },
+  {
+   "owner": "SUN EMPIRE ONE OWNER LLC",
+   "institution": "Principal Real Estate Investors",
+   "parcels": 2,
+   "total_sf": 874160.0,
+   "counties": "Adams"
+  },
+  {
+   "owner": "Cabot Properties",
+   "institution": "Cabot Properties",
+   "parcels": 4,
+   "total_sf": 816323.0,
+   "counties": "Arapahoe, Denver"
+  },
+  {
+   "owner": "AF5 DENVER LIGHT INDUSTRIAL LLC",
+   "institution": "Adler Real Estate Partners",
+   "parcels": 12,
+   "total_sf": 682861.0,
+   "counties": "Arapahoe, Denver, Douglas"
+  },
+  {
+   "owner": "CROSSROADS COMMERCE PARK INDUSTRIAL LLC",
+   "institution": "Principal Real Estate Investors",
+   "parcels": 3,
+   "total_sf": 672508.0,
+   "counties": "Adams"
+  },
+  {
+   "owner": "DEN INDUSTRIAL 2 LLC",
+   "institution": "Zurich Alternative Asset Management (advised investor)",
+   "parcels": 1,
+   "total_sf": 646975.0,
+   "counties": "Denver"
+  },
+  {
+   "owner": "IC INDUSTRIAL REIT",
+   "institution": "",
+   "parcels": 5,
+   "total_sf": 640685.0,
+   "counties": "Adams, Denver"
+  },
+  {
+   "owner": "25 NORTH INVESTORS SPE4-9 LLC",
+   "institution": "EverWest Real Estate Investors / Invesco",
+   "parcels": 6,
+   "total_sf": 595387.0,
+   "counties": "Adams"
+  }
+ ],
+ "largest_call_first_owners": [
+  {
+   "owner": "Watumull Properties Corp (Honolulu)",
+   "owner_class": "private_entity",
+   "owner_fit_score": 85,
+   "buildings": 37,
+   "total_sf": 2248868.0,
+   "max_years_held": 30.3,
+   "counties": "Adams, Arapahoe, Denver, Douglas, Jefferson",
+   "mail_state": "HI"
+  },
+  {
+   "owner": "Thomas family (Dallas)",
+   "owner_class": "private_entity",
+   "owner_fit_score": 78,
+   "buildings": 14,
+   "total_sf": 1523635.0,
+   "max_years_held": 16.1,
+   "counties": "Denver",
+   "mail_state": "TX"
+  },
+  {
+   "owner": "Tebo (Stephen D. Tebo, Boulder)",
+   "owner_class": "individual",
+   "owner_fit_score": 84,
+   "buildings": 26,
+   "total_sf": 1218548.0,
+   "max_years_held": 31.2,
+   "counties": "Adams, Boulder, Broomfield, Denver",
+   "mail_state": "CO"
+  },
+  {
+   "owner": "BENENSON,CHARLES B",
+   "owner_class": "individual",
+   "owner_fit_score": 90,
+   "buildings": 1,
+   "total_sf": 1048207.0,
+   "max_years_held": 31.6,
+   "counties": "Denver",
+   "mail_state": "CA"
+  },
+  {
+   "owner": "St. John Properties (Baltimore)",
+   "owner_class": "private_entity",
+   "owner_fit_score": 85,
+   "buildings": 25,
+   "total_sf": 1017018.0,
+   "max_years_held": 37.3,
+   "counties": "Broomfield, Jefferson",
+   "mail_state": "MD"
+  },
+  {
+   "owner": "GUNPARK PROPERTY LIMITED",
+   "owner_class": "private_entity",
+   "owner_fit_score": 90,
+   "buildings": 2,
+   "total_sf": 256849.0,
+   "max_years_held": 36.6,
+   "counties": "Boulder",
+   "mail_state": "CA"
+  },
+  {
+   "owner": "REEF FLATIRON LLC",
+   "owner_class": "private_entity",
+   "owner_fit_score": 78,
+   "buildings": 5,
+   "total_sf": 170944.0,
+   "max_years_held": 15.9,
+   "counties": "Boulder",
+   "mail_state": "WA"
+  },
+  {
+   "owner": "CAPRICE REALTY INVESTMENTS LLC",
+   "owner_class": "private_entity",
+   "owner_fit_score": 78,
+   "buildings": 3,
+   "total_sf": 159458.0,
+   "max_years_held": 17.8,
+   "counties": "Adams",
+   "mail_state": "FL"
+  },
+  {
+   "owner": "MCCARTHY GERALD M",
+   "owner_class": "individual",
+   "owner_fit_score": 90,
+   "buildings": 5,
+   "total_sf": 141896.0,
+   "max_years_held": 33.7,
+   "counties": "Boulder",
+   "mail_state": "CO"
+  },
+  {
+   "owner": "BUCKEYE INVESTMENTS",
+   "owner_class": "private_entity",
+   "owner_fit_score": 75,
+   "buildings": 2,
+   "total_sf": 130000.0,
+   "max_years_held": 49.3,
+   "counties": "Broomfield",
+   "mail_state": "CO"
+  },
+  {
+   "owner": "EMERALD INVESTMENTS TWO LTD",
+   "owner_class": "private_entity",
+   "owner_fit_score": 80,
+   "buildings": 6,
+   "total_sf": 129865.0,
+   "max_years_held": 38.8,
+   "counties": "Boulder",
+   "mail_state": "CO"
+  },
+  {
+   "owner": "2220 RAND LLC",
+   "owner_class": "private_entity",
+   "owner_fit_score": 80,
+   "buildings": 5,
+   "total_sf": 103722.0,
+   "max_years_held": 30.3,
+   "counties": "Adams, Jefferson",
+   "mail_state": "TN"
+  },
+  {
+   "owner": "WESTLAND DEVELOPMENT SERVICES I",
+   "owner_class": "individual",
+   "owner_fit_score": 75,
+   "buildings": 1,
+   "total_sf": 79983.0,
+   "max_years_held": 48.4,
+   "counties": "Boulder",
+   "mail_state": "CO"
+  },
+  {
+   "owner": "WARD J & J DENVER",
+   "owner_class": "individual",
+   "owner_fit_score": 75,
+   "buildings": 1,
+   "total_sf": 75165.0,
+   "max_years_held": 34.1,
+   "counties": "Denver",
+   "mail_state": "CO"
+  },
+  {
+   "owner": "GLASSER-SCHWARTZ INVESTMENTS",
+   "owner_class": "private_entity",
+   "owner_fit_score": 80,
+   "buildings": 2,
+   "total_sf": 71331.0,
+   "max_years_held": 33.0,
+   "counties": "Denver",
+   "mail_state": "CA"
+  }
+ ],
+ "largest_owners_by_qualifying_sf": [
+  {
+   "group_name": "Prologis",
+   "total_sf": 8371133.0,
+   "parcels": 37,
+   "owner_class": "institution",
+   "institution": "",
+   "mail_state": "CO",
+   "statuses": "institutional owner"
+  },
+  {
+   "group_name": "Majestic Realty",
+   "total_sf": 6160645.0,
+   "parcels": 23,
+   "owner_class": "institution",
+   "institution": "",
+   "mail_state": "CO",
+   "statuses": "institutional owner"
+  },
+  {
+   "group_name": "LIT Industrial (Clarion Partners)",
+   "total_sf": 4480155.0,
+   "parcels": 22,
+   "owner_class": "institution",
+   "institution": "LIT Industrial (Clarion Partners)",
+   "mail_state": "TX",
+   "statuses": "institutional owner"
+  },
+  {
+   "group_name": "First Industrial Realty Trust",
+   "total_sf": 3202259.0,
+   "parcels": 26,
+   "owner_class": "institution",
+   "institution": "Other industrial REITs",
+   "mail_state": "CO",
+   "statuses": "institutional owner"
+  },
+  {
+   "group_name": "Hyde Development",
+   "total_sf": 2865072.0,
+   "parcels": 10,
+   "owner_class": "institution",
+   "institution": "Hyde Development / Mortenson Properties",
+   "mail_state": "MN",
+   "statuses": "institutional owner"
+  },
+  {
+   "group_name": "DILLON REAL ESTATE CO INC",
+   "total_sf": 2474210.0,
+   "parcels": 7,
+   "owner_class": "private_entity",
+   "institution": "",
+   "mail_state": "OH",
+   "statuses": "excluded: owner-user"
+  },
+  {
+   "group_name": "KYNDRYL INC",
+   "total_sf": 2454006.0,
+   "parcels": 2,
+   "owner_class": "private_entity",
+   "institution": "",
+   "mail_state": "NC",
+   "statuses": "excluded: owner-user"
+  },
+  {
+   "group_name": "St. Paul Fire and Marine Insurance (Travelers)",
+   "total_sf": 2447119.0,
+   "parcels": 16,
+   "owner_class": "institution",
+   "institution": "",
+   "mail_state": "MN",
+   "statuses": "institutional owner"
+  },
+  {
+   "group_name": "Watumull Properties Corp (Honolulu)",
+   "total_sf": 2248868.0,
+   "parcels": 29,
+   "owner_class": "private_entity",
+   "institution": "",
+   "mail_state": "HI",
+   "statuses": "target"
+  },
+  {
+   "group_name": "MILLERCOORS LLC",
+   "total_sf": 2236088.0,
+   "parcels": 9,
+   "owner_class": "private_entity",
+   "institution": "",
+   "mail_state": "WI",
+   "statuses": "excluded: owner-user"
+  },
+  {
+   "group_name": "NorthPoint Development",
+   "total_sf": 1767008.0,
+   "parcels": 3,
+   "owner_class": "institution",
+   "institution": "NorthPoint Development",
+   "mail_state": "MO",
+   "statuses": "institutional owner"
+  },
+  {
+   "group_name": "Port Jeff family of LLCs (Boulder)",
+   "total_sf": 1723764.0,
+   "parcels": 7,
+   "owner_class": "private_entity",
+   "institution": "",
+   "mail_state": "CO",
+   "statuses": "target"
+  },
+  {
+   "group_name": "Public Storage",
+   "total_sf": 1706282.0,
+   "parcels": 18,
+   "owner_class": "institution",
+   "institution": "",
+   "mail_state": "AZ",
+   "statuses": "excluded: owner-user"
+  },
+  {
+   "group_name": "FURNITURE ROW COLO LLC",
+   "total_sf": 1668802.0,
+   "parcels": 10,
+   "owner_class": "private_entity",
+   "institution": "",
+   "mail_state": "CO",
+   "statuses": "excluded: owner-user"
+  },
+  {
+   "group_name": "Buckeye & 5th Street LLC (and co-tenants)",
+   "total_sf": 1631217.0,
+   "parcels": 14,
+   "owner_class": "private_entity",
+   "institution": "",
+   "mail_state": "AZ",
+   "statuses": "target"
+  },
+  {
+   "group_name": "United Properties (Pohlad)",
+   "total_sf": 1604524.0,
+   "parcels": 5,
+   "owner_class": "institution",
+   "institution": "United Properties (Pohlad)",
+   "mail_state": "MN",
+   "statuses": "institutional owner"
+  },
+  {
+   "group_name": "Thomas family (Dallas)",
+   "total_sf": 1523635.0,
+   "parcels": 14,
+   "owner_class": "private_entity",
+   "institution": "",
+   "mail_state": "TX",
+   "statuses": "target"
+  },
+  {
+   "group_name": "STARBOARD PLATFORM BRIGHTON JV LLC",
+   "total_sf": 1372472.0,
+   "parcels": 2,
+   "owner_class": "institution",
+   "institution": "Starboard Realty Partners",
+   "mail_state": "CA",
+   "statuses": "institutional owner"
+  },
+  {
+   "group_name": "Tebo (Stephen D. Tebo, Boulder)",
+   "total_sf": 1342362.0,
+   "parcels": 25,
+   "owner_class": "individual",
+   "institution": "",
+   "mail_state": "CO",
+   "statuses": "excluded: owner-user, target"
+  },
+  {
+   "group_name": "Hines",
+   "total_sf": 1341650.0,
+   "parcels": 6,
+   "owner_class": "institution",
+   "institution": "",
+   "mail_state": "CO",
+   "statuses": "institutional owner"
+  },
+  {
+   "group_name": "Brennan Investment Group",
+   "total_sf": 1340581.0,
+   "parcels": 10,
+   "owner_class": "institution",
+   "institution": "",
+   "mail_state": "IL",
+   "statuses": "institutional owner"
+  },
+  {
+   "group_name": "SHAMROCK FOODS COMPANY",
+   "total_sf": 1264816.0,
+   "parcels": 2,
+   "owner_class": "private_entity",
+   "institution": "",
+   "mail_state": "AZ",
+   "statuses": "excluded: owner-user"
+  },
+  {
+   "group_name": "BOTTLING GROUP LLC",
+   "total_sf": 1254825.0,
+   "parcels": 1,
+   "owner_class": "private_entity",
+   "institution": "",
+   "mail_state": "NY",
+   "statuses": "excluded: owner-user"
+  },
+  {
+   "group_name": "CSHV MILE HIGH LOGISTICS LLC",
+   "total_sf": 1181763.0,
+   "parcels": 5,
+   "owner_class": "institution",
+   "institution": "Principal Real Estate Investors",
+   "mail_state": "IA",
+   "statuses": "institutional owner"
+  },
+  {
+   "group_name": "LBA Realty",
+   "total_sf": 1173920.0,
+   "parcels": 10,
+   "owner_class": "institution",
+   "institution": "LBA Realty (LBA Logistics funds)",
+   "mail_state": "CA",
+   "statuses": "institutional owner"
+  }
+ ],
+ "speed_bay_known_parcels": [
+  {
+   "parcel_id": 182308301003,
+   "situs": "5901 E 58TH AVE",
+   "owner_name": "DC GROUP PROPERTIES LLC",
+   "latest_deed_date": "2008-05-12",
+   "salep": 5150000,
+   "deedtype": "WD",
+   "grantor": "PACEA LIMITED PARTNERSHIP",
+   "grantee": "DC GROUP PROPERTIES LLC",
+   "speed_bay_deed": false
+  },
+  {
+   "parcel_id": 182308302009,
+   "situs": "6125 E 56TH AVE",
+   "owner_name": "KEW REALTY CORPORATION",
+   "latest_deed_date": "2026-05-11",
+   "salep": 71500000,
+   "deedtype": "SWD",
+   "grantor": "KEW REALTY CORPORATION",
+   "grantee": "SB COMMERCE CITY EAT LLC, C/O SPEED BAY ACQUISITIONS LLC",
+   "speed_bay_deed": true
+  },
+  {
+   "parcel_id": 182308302064,
+   "situs": "6300 E 58TH AVE",
+   "owner_name": "KEW REALTY CORPORATION",
+   "latest_deed_date": "2026-05-11",
+   "salep": 71500000,
+   "deedtype": "SWD",
+   "grantor": "KEW REALTY CORPORATION",
+   "grantee": "SB COMMERCE CITY EAT LLC, C/O SPEED BAY ACQUISITIONS LLC",
+   "speed_bay_deed": true
+  },
+  {
+   "parcel_id": 182308302065,
+   "situs": "6000 E 58TH AVE",
+   "owner_name": "KEW REALTY CORPORATION",
+   "latest_deed_date": "2026-05-11",
+   "salep": 71500000,
+   "deedtype": "SWD",
+   "grantor": "KEW REALTY CORPORATION",
+   "grantee": "SB COMMERCE CITY EAT LLC, C/O SPEED BAY ACQUISITIONS LLC",
+   "speed_bay_deed": true
+  },
+  {
+   "parcel_id": 182308302067,
+   "situs": "5800 E 58TH AVE",
+   "owner_name": "KEW REALTY CORPORATION",
+   "latest_deed_date": "2026-05-11",
+   "salep": 71500000,
+   "deedtype": "SWD",
+   "grantor": "KEW REALTY CORPORATION",
+   "grantee": "SB COMMERCE CITY EAT LLC, C/O SPEED BAY ACQUISITIONS LLC",
+   "speed_bay_deed": true
+  },
+  {
+   "parcel_id": 182308302068,
+   "situs": "5750 E 58TH AVE",
+   "owner_name": "KEW REALTY CORPORATION",
+   "latest_deed_date": "2026-05-11",
+   "salep": 71500000,
+   "deedtype": "SWD",
+   "grantor": "KEW REALTY CORPORATION",
+   "grantee": "SB COMMERCE CITY EAT LLC, C/O SPEED BAY ACQUISITIONS LLC",
+   "speed_bay_deed": true
+  },
+  {
+   "parcel_id": 182308302069,
+   "situs": "5850 E 58TH AVE",
+   "owner_name": "5850 EAST 58TH AVENUE LLC",
+   "latest_deed_date": "2019-12-17",
+   "salep": 0,
+   "deedtype": "QC",
+   "grantor": "WONG-LETT PARTNERSHIP THE",
+   "grantee": "5850 EAST 58TH AVENUE LLC",
+   "speed_bay_deed": false
+  },
+  {
+   "parcel_id": 182308302070,
+   "situs": "5900 E 58TH AVE",
+   "owner_name": "KEW REALTY CORPORATION",
+   "latest_deed_date": "2026-05-11",
+   "salep": 71500000,
+   "deedtype": "SWD",
+   "grantor": "KEW REALTY CORPORATION",
+   "grantee": "SB COMMERCE CITY EAT LLC, C/O SPEED BAY ACQUISITIONS LLC",
+   "speed_bay_deed": true
+  },
+  {
+   "parcel_id": 182308302072,
+   "situs": "6050 E 58TH AVE",
+   "owner_name": "KEW REALTY CORPORATION",
+   "latest_deed_date": "2026-05-11",
+   "salep": 71500000,
+   "deedtype": "SWD",
+   "grantor": "KEW REALTY CORPORATION",
+   "grantee": "SB COMMERCE CITY EAT LLC, C/O SPEED BAY ACQUISITIONS LLC",
+   "speed_bay_deed": true
+  },
+  {
+   "parcel_id": 182317215011,
+   "situs": "5690 E 56TH AVE",
+   "owner_name": "KEW REALTY CORPORATION",
+   "latest_deed_date": "2026-05-11",
+   "salep": 71500000,
+   "deedtype": "SWD",
+   "grantor": "KEW REALTY CORPORATION",
+   "grantee": "SB COMMERCE CITY EAT LLC, C/O SPEED BAY ACQUISITIONS LLC",
+   "speed_bay_deed": true
+  },
+  {
+   "parcel_id": 182317215012,
+   "situs": "5700 E 56TH AVE",
+   "owner_name": "KEW REALTY CORPORATION",
+   "latest_deed_date": "2026-05-11",
+   "salep": 71500000,
+   "deedtype": "SWD",
+   "grantor": "KEW REALTY CORPORATION",
+   "grantee": "SB COMMERCE CITY EAT LLC, C/O SPEED BAY ACQUISITIONS LLC",
+   "speed_bay_deed": true
+  },
+  {
+   "parcel_id": 182317215013,
+   "situs": "5710 E 56TH AVE",
+   "owner_name": "KEW REALTY CORPORATION",
+   "latest_deed_date": "2026-05-11",
+   "salep": 71500000,
+   "deedtype": "SWD",
+   "grantor": "KEW REALTY CORPORATION",
+   "grantee": "SB COMMERCE CITY EAT LLC, C/O SPEED BAY ACQUISITIONS LLC",
+   "speed_bay_deed": true
+  }
+ ],
+ "footprint_agreement": {
+  "Adams": {
+   "compared": 768,
+   "agree_rate": 0.862,
+   "median_ratio": 1.01
+  },
+  "Arapahoe": {
+   "compared": 334,
+   "agree_rate": 0.868,
+   "median_ratio": 1.0
+  },
+  "Boulder": {
+   "compared": 351,
+   "agree_rate": 0.732,
+   "median_ratio": 0.97
+  },
+  "Broomfield": {
+   "compared": 69,
+   "agree_rate": 0.899,
+   "median_ratio": 1.01
+  },
+  "Denver": {
+   "compared": 944,
+   "agree_rate": 0.852,
+   "median_ratio": 1.0
+  },
+  "Douglas": {
+   "compared": 117,
+   "agree_rate": 0.803,
+   "median_ratio": 1.0
+  },
+  "Jefferson": {
+   "compared": 277,
+   "agree_rate": 0.892,
+   "median_ratio": 1.0
+  }
+ },
+ "geojson_mb": 2.41
+}

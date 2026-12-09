@@ -1,0 +1,495 @@
+{"ts": "2026-12-08T12:35:05", "step": "run", "metric": "start", "value": ["01_fetch_county", "02_fetch_overture", "03_standardize", "04_details", "05_spatial", "06_owners", "07_score", "08_export"], "note": "RUN_DATE=2026-12-08"}
+{"ts": "2026-12-08T12:35:06", "step": "01_fetch_county", "metric": "downloads_ok", "value": "jefferson, broomfield, boulder x4", "note": ""}
+{"ts": "2026-12-08T12:35:06", "step": "run", "metric": "done_01_fetch_county", "value": 0.3, "note": "seconds"}
+{"ts": "2026-12-08T12:35:06", "step": "02_fetch_overture", "metric": "buildings", "value": 486557, "note": ">= 200 m2"}
+{"ts": "2026-12-08T12:35:06", "step": "02_fetch_overture", "metric": "unit_addresses", "value": 410319, "note": ""}
+{"ts": "2026-12-08T12:35:06", "step": "02_fetch_overture", "metric": "places", "value": 223130, "note": ""}
+{"ts": "2026-12-08T12:35:06", "step": "run", "metric": "done_02_fetch_overture", "value": 0.1, "note": "seconds"}
+{"ts": "2026-12-08T12:35:14", "step": "03_standardize", "metric": "Adams_industrial_type_parcels", "value": 1704, "note": "any size"}
+{"ts": "2026-12-08T12:35:14", "step": "03_standardize", "metric": "Arapahoe_industrial_type_parcels", "value": 1052, "note": "any size"}
+{"ts": "2026-12-08T12:35:14", "step": "03_standardize", "metric": "Boulder_industrial_type_parcels", "value": 1268, "note": "any size"}
+{"ts": "2026-12-08T12:35:14", "step": "03_standardize", "metric": "Broomfield_industrial_type_parcels", "value": 147, "note": "any size"}
+{"ts": "2026-12-08T12:35:14", "step": "03_standardize", "metric": "Denver_industrial_type_parcels", "value": 2526, "note": "any size"}
+{"ts": "2026-12-08T12:35:14", "step": "03_standardize", "metric": "Douglas_industrial_type_parcels", "value": 591, "note": "any size"}
+{"ts": "2026-12-08T12:35:14", "step": "03_standardize", "metric": "Jefferson_industrial_type_parcels", "value": 1822, "note": "any size"}
+{"ts": "2026-12-08T12:35:16", "step": "03_standardize", "metric": "Adams_matched_to_composite", "value": 1700, "note": "of 1704"}
+{"ts": "2026-12-08T12:35:16", "step": "03_standardize", "metric": "Arapahoe_matched_to_composite", "value": 1044, "note": "of 1052"}
+{"ts": "2026-12-08T12:35:16", "step": "03_standardize", "metric": "Boulder_matched_to_composite", "value": 1049, "note": "of 1268"}
+{"ts": "2026-12-08T12:35:16", "step": "03_standardize", "metric": "Broomfield_matched_to_composite", "value": 146, "note": "of 147"}
+{"ts": "2026-12-08T12:35:16", "step": "03_standardize", "metric": "Denver_matched_to_composite", "value": 2518, "note": "of 2526"}
+{"ts": "2026-12-08T12:35:16", "step": "03_standardize", "metric": "Douglas_matched_to_composite", "value": 586, "note": "of 591"}
+{"ts": "2026-12-08T12:35:16", "step": "03_standardize", "metric": "Jefferson_matched_to_composite", "value": 1816, "note": "of 1822"}
+{"ts": "2026-12-08T12:35:16", "step": "03_standardize", "metric": "Adams_sf_ge_20000", "value": 797, "note": "in composite 796"}
+{"ts": "2026-12-08T12:35:16", "step": "03_standardize", "metric": "Arapahoe_sf_ge_20000", "value": 342, "note": "in composite 341"}
+{"ts": "2026-12-08T12:35:16", "step": "03_standardize", "metric": "Boulder_sf_ge_20000", "value": 353, "note": "in composite 351"}
+{"ts": "2026-12-08T12:35:16", "step": "03_standardize", "metric": "Broomfield_sf_ge_20000", "value": 73, "note": "in composite 72"}
+{"ts": "2026-12-08T12:35:16", "step": "03_standardize", "metric": "Denver_sf_ge_20000", "value": 964, "note": "in composite 961"}
+{"ts": "2026-12-08T12:35:16", "step": "03_standardize", "metric": "Douglas_sf_ge_20000", "value": 118, "note": "in composite 118"}
+{"ts": "2026-12-08T12:35:16", "step": "03_standardize", "metric": "Jefferson_sf_ge_20000", "value": 294, "note": "in composite 290"}
+{"ts": "2026-12-08T12:35:16", "step": "03_standardize", "metric": "parcels_after_filter", "value": 2929, "note": "unmatched dropped 12"}
+{"ts": "2026-12-08T12:35:16", "step": "run", "metric": "done_03_standardize", "value": 10.0, "note": "seconds"}
+{"ts": "2026-12-08T12:35:16", "step": "04_details", "metric": "Adams_hold_start_known", "value": 565, "note": "of 796; nominal-only 98"}
+{"ts": "2026-12-08T12:35:16", "step": "04_details", "metric": "Arapahoe_hold_start_known", "value": 218, "note": "of 341; nominal-only 76"}
+{"ts": "2026-12-08T12:35:16", "step": "04_details", "metric": "Boulder_hold_start_known", "value": 299, "note": "of 351; nominal-only 44"}
+{"ts": "2026-12-08T12:35:16", "step": "04_details", "metric": "Broomfield_hold_start_known", "value": 52, "note": "of 72; nominal-only 14"}
+{"ts": "2026-12-08T12:35:16", "step": "04_details", "metric": "Denver_hold_start_known", "value": 594, "note": "of 961; nominal-only 222"}
+{"ts": "2026-12-08T12:35:16", "step": "04_details", "metric": "Douglas_hold_start_known", "value": 94, "note": "of 118; nominal-only 9"}
+{"ts": "2026-12-08T12:35:16", "step": "04_details", "metric": "Jefferson_hold_start_known", "value": 165, "note": "of 290; nominal-only 115"}
+{"ts": "2026-12-08T12:35:16", "step": "run", "metric": "done_04_details", "value": 0.0, "note": "seconds"}
+{"ts": "2026-12-08T12:35:16", "step": "05_spatial", "metric": "parcel_outlines_loaded", "value": 2926, "note": ""}
+{"ts": "2026-12-08T12:35:16", "step": "05_spatial", "metric": "Adams_multi_tenant_likely", "value": 24, "note": "of 796"}
+{"ts": "2026-12-08T12:35:16", "step": "05_spatial", "metric": "Arapahoe_multi_tenant_likely", "value": 79, "note": "of 341"}
+{"ts": "2026-12-08T12:35:16", "step": "05_spatial", "metric": "Boulder_multi_tenant_likely", "value": 17, "note": "of 351"}
+{"ts": "2026-12-08T12:35:16", "step": "05_spatial", "metric": "Broomfield_multi_tenant_likely", "value": 53, "note": "of 72"}
+{"ts": "2026-12-08T12:35:16", "step": "05_spatial", "metric": "Denver_multi_tenant_likely", "value": 144, "note": "of 961"}
+{"ts": "2026-12-08T12:35:16", "step": "05_spatial", "metric": "Douglas_multi_tenant_likely", "value": 20, "note": "of 118"}
+{"ts": "2026-12-08T12:35:16", "step": "05_spatial", "metric": "Jefferson_multi_tenant_likely", "value": 52, "note": "of 290"}
+{"ts": "2026-12-08T12:35:16", "step": "05_spatial", "metric": "Adams_footprint_agree_rate", "value": 0.862, "note": "n=768 median ratio 1.01"}
+{"ts": "2026-12-08T12:35:16", "step": "05_spatial", "metric": "Arapahoe_footprint_agree_rate", "value": 0.868, "note": "n=334 median ratio 1.0"}
+{"ts": "2026-12-08T12:35:16", "step": "05_spatial", "metric": "Boulder_footprint_agree_rate", "value": 0.732, "note": "n=351 median ratio 0.97"}
+{"ts": "2026-12-08T12:35:16", "step": "05_spatial", "metric": "Broomfield_footprint_agree_rate", "value": 0.899, "note": "n=69 median ratio 1.01"}
+{"ts": "2026-12-08T12:35:16", "step": "05_spatial", "metric": "Denver_footprint_agree_rate", "value": 0.852, "note": "n=944 median ratio 1.0"}
+{"ts": "2026-12-08T12:35:16", "step": "05_spatial", "metric": "Douglas_footprint_agree_rate", "value": 0.803, "note": "n=117 median ratio 1.0"}
+{"ts": "2026-12-08T12:35:16", "step": "05_spatial", "metric": "Jefferson_footprint_agree_rate", "value": 0.892, "note": "n=277 median ratio 1.0"}
+{"ts": "2026-12-08T12:35:16", "step": "05_spatial", "metric": "parcels_without_outline", "value": 0, "note": ""}
+{"ts": "2026-12-08T12:35:16", "step": "run", "metric": "done_05_spatial", "value": 0.2, "note": "seconds"}
+{"ts": "2026-12-08T12:35:58", "step": "06_owners", "metric": "entities_matched_to_sos", "value": 1757, "note": "of 2237"}
+{"ts": "2026-12-08T12:35:59", "step": "06_owners", "metric": "owner_groups", "value": 2197, "note": ""}
+{"ts": "2026-12-08T12:35:59", "step": "06_owners", "metric": "speed_bay_known_address_parcels", "value": 12, "note": "composite owners: ['5850 EAST 58TH AVENUE LLC', 'DC GROUP PROPERTIES LLC', 'KEW REALTY CORPORATION']"}
+{"ts": "2026-12-08T12:35:59", "step": "06_owners", "metric": "speed_bay_latest_grantees", "value": {"SB COMMERCE CITY EAT LLC, C/O SPEED BAY ACQUISITIONS LLC": 10, "DC GROUP PROPERTIES LLC": 1, "5850 EAST 58TH AVENUE LLC": 1}, "note": ""}
+{"ts": "2026-12-08T12:35:59", "step": "06_owners", "metric": "speed_bay_name_parcels", "value": 0, "note": ""}
+{"ts": "2026-12-08T12:35:59", "step": "06_owners", "metric": "speed_bay_parcels", "value": 10, "note": ""}
+{"ts": "2026-12-08T12:35:59", "step": "06_owners", "metric": "owner_user_parcels", "value": 452, "note": "street match 327, place match 173"}
+{"ts": "2026-12-08T12:35:59", "step": "06_owners", "metric": "Adams_status", "value": {"target": 638, "excluded: owner-user": 133, "excluded: government/utility/rail/church/school": 11, "excluded: Speed Bay owned": 10, "excluded: no owner name": 4}, "note": ""}
+{"ts": "2026-12-08T12:35:59", "step": "06_owners", "metric": "Arapahoe_status", "value": {"target": 260, "excluded: owner-user": 65, "excluded: government/utility/rail/church/school": 11, "excluded: no owner name": 5}, "note": ""}
+{"ts": "2026-12-08T12:35:59", "step": "06_owners", "metric": "Boulder_status", "value": {"target": 303, "excluded: owner-user": 46, "excluded: government/utility/rail/church/school": 2}, "note": ""}
+{"ts": "2026-12-08T12:35:59", "step": "06_owners", "metric": "Broomfield_status", "value": {"target": 67, "excluded: owner-user": 4, "excluded: government/utility/rail/church/school": 1}, "note": ""}
+{"ts": "2026-12-08T12:35:59", "step": "06_owners", "metric": "Denver_status", "value": {"target": 796, "excluded: owner-user": 111, "excluded: government/utility/rail/church/school": 50, "excluded: no owner name": 4}, "note": ""}
+{"ts": "2026-12-08T12:35:59", "step": "06_owners", "metric": "Douglas_status", "value": {"target": 91, "excluded: owner-user": 21, "excluded: government/utility/rail/church/school": 6}, "note": ""}
+{"ts": "2026-12-08T12:35:59", "step": "06_owners", "metric": "Jefferson_status", "value": {"target": 227, "excluded: owner-user": 61, "excluded: government/utility/rail/church/school": 2}, "note": ""}
+{"ts": "2026-12-08T12:35:59", "step": "run", "metric": "done_06_owners", "value": 43.0, "note": "seconds"}
+{"ts": "2026-12-08T12:35:59", "step": "07_score", "metric": "Adams_tiers", "value": {"targets": 638, "top_tier": 52, "call_first": 7}, "note": ""}
+{"ts": "2026-12-08T12:35:59", "step": "07_score", "metric": "Arapahoe_tiers", "value": {"targets": 260, "top_tier": 16, "call_first": 3}, "note": ""}
+{"ts": "2026-12-08T12:35:59", "step": "07_score", "metric": "Boulder_tiers", "value": {"targets": 303, "top_tier": 44, "call_first": 9}, "note": ""}
+{"ts": "2026-12-08T12:35:59", "step": "07_score", "metric": "Broomfield_tiers", "value": {"targets": 67, "top_tier": 13, "call_first": 6}, "note": ""}
+{"ts": "2026-12-08T12:35:59", "step": "07_score", "metric": "Denver_tiers", "value": {"targets": 796, "top_tier": 47, "call_first": 11}, "note": ""}
+{"ts": "2026-12-08T12:35:59", "step": "07_score", "metric": "Douglas_tiers", "value": {"targets": 91, "top_tier": 2, "call_first": 1}, "note": ""}
+{"ts": "2026-12-08T12:35:59", "step": "07_score", "metric": "Jefferson_tiers", "value": {"targets": 227, "top_tier": 15, "call_first": 4}, "note": ""}
+{"ts": "2026-12-08T12:35:59", "step": "07_score", "metric": "top_tier_buildings", "value": 189, "note": ""}
+{"ts": "2026-12-08T12:35:59", "step": "07_score", "metric": "call_first_buildings", "value": 41, "note": ""}
+{"ts": "2026-12-08T12:35:59", "step": "run", "metric": "done_07_score", "value": 0.0, "note": "seconds"}
+{"ts": "2026-12-08T12:35:59", "step": "08_export", "metric": "geojson_mb", "value": 2.4, "note": "target < 8"}
+{"ts": "2026-12-08T12:36:00", "step": "08_export", "metric": "outputs_written", "value": "/Users/DrewsLaptop/Documents/5_Professional/SpeedBay/speedbay-small-bay-map/outputs/2026-12-08", "note": ""}
+{"ts": "2026-12-08T12:36:00", "step": "run", "metric": "done_08_export", "value": 0.4, "note": "seconds"}
+{"ts": "2026-12-08T12:45:05", "step": "run", "metric": "start", "value": ["03_standardize", "04_details", "05_spatial", "06_owners", "07_score", "08_export"], "note": "RUN_DATE=2026-12-08"}
+{"ts": "2026-12-08T12:45:13", "step": "03_standardize", "metric": "Adams_industrial_type_parcels", "value": 1704, "note": "any size"}
+{"ts": "2026-12-08T12:45:13", "step": "03_standardize", "metric": "Arapahoe_industrial_type_parcels", "value": 1052, "note": "any size"}
+{"ts": "2026-12-08T12:45:13", "step": "03_standardize", "metric": "Boulder_industrial_type_parcels", "value": 1268, "note": "any size"}
+{"ts": "2026-12-08T12:45:13", "step": "03_standardize", "metric": "Broomfield_industrial_type_parcels", "value": 147, "note": "any size"}
+{"ts": "2026-12-08T12:45:13", "step": "03_standardize", "metric": "Denver_industrial_type_parcels", "value": 2526, "note": "any size"}
+{"ts": "2026-12-08T12:45:13", "step": "03_standardize", "metric": "Douglas_industrial_type_parcels", "value": 591, "note": "any size"}
+{"ts": "2026-12-08T12:45:13", "step": "03_standardize", "metric": "Jefferson_industrial_type_parcels", "value": 1822, "note": "any size"}
+{"ts": "2026-12-08T12:45:15", "step": "03_standardize", "metric": "Adams_matched_to_composite", "value": 1700, "note": "of 1704"}
+{"ts": "2026-12-08T12:45:15", "step": "03_standardize", "metric": "Arapahoe_matched_to_composite", "value": 1044, "note": "of 1052"}
+{"ts": "2026-12-08T12:45:15", "step": "03_standardize", "metric": "Boulder_matched_to_composite", "value": 1049, "note": "of 1268"}
+{"ts": "2026-12-08T12:45:15", "step": "03_standardize", "metric": "Broomfield_matched_to_composite", "value": 146, "note": "of 147"}
+{"ts": "2026-12-08T12:45:15", "step": "03_standardize", "metric": "Denver_matched_to_composite", "value": 2518, "note": "of 2526"}
+{"ts": "2026-12-08T12:45:15", "step": "03_standardize", "metric": "Douglas_matched_to_composite", "value": 586, "note": "of 591"}
+{"ts": "2026-12-08T12:45:15", "step": "03_standardize", "metric": "Jefferson_matched_to_composite", "value": 1816, "note": "of 1822"}
+{"ts": "2026-12-08T12:45:15", "step": "03_standardize", "metric": "Adams_sf_ge_20000", "value": 797, "note": "in composite 796"}
+{"ts": "2026-12-08T12:45:15", "step": "03_standardize", "metric": "Arapahoe_sf_ge_20000", "value": 342, "note": "in composite 341"}
+{"ts": "2026-12-08T12:45:15", "step": "03_standardize", "metric": "Boulder_sf_ge_20000", "value": 353, "note": "in composite 351"}
+{"ts": "2026-12-08T12:45:15", "step": "03_standardize", "metric": "Broomfield_sf_ge_20000", "value": 73, "note": "in composite 72"}
+{"ts": "2026-12-08T12:45:15", "step": "03_standardize", "metric": "Denver_sf_ge_20000", "value": 964, "note": "in composite 961"}
+{"ts": "2026-12-08T12:45:15", "step": "03_standardize", "metric": "Douglas_sf_ge_20000", "value": 118, "note": "in composite 118"}
+{"ts": "2026-12-08T12:45:15", "step": "03_standardize", "metric": "Jefferson_sf_ge_20000", "value": 294, "note": "in composite 290"}
+{"ts": "2026-12-08T12:45:15", "step": "03_standardize", "metric": "parcels_after_filter", "value": 2929, "note": "unmatched dropped 12"}
+{"ts": "2026-12-08T12:45:15", "step": "run", "metric": "done_03_standardize", "value": 10.0, "note": "seconds"}
+{"ts": "2026-12-08T12:45:15", "step": "04_details", "metric": "Adams_hold_start_known", "value": 565, "note": "of 796; nominal-only 98"}
+{"ts": "2026-12-08T12:45:15", "step": "04_details", "metric": "Arapahoe_hold_start_known", "value": 218, "note": "of 341; nominal-only 76"}
+{"ts": "2026-12-08T12:45:15", "step": "04_details", "metric": "Boulder_hold_start_known", "value": 299, "note": "of 351; nominal-only 44"}
+{"ts": "2026-12-08T12:45:15", "step": "04_details", "metric": "Broomfield_hold_start_known", "value": 52, "note": "of 72; nominal-only 14"}
+{"ts": "2026-12-08T12:45:15", "step": "04_details", "metric": "Denver_hold_start_known", "value": 594, "note": "of 961; nominal-only 222"}
+{"ts": "2026-12-08T12:45:15", "step": "04_details", "metric": "Douglas_hold_start_known", "value": 94, "note": "of 118; nominal-only 9"}
+{"ts": "2026-12-08T12:45:15", "step": "04_details", "metric": "Jefferson_hold_start_known", "value": 165, "note": "of 290; nominal-only 115"}
+{"ts": "2026-12-08T12:45:15", "step": "run", "metric": "done_04_details", "value": 0.0, "note": "seconds"}
+{"ts": "2026-12-08T12:45:15", "step": "05_spatial", "metric": "parcel_outlines_loaded", "value": 2926, "note": ""}
+{"ts": "2026-12-08T12:45:15", "step": "05_spatial", "metric": "Adams_multi_tenant_likely", "value": 24, "note": "of 796"}
+{"ts": "2026-12-08T12:45:15", "step": "05_spatial", "metric": "Arapahoe_multi_tenant_likely", "value": 79, "note": "of 341"}
+{"ts": "2026-12-08T12:45:15", "step": "05_spatial", "metric": "Boulder_multi_tenant_likely", "value": 17, "note": "of 351"}
+{"ts": "2026-12-08T12:45:15", "step": "05_spatial", "metric": "Broomfield_multi_tenant_likely", "value": 53, "note": "of 72"}
+{"ts": "2026-12-08T12:45:15", "step": "05_spatial", "metric": "Denver_multi_tenant_likely", "value": 144, "note": "of 961"}
+{"ts": "2026-12-08T12:45:15", "step": "05_spatial", "metric": "Douglas_multi_tenant_likely", "value": 20, "note": "of 118"}
+{"ts": "2026-12-08T12:45:15", "step": "05_spatial", "metric": "Jefferson_multi_tenant_likely", "value": 52, "note": "of 290"}
+{"ts": "2026-12-08T12:45:15", "step": "05_spatial", "metric": "Adams_footprint_agree_rate", "value": 0.862, "note": "n=768 median ratio 1.01"}
+{"ts": "2026-12-08T12:45:15", "step": "05_spatial", "metric": "Arapahoe_footprint_agree_rate", "value": 0.868, "note": "n=334 median ratio 1.0"}
+{"ts": "2026-12-08T12:45:15", "step": "05_spatial", "metric": "Boulder_footprint_agree_rate", "value": 0.732, "note": "n=351 median ratio 0.97"}
+{"ts": "2026-12-08T12:45:15", "step": "05_spatial", "metric": "Broomfield_footprint_agree_rate", "value": 0.899, "note": "n=69 median ratio 1.01"}
+{"ts": "2026-12-08T12:45:15", "step": "05_spatial", "metric": "Denver_footprint_agree_rate", "value": 0.852, "note": "n=944 median ratio 1.0"}
+{"ts": "2026-12-08T12:45:15", "step": "05_spatial", "metric": "Douglas_footprint_agree_rate", "value": 0.803, "note": "n=117 median ratio 1.0"}
+{"ts": "2026-12-08T12:45:15", "step": "05_spatial", "metric": "Jefferson_footprint_agree_rate", "value": 0.892, "note": "n=277 median ratio 1.0"}
+{"ts": "2026-12-08T12:45:15", "step": "05_spatial", "metric": "parcels_without_outline", "value": 0, "note": ""}
+{"ts": "2026-12-08T12:45:15", "step": "run", "metric": "done_05_spatial", "value": 0.3, "note": "seconds"}
+{"ts": "2026-12-08T12:45:56", "step": "06_owners", "metric": "entities_matched_to_sos", "value": 1760, "note": "of 2258"}
+{"ts": "2026-12-08T12:45:57", "step": "06_owners", "metric": "owner_groups", "value": 2196, "note": ""}
+{"ts": "2026-12-08T12:45:57", "step": "06_owners", "metric": "corporate_user_parcels", "value": 88, "note": {"Public Storage": 16, "Furniture Row (Denver Mattress)": 10, "Molson Coors": 10, "U-Haul": 8, "Kroger (King Soopers)": 7, "Hunter Douglas": 6, "CoorsTek": 4, "Boise Cascade": 3, "Dawn Foods": 2, "Kyndryl (former IBM)": 2, "International Paper": 2, "Ball Corporation": 2, "Winsupply": 2, "Shamrock Foods": 2, "WM": 2, "Gates Corporation": 1, "PepsiCo": 1, "Earle M. Jorgensen (Reliance)": 1, "Cooper Lighting Solutions": 1, "Dollar General": 1, "Lowe's": 1, "Genuine Parts (NAPA)": 1, "Trader Joe's": 1, "Gexpro (Rexel)": 1, "RRD (Frederic Printing)": 1}}
+{"ts": "2026-12-08T12:45:57", "step": "06_owners", "metric": "speed_bay_known_address_parcels", "value": 12, "note": "composite owners: ['5850 EAST 58TH AVENUE LLC', 'DC GROUP PROPERTIES LLC', 'KEW REALTY CORPORATION']"}
+{"ts": "2026-12-08T12:45:57", "step": "06_owners", "metric": "speed_bay_latest_grantees", "value": {"SB COMMERCE CITY EAT LLC, C/O SPEED BAY ACQUISITIONS LLC": 10, "DC GROUP PROPERTIES LLC": 1, "5850 EAST 58TH AVENUE LLC": 1}, "note": ""}
+{"ts": "2026-12-08T12:45:57", "step": "06_owners", "metric": "speed_bay_name_parcels", "value": 0, "note": ""}
+{"ts": "2026-12-08T12:45:57", "step": "06_owners", "metric": "speed_bay_parcels", "value": 10, "note": ""}
+{"ts": "2026-12-08T12:45:57", "step": "06_owners", "metric": "owner_user_parcels", "value": 534, "note": "street match 327, place match 173"}
+{"ts": "2026-12-08T12:45:57", "step": "06_owners", "metric": "review_flag_parcels", "value": 180, "note": ""}
+{"ts": "2026-12-08T12:46:25", "step": "06_owners", "metric": "Adams_status", "value": {"target": 619, "excluded: owner-user": 152, "excluded: government/utility/rail/church/school": 11, "excluded: Speed Bay owned": 10, "excluded: no owner name": 4}, "note": ""}
+{"ts": "2026-12-08T12:46:25", "step": "06_owners", "metric": "Arapahoe_status", "value": {"target": 254, "excluded: owner-user": 70, "excluded: government/utility/rail/church/school": 12, "excluded: no owner name": 5}, "note": ""}
+{"ts": "2026-12-08T12:46:25", "step": "06_owners", "metric": "Boulder_status", "value": {"target": 302, "excluded: owner-user": 47, "excluded: government/utility/rail/church/school": 2}, "note": ""}
+{"ts": "2026-12-08T12:46:25", "step": "06_owners", "metric": "Broomfield_status", "value": {"target": 61, "excluded: owner-user": 10, "excluded: government/utility/rail/church/school": 1}, "note": ""}
+{"ts": "2026-12-08T12:46:25", "step": "06_owners", "metric": "Denver_status", "value": {"target": 759, "excluded: owner-user": 147, "excluded: government/utility/rail/church/school": 51, "excluded: no owner name": 4}, "note": ""}
+{"ts": "2026-12-08T12:46:25", "step": "06_owners", "metric": "Douglas_status", "value": {"target": 90, "excluded: owner-user": 22, "excluded: government/utility/rail/church/school": 6}, "note": ""}
+{"ts": "2026-12-08T12:46:25", "step": "06_owners", "metric": "Jefferson_status", "value": {"target": 214, "excluded: owner-user": 74, "excluded: government/utility/rail/church/school": 2}, "note": ""}
+{"ts": "2026-12-08T12:46:26", "step": "run", "metric": "done_06_owners", "value": 70.2, "note": "seconds"}
+{"ts": "2026-12-08T12:46:26", "step": "07_score", "metric": "Adams_tiers", "value": {"targets": 619, "top_tier": 40, "call_first": 3}, "note": ""}
+{"ts": "2026-12-08T12:46:26", "step": "07_score", "metric": "Arapahoe_tiers", "value": {"targets": 254, "top_tier": 11, "call_first": 2}, "note": ""}
+{"ts": "2026-12-08T12:46:26", "step": "07_score", "metric": "Boulder_tiers", "value": {"targets": 302, "top_tier": 43, "call_first": 9}, "note": ""}
+{"ts": "2026-12-08T12:46:26", "step": "07_score", "metric": "Broomfield_tiers", "value": {"targets": 61, "top_tier": 7, "call_first": 1}, "note": ""}
+{"ts": "2026-12-08T12:46:26", "step": "07_score", "metric": "Denver_tiers", "value": {"targets": 759, "top_tier": 40, "call_first": 8}, "note": ""}
+{"ts": "2026-12-08T12:46:26", "step": "07_score", "metric": "Douglas_tiers", "value": {"targets": 90, "top_tier": 1, "call_first": 1}, "note": ""}
+{"ts": "2026-12-08T12:46:26", "step": "07_score", "metric": "Jefferson_tiers", "value": {"targets": 214, "top_tier": 8, "call_first": 1}, "note": ""}
+{"ts": "2026-12-08T12:46:26", "step": "07_score", "metric": "top_tier_buildings", "value": 150, "note": ""}
+{"ts": "2026-12-08T12:46:26", "step": "07_score", "metric": "call_first_buildings", "value": 25, "note": ""}
+{"ts": "2026-12-08T12:46:26", "step": "run", "metric": "done_07_score", "value": 0.0, "note": "seconds"}
+{"ts": "2026-12-08T12:46:26", "step": "08_export", "metric": "geojson_mb", "value": 2.4, "note": "target < 8"}
+{"ts": "2026-12-08T12:46:26", "step": "08_export", "metric": "outputs_written", "value": "/Users/DrewsLaptop/Documents/5_Professional/SpeedBay/speedbay-small-bay-map/outputs/2026-12-08", "note": ""}
+{"ts": "2026-12-08T12:46:26", "step": "run", "metric": "done_08_export", "value": 0.4, "note": "seconds"}
+{"ts": "2026-12-08T12:48:37", "step": "run", "metric": "start", "value": ["06_owners", "07_score", "08_export"], "note": "RUN_DATE=2026-12-08"}
+{"ts": "2026-12-08T12:49:18", "step": "06_owners", "metric": "entities_matched_to_sos", "value": 1760, "note": "of 2258"}
+{"ts": "2026-12-08T12:49:19", "step": "06_owners", "metric": "alias_parcels", "value": 251, "note": {"Prologis": 34, "Watumull Properties Corp (Honolulu)": 29, "First Industrial Realty Trust": 26, "Majestic Realty": 23, "LIT Industrial (Clarion Partners)": 22, "Public Storage": 18, "St. Paul Fire and Marine Insurance (Travelers)": 16, "Buckeye & 5th Street LLC (and co-tenants)": 14, "Thomas family (Dallas)": 14, "Brennan Investment Group": 10, "Hyde Development": 10, "Port Jeff family of LLCs (Boulder)": 7, "Hines": 6, "United Properties (Pohlad)": 5, "Encompass": 5, "Cabot Properties": 4, "Becknell Industrial": 3, "NorthPoint Development": 3, "Ferguson": 2}}
+{"ts": "2026-12-08T12:49:19", "step": "06_owners", "metric": "owner_groups", "value": 2090, "note": ""}
+{"ts": "2026-12-08T12:49:19", "step": "06_owners", "metric": "corporate_user_parcels", "value": 90, "note": {"Public Storage": 18, "Furniture Row (Denver Mattress)": 10, "Molson Coors": 10, "U-Haul": 8, "Kroger (King Soopers)": 7, "Hunter Douglas": 6, "CoorsTek": 4, "Boise Cascade": 3, "Dawn Foods": 2, "Kyndryl (former IBM)": 2, "International Paper": 2, "Ball Corporation": 2, "Winsupply": 2, "Shamrock Foods": 2, "WM": 2, "Gates Corporation": 1, "PepsiCo": 1, "Earle M. Jorgensen (Reliance)": 1, "Cooper Lighting Solutions": 1, "Dollar General": 1, "Lowe's": 1, "Genuine Parts (NAPA)": 1, "Trader Joe's": 1, "Gexpro (Rexel)": 1, "RRD (Frederic Printing)": 1}}
+{"ts": "2026-12-08T12:49:19", "step": "06_owners", "metric": "speed_bay_known_address_parcels", "value": 12, "note": "composite owners: ['5850 EAST 58TH AVENUE LLC', 'DC GROUP PROPERTIES LLC', 'KEW REALTY CORPORATION']"}
+{"ts": "2026-12-08T12:49:19", "step": "06_owners", "metric": "speed_bay_latest_grantees", "value": {"SB COMMERCE CITY EAT LLC, C/O SPEED BAY ACQUISITIONS LLC": 10, "DC GROUP PROPERTIES LLC": 1, "5850 EAST 58TH AVENUE LLC": 1}, "note": ""}
+{"ts": "2026-12-08T12:49:19", "step": "06_owners", "metric": "speed_bay_name_parcels", "value": 0, "note": ""}
+{"ts": "2026-12-08T12:49:19", "step": "06_owners", "metric": "speed_bay_parcels", "value": 10, "note": ""}
+{"ts": "2026-12-08T12:49:19", "step": "06_owners", "metric": "owner_user_parcels", "value": 536, "note": "street match 327, place match 173"}
+{"ts": "2026-12-08T12:49:19", "step": "06_owners", "metric": "review_flag_parcels", "value": 177, "note": ""}
+{"ts": "2026-12-08T12:49:47", "step": "06_owners", "metric": "Adams_status", "value": {"target": 619, "excluded: owner-user": 152, "excluded: government/utility/rail/church/school": 11, "excluded: Speed Bay owned": 10, "excluded: no owner name": 4}, "note": ""}
+{"ts": "2026-12-08T12:49:47", "step": "06_owners", "metric": "Arapahoe_status", "value": {"target": 254, "excluded: owner-user": 70, "excluded: government/utility/rail/church/school": 12, "excluded: no owner name": 5}, "note": ""}
+{"ts": "2026-12-08T12:49:47", "step": "06_owners", "metric": "Boulder_status", "value": {"target": 302, "excluded: owner-user": 47, "excluded: government/utility/rail/church/school": 2}, "note": ""}
+{"ts": "2026-12-08T12:49:47", "step": "06_owners", "metric": "Broomfield_status", "value": {"target": 61, "excluded: owner-user": 10, "excluded: government/utility/rail/church/school": 1}, "note": ""}
+{"ts": "2026-12-08T12:49:47", "step": "06_owners", "metric": "Denver_status", "value": {"target": 757, "excluded: owner-user": 149, "excluded: government/utility/rail/church/school": 51, "excluded: no owner name": 4}, "note": ""}
+{"ts": "2026-12-08T12:49:47", "step": "06_owners", "metric": "Douglas_status", "value": {"target": 90, "excluded: owner-user": 22, "excluded: government/utility/rail/church/school": 6}, "note": ""}
+{"ts": "2026-12-08T12:49:47", "step": "06_owners", "metric": "Jefferson_status", "value": {"target": 214, "excluded: owner-user": 74, "excluded: government/utility/rail/church/school": 2}, "note": ""}
+{"ts": "2026-12-08T12:49:47", "step": "run", "metric": "done_06_owners", "value": 70.3, "note": "seconds"}
+{"ts": "2026-12-08T12:49:47", "step": "07_score", "metric": "Adams_tiers", "value": {"targets": 619, "top_tier": 44, "call_first": 4}, "note": ""}
+{"ts": "2026-12-08T12:49:47", "step": "07_score", "metric": "Arapahoe_tiers", "value": {"targets": 254, "top_tier": 11, "call_first": 2}, "note": ""}
+{"ts": "2026-12-08T12:49:47", "step": "07_score", "metric": "Boulder_tiers", "value": {"targets": 302, "top_tier": 43, "call_first": 9}, "note": ""}
+{"ts": "2026-12-08T12:49:47", "step": "07_score", "metric": "Broomfield_tiers", "value": {"targets": 61, "top_tier": 6, "call_first": 1}, "note": ""}
+{"ts": "2026-12-08T12:49:47", "step": "07_score", "metric": "Denver_tiers", "value": {"targets": 757, "top_tier": 40, "call_first": 8}, "note": ""}
+{"ts": "2026-12-08T12:49:47", "step": "07_score", "metric": "Douglas_tiers", "value": {"targets": 90, "top_tier": 1, "call_first": 1}, "note": ""}
+{"ts": "2026-12-08T12:49:47", "step": "07_score", "metric": "Jefferson_tiers", "value": {"targets": 214, "top_tier": 8, "call_first": 1}, "note": ""}
+{"ts": "2026-12-08T12:49:47", "step": "07_score", "metric": "top_tier_buildings", "value": 153, "note": ""}
+{"ts": "2026-12-08T12:49:47", "step": "07_score", "metric": "call_first_buildings", "value": 26, "note": ""}
+{"ts": "2026-12-08T12:49:47", "step": "run", "metric": "done_07_score", "value": 0.0, "note": "seconds"}
+{"ts": "2026-12-08T12:49:48", "step": "08_export", "metric": "geojson_mb", "value": 2.4, "note": "target < 8"}
+{"ts": "2026-12-08T12:49:48", "step": "08_export", "metric": "outputs_written", "value": "/Users/DrewsLaptop/Documents/5_Professional/SpeedBay/speedbay-small-bay-map/outputs/2026-12-08", "note": ""}
+{"ts": "2026-12-08T12:49:48", "step": "run", "metric": "done_08_export", "value": 0.3, "note": "seconds"}
+{"ts": "2026-12-08T13:27:16", "step": "run", "metric": "start", "value": ["07_score", "08_export"], "note": "RUN_DATE=2026-12-08"}
+{"ts": "2026-12-08T13:27:17", "step": "07_score", "metric": "hold_unknown_watch_parcels", "value": 155, "note": ""}
+{"ts": "2026-12-08T13:27:17", "step": "07_score", "metric": "Adams_tiers", "value": {"targets": 619, "top_tier": 44, "call_first": 4}, "note": ""}
+{"ts": "2026-12-08T13:27:17", "step": "07_score", "metric": "Arapahoe_tiers", "value": {"targets": 254, "top_tier": 11, "call_first": 2}, "note": ""}
+{"ts": "2026-12-08T13:27:17", "step": "07_score", "metric": "Boulder_tiers", "value": {"targets": 302, "top_tier": 43, "call_first": 9}, "note": ""}
+{"ts": "2026-12-08T13:27:17", "step": "07_score", "metric": "Broomfield_tiers", "value": {"targets": 61, "top_tier": 6, "call_first": 1}, "note": ""}
+{"ts": "2026-12-08T13:27:17", "step": "07_score", "metric": "Denver_tiers", "value": {"targets": 757, "top_tier": 40, "call_first": 8}, "note": ""}
+{"ts": "2026-12-08T13:27:17", "step": "07_score", "metric": "Douglas_tiers", "value": {"targets": 90, "top_tier": 1, "call_first": 1}, "note": ""}
+{"ts": "2026-12-08T13:27:17", "step": "07_score", "metric": "Jefferson_tiers", "value": {"targets": 214, "top_tier": 8, "call_first": 1}, "note": ""}
+{"ts": "2026-12-08T13:27:17", "step": "07_score", "metric": "top_tier_buildings", "value": 153, "note": ""}
+{"ts": "2026-12-08T13:27:17", "step": "07_score", "metric": "call_first_buildings", "value": 26, "note": ""}
+{"ts": "2026-12-08T13:27:17", "step": "run", "metric": "done_07_score", "value": 0.5, "note": "seconds"}
+{"ts": "2026-12-08T13:27:17", "step": "08_export", "metric": "geojson_mb", "value": 2.4, "note": "target < 8"}
+{"ts": "2026-12-08T13:27:17", "step": "08_export", "metric": "outputs_written", "value": "/Users/DrewsLaptop/Documents/5_Professional/SpeedBay/speedbay-small-bay-map/outputs/2026-12-08", "note": ""}
+{"ts": "2026-12-08T13:27:17", "step": "run", "metric": "done_08_export", "value": 0.4, "note": "seconds"}
+{"ts": "2026-12-08T13:27:37", "step": "run", "metric": "start", "value": ["07_score", "08_export"], "note": "RUN_DATE=2026-12-08"}
+{"ts": "2026-12-08T13:27:38", "step": "07_score", "metric": "hold_unknown_watch_parcels", "value": 148, "note": ""}
+{"ts": "2026-12-08T13:27:38", "step": "07_score", "metric": "Adams_tiers", "value": {"targets": 619, "top_tier": 44, "call_first": 4}, "note": ""}
+{"ts": "2026-12-08T13:27:38", "step": "07_score", "metric": "Arapahoe_tiers", "value": {"targets": 254, "top_tier": 11, "call_first": 2}, "note": ""}
+{"ts": "2026-12-08T13:27:38", "step": "07_score", "metric": "Boulder_tiers", "value": {"targets": 302, "top_tier": 43, "call_first": 9}, "note": ""}
+{"ts": "2026-12-08T13:27:38", "step": "07_score", "metric": "Broomfield_tiers", "value": {"targets": 61, "top_tier": 6, "call_first": 1}, "note": ""}
+{"ts": "2026-12-08T13:27:38", "step": "07_score", "metric": "Denver_tiers", "value": {"targets": 757, "top_tier": 40, "call_first": 8}, "note": ""}
+{"ts": "2026-12-08T13:27:38", "step": "07_score", "metric": "Douglas_tiers", "value": {"targets": 90, "top_tier": 1, "call_first": 1}, "note": ""}
+{"ts": "2026-12-08T13:27:38", "step": "07_score", "metric": "Jefferson_tiers", "value": {"targets": 214, "top_tier": 8, "call_first": 1}, "note": ""}
+{"ts": "2026-12-08T13:27:38", "step": "07_score", "metric": "top_tier_buildings", "value": 153, "note": ""}
+{"ts": "2026-12-08T13:27:38", "step": "07_score", "metric": "call_first_buildings", "value": 26, "note": ""}
+{"ts": "2026-12-08T13:27:38", "step": "run", "metric": "done_07_score", "value": 0.4, "note": "seconds"}
+{"ts": "2026-12-08T13:27:38", "step": "08_export", "metric": "geojson_mb", "value": 2.4, "note": "target < 8"}
+{"ts": "2026-12-08T13:27:38", "step": "08_export", "metric": "outputs_written", "value": "/Users/DrewsLaptop/Documents/5_Professional/SpeedBay/speedbay-small-bay-map/outputs/2026-12-08", "note": ""}
+{"ts": "2026-12-08T13:27:38", "step": "run", "metric": "done_08_export", "value": 0.4, "note": "seconds"}
+{"ts": "2026-12-08T13:28:47", "step": "run", "metric": "start", "value": ["06_owners", "07_score", "08_export"], "note": "RUN_DATE=2026-12-08"}
+{"ts": "2026-12-08T13:29:29", "step": "06_owners", "metric": "entities_matched_to_sos", "value": 1760, "note": "of 2258"}
+{"ts": "2026-12-08T13:29:29", "step": "06_owners", "metric": "alias_parcels", "value": 254, "note": {"Prologis": 37, "Watumull Properties Corp (Honolulu)": 29, "First Industrial Realty Trust": 26, "Majestic Realty": 23, "LIT Industrial (Clarion Partners)": 22, "Public Storage": 18, "St. Paul Fire and Marine Insurance (Travelers)": 16, "Buckeye & 5th Street LLC (and co-tenants)": 14, "Thomas family (Dallas)": 14, "Brennan Investment Group": 10, "Hyde Development": 10, "Port Jeff family of LLCs (Boulder)": 7, "Hines": 6, "United Properties (Pohlad)": 5, "Encompass": 5, "Cabot Properties": 4, "Becknell Industrial": 3, "NorthPoint Development": 3, "Ferguson": 2}}
+{"ts": "2026-12-08T13:29:29", "step": "06_owners", "metric": "owner_groups", "value": 2089, "note": ""}
+{"ts": "2026-12-08T13:29:29", "step": "06_owners", "metric": "corporate_user_parcels", "value": 108, "note": {"Public Storage": 18, "Furniture Row (Denver Mattress)": 10, "Molson Coors": 10, "U-Haul": 8, "Kroger (King Soopers)": 7, "Hunter Douglas": 6, "Alpine Lumber (Builders FirstSource)": 5, "CoorsTek": 4, "Safeway (Albertsons)": 3, "Boise Cascade": 3, "Kyndryl (former IBM)": 2, "BAE Systems (former Ball Aerospace)": 2, "Terumo Blood and Cell Technologies": 2, "International Paper": 2, "Ball Corporation": 2, "WM": 2, "Shamrock Foods": 2, "Winsupply": 2, "Dawn Foods": 2, "Wagner Equipment (Caterpillar dealer)": 2, "RRD (Frederic Printing)": 1, "Bimbo Bakeries USA": 1, "Gexpro (Rexel)": 1, "Trader Joe's": 1, "Genuine Parts (NAPA)": 1, "Lowe's": 1, "Jeppesen (Boeing)": 1, "Cooper Lighting Solutions": 1, "US Foods": 1, "Dollar General": 1, "Gates Corporation": 1, "Earle M. Jorgensen (Reliance)": 1, "Performance Food Group (Vistar)": 1, "PepsiCo": 1}}
+{"ts": "2026-12-08T13:29:29", "step": "06_owners", "metric": "speed_bay_known_address_parcels", "value": 12, "note": "composite owners: ['5850 EAST 58TH AVENUE LLC', 'DC GROUP PROPERTIES LLC', 'KEW REALTY CORPORATION']"}
+{"ts": "2026-12-08T13:29:30", "step": "06_owners", "metric": "speed_bay_latest_grantees", "value": {"SB COMMERCE CITY EAT LLC, C/O SPEED BAY ACQUISITIONS LLC": 10, "DC GROUP PROPERTIES LLC": 1, "5850 EAST 58TH AVENUE LLC": 1}, "note": ""}
+{"ts": "2026-12-08T13:29:30", "step": "06_owners", "metric": "speed_bay_name_parcels", "value": 0, "note": ""}
+{"ts": "2026-12-08T13:29:30", "step": "06_owners", "metric": "speed_bay_parcels", "value": 10, "note": ""}
+{"ts": "2026-12-08T13:29:30", "step": "06_owners", "metric": "owner_user_parcels", "value": 552, "note": "street match 327, place match 173"}
+{"ts": "2026-12-08T13:29:30", "step": "06_owners", "metric": "review_flag_parcels", "value": 163, "note": ""}
+{"ts": "2026-12-08T13:29:58", "step": "06_owners", "metric": "Adams_status", "value": {"target": 610, "excluded: owner-user": 161, "excluded: government/utility/rail/church/school": 11, "excluded: Speed Bay owned": 10, "excluded: no owner name": 4}, "note": ""}
+{"ts": "2026-12-08T13:29:58", "step": "06_owners", "metric": "Arapahoe_status", "value": {"target": 252, "excluded: owner-user": 72, "excluded: government/utility/rail/church/school": 12, "excluded: no owner name": 5}, "note": ""}
+{"ts": "2026-12-08T13:29:58", "step": "06_owners", "metric": "Boulder_status", "value": {"target": 302, "excluded: owner-user": 47, "excluded: government/utility/rail/church/school": 2}, "note": ""}
+{"ts": "2026-12-08T13:29:58", "step": "06_owners", "metric": "Broomfield_status", "value": {"target": 61, "excluded: owner-user": 10, "excluded: government/utility/rail/church/school": 1}, "note": ""}
+{"ts": "2026-12-08T13:29:58", "step": "06_owners", "metric": "Denver_status", "value": {"target": 754, "excluded: owner-user": 152, "excluded: government/utility/rail/church/school": 51, "excluded: no owner name": 4}, "note": ""}
+{"ts": "2026-12-08T13:29:58", "step": "06_owners", "metric": "Douglas_status", "value": {"target": 90, "excluded: owner-user": 22, "excluded: government/utility/rail/church/school": 6}, "note": ""}
+{"ts": "2026-12-08T13:29:58", "step": "06_owners", "metric": "Jefferson_status", "value": {"target": 212, "excluded: owner-user": 76, "excluded: government/utility/rail/church/school": 2}, "note": ""}
+{"ts": "2026-12-08T13:29:58", "step": "run", "metric": "done_06_owners", "value": 71.1, "note": "seconds"}
+{"ts": "2026-12-08T13:29:58", "step": "07_score", "metric": "hold_unknown_watch_parcels", "value": 134, "note": ""}
+{"ts": "2026-12-08T13:29:58", "step": "07_score", "metric": "Adams_tiers", "value": {"targets": 610, "top_tier": 44, "call_first": 4}, "note": ""}
+{"ts": "2026-12-08T13:29:58", "step": "07_score", "metric": "Arapahoe_tiers", "value": {"targets": 252, "top_tier": 11, "call_first": 2}, "note": ""}
+{"ts": "2026-12-08T13:29:58", "step": "07_score", "metric": "Boulder_tiers", "value": {"targets": 302, "top_tier": 43, "call_first": 9}, "note": ""}
+{"ts": "2026-12-08T13:29:58", "step": "07_score", "metric": "Broomfield_tiers", "value": {"targets": 61, "top_tier": 6, "call_first": 1}, "note": ""}
+{"ts": "2026-12-08T13:29:58", "step": "07_score", "metric": "Denver_tiers", "value": {"targets": 754, "top_tier": 40, "call_first": 8}, "note": ""}
+{"ts": "2026-12-08T13:29:58", "step": "07_score", "metric": "Douglas_tiers", "value": {"targets": 90, "top_tier": 1, "call_first": 1}, "note": ""}
+{"ts": "2026-12-08T13:29:58", "step": "07_score", "metric": "Jefferson_tiers", "value": {"targets": 212, "top_tier": 8, "call_first": 1}, "note": ""}
+{"ts": "2026-12-08T13:29:58", "step": "07_score", "metric": "top_tier_buildings", "value": 153, "note": ""}
+{"ts": "2026-12-08T13:29:58", "step": "07_score", "metric": "call_first_buildings", "value": 26, "note": ""}
+{"ts": "2026-12-08T13:29:58", "step": "run", "metric": "done_07_score", "value": 0.0, "note": "seconds"}
+{"ts": "2026-12-08T13:29:59", "step": "08_export", "metric": "geojson_mb", "value": 2.4, "note": "target < 8"}
+{"ts": "2026-12-08T13:29:59", "step": "08_export", "metric": "outputs_written", "value": "/Users/DrewsLaptop/Documents/5_Professional/SpeedBay/speedbay-small-bay-map/outputs/2026-12-08", "note": ""}
+{"ts": "2026-12-08T13:29:59", "step": "run", "metric": "done_08_export", "value": 0.4, "note": "seconds"}
+{"ts": "2026-12-08T13:50:11", "step": "run", "metric": "start", "value": ["06_owners", "07_score", "08_export"], "note": "RUN_DATE=2026-12-08"}
+{"ts": "2026-12-08T13:50:56", "step": "06_owners", "metric": "entities_matched_to_sos", "value": 1761, "note": "of 2263"}
+{"ts": "2026-12-08T13:50:56", "step": "06_owners", "metric": "alias_parcels", "value": 309, "note": {"Prologis": 37, "Watumull Properties Corp (Honolulu)": 29, "First Industrial Realty Trust": 26, "Tebo (Stephen D. Tebo, Boulder)": 25, "Majestic Realty": 23, "LIT Industrial (Clarion Partners)": 22, "St. John Properties (Baltimore)": 18, "Public Storage": 18, "St. Paul Fire and Marine Insurance (Travelers)": 16, "Buckeye & 5th Street LLC (and co-tenants)": 14, "Thomas family (Dallas)": 14, "LBA Realty": 10, "Hyde Development": 10, "Brennan Investment Group": 10, "Port Jeff family of LLCs (Boulder)": 7, "Hines": 6, "United Properties (Pohlad)": 5, "Encompass": 5, "Cabot Properties": 4, "Becknell Industrial": 3, "NorthPoint Development": 3, "Ferguson": 2, "Easterly Government Properties": 2}}
+{"ts": "2026-12-08T13:50:56", "step": "06_owners", "metric": "owner_groups", "value": 2067, "note": ""}
+{"ts": "2026-12-08T13:50:56", "step": "06_owners", "metric": "corporate_user_parcels", "value": 161, "note": {"Public Storage": 18, "Furniture Row (Denver Mattress)": 10, "Molson Coors": 10, "U-Haul": 8, "Kroger (King Soopers)": 7, "Rio Grande Co (building supply)": 7, "Hunter Douglas": 6, "Alpine Lumber (Builders FirstSource)": 5, "Hercules Industries (HVAC)": 5, "Iron Mountain": 4, "CoorsTek": 4, "Safeway (Albertsons)": 3, "Boise Cascade": 3, "Hilleshog Seed (sugar beet seed)": 3, "Veolia": 2, "Ball Corporation": 2, "WM": 2, "Winsupply": 2, "Shamrock Foods": 2, "Wagner Equipment (Caterpillar dealer)": 2, "UPS": 2, "International Paper": 2, "Darling Ingredients": 2, "The Denver Post (MediaNews Group)": 2, "Gates and Sons (concrete forming)": 2, "Wright and McGill (Eagle Claw)": 2, "Dawn Foods": 2, "Terumo Blood and Cell Technologies": 2, "Kyndryl (former IBM)": 2, "Nestle Purina": 2, "General Shale (brick)": 2, "BAE Systems (former Ball Aerospace)": 2, "Comcast (NBCUniversal)": 1, "Jeppesen (Boeing)": 1, "Builders FirstSource (BMC)": 1, "AutoNation": 1, "US Foods": 1, "Emerson (Micro Motion)": 1, "Gates Corporation": 1, "UFP Industries": 1, "Thoutt Brothers Concrete": 1, "Lockheed Martin": 1, "PepsiCo": 1, "Earle M. Jorgensen (Reliance)": 1, "Master Builders (construction chemicals, now Sika)": 1, "Thermo Fisher Scientific": 1, "Alter Trading (scrap metal)": 1, "Kaycan / KBP Coil Coaters": 1, "Gexpro (Rexel)": 1, "Occidental (Kerr-McGee gas gathering)": 1, "Amalgamated Sugar": 1, "Trader Joe's": 1, "Genuine Parts (NAPA)": 1, "MYR Group (Sturgeon Electric)": 1, "Performance Food Group (Vistar)": 1, "Public Service Co (Xcel Energy)": 1, "Lowe's": 1, "Bimbo Bakeries USA": 1, "Dollar General": 1, "McKesson": 1, "RRD (Frederic Printing)": 1, "Cooper Lighting Solutions": 1, "Stewart and Stevenson (Kirby Corp)": 1, "Hoff Companies (Trimco Millwork)": 1}}
+{"ts": "2026-12-08T13:50:56", "step": "06_owners", "metric": "speed_bay_known_address_parcels", "value": 12, "note": "composite owners: ['5850 EAST 58TH AVENUE LLC', 'DC GROUP PROPERTIES LLC', 'KEW REALTY CORPORATION']"}
+{"ts": "2026-12-08T13:50:57", "step": "06_owners", "metric": "speed_bay_latest_grantees", "value": {"SB COMMERCE CITY EAT LLC, C/O SPEED BAY ACQUISITIONS LLC": 10, "DC GROUP PROPERTIES LLC": 1, "5850 EAST 58TH AVENUE LLC": 1}, "note": ""}
+{"ts": "2026-12-08T13:50:57", "step": "06_owners", "metric": "speed_bay_name_parcels", "value": 0, "note": ""}
+{"ts": "2026-12-08T13:50:57", "step": "06_owners", "metric": "speed_bay_parcels", "value": 10, "note": ""}
+{"ts": "2026-12-08T13:50:57", "step": "06_owners", "metric": "self_storage_parcels", "value": 35, "note": "SF 2913759"}
+{"ts": "2026-12-08T13:50:57", "step": "06_owners", "metric": "owner_user_parcels", "value": 621, "note": "street match 327, place match 173"}
+{"ts": "2026-12-08T13:50:57", "step": "06_owners", "metric": "review_flag_parcels", "value": 129, "note": ""}
+{"ts": "2026-12-08T13:51:25", "step": "06_owners", "metric": "Adams_status", "value": {"target": 468, "excluded: owner-user": 175, "institutional owner": 126, "excluded: government/utility/rail/church/school": 13, "excluded: Speed Bay owned": 10, "excluded: no owner name": 4}, "note": ""}
+{"ts": "2026-12-08T13:51:25", "step": "06_owners", "metric": "Arapahoe_status", "value": {"target": 213, "excluded: owner-user": 79, "institutional owner": 30, "excluded: government/utility/rail/church/school": 14, "excluded: no owner name": 5}, "note": ""}
+{"ts": "2026-12-08T13:51:25", "step": "06_owners", "metric": "Boulder_status", "value": {"target": 284, "excluded: owner-user": 51, "institutional owner": 14, "excluded: government/utility/rail/church/school": 2}, "note": ""}
+{"ts": "2026-12-08T13:51:25", "step": "06_owners", "metric": "Broomfield_status", "value": {"target": 58, "excluded: owner-user": 10, "institutional owner": 3, "excluded: government/utility/rail/church/school": 1}, "note": ""}
+{"ts": "2026-12-08T13:51:25", "step": "06_owners", "metric": "Denver_status", "value": {"target": 627, "excluded: owner-user": 194, "institutional owner": 80, "excluded: government/utility/rail/church/school": 56, "excluded: no owner name": 4}, "note": ""}
+{"ts": "2026-12-08T13:51:25", "step": "06_owners", "metric": "Douglas_status", "value": {"target": 87, "excluded: owner-user": 23, "excluded: government/utility/rail/church/school": 6, "institutional owner": 2}, "note": ""}
+{"ts": "2026-12-08T13:51:25", "step": "06_owners", "metric": "Jefferson_status", "value": {"target": 205, "excluded: owner-user": 77, "institutional owner": 6, "excluded: government/utility/rail/church/school": 2}, "note": ""}
+{"ts": "2026-12-08T13:51:26", "step": "run", "metric": "done_06_owners", "value": 75.0, "note": "seconds"}
+{"ts": "2026-12-08T13:51:26", "step": "07_score", "metric": "hold_unknown_watch_parcels", "value": 95, "note": ""}
+{"ts": "2026-12-08T13:51:26", "step": "07_score", "metric": "Adams_tiers", "value": {"targets": 468, "top_tier": 39, "call_first": 4}, "note": ""}
+{"ts": "2026-12-08T13:51:26", "step": "07_score", "metric": "Arapahoe_tiers", "value": {"targets": 213, "top_tier": 11, "call_first": 2}, "note": ""}
+{"ts": "2026-12-08T13:51:26", "step": "07_score", "metric": "Boulder_tiers", "value": {"targets": 284, "top_tier": 42, "call_first": 9}, "note": ""}
+{"ts": "2026-12-08T13:51:26", "step": "07_score", "metric": "Broomfield_tiers", "value": {"targets": 58, "top_tier": 5, "call_first": 1}, "note": ""}
+{"ts": "2026-12-08T13:51:26", "step": "07_score", "metric": "Denver_tiers", "value": {"targets": 627, "top_tier": 32, "call_first": 7}, "note": ""}
+{"ts": "2026-12-08T13:51:26", "step": "07_score", "metric": "Douglas_tiers", "value": {"targets": 87, "top_tier": 1, "call_first": 1}, "note": ""}
+{"ts": "2026-12-08T13:51:26", "step": "07_score", "metric": "Jefferson_tiers", "value": {"targets": 205, "top_tier": 8, "call_first": 1}, "note": ""}
+{"ts": "2026-12-08T13:51:26", "step": "07_score", "metric": "top_tier_buildings", "value": 138, "note": ""}
+{"ts": "2026-12-08T13:51:26", "step": "07_score", "metric": "call_first_buildings", "value": 25, "note": ""}
+{"ts": "2026-12-08T13:51:26", "step": "run", "metric": "done_07_score", "value": 0.0, "note": "seconds"}
+{"ts": "2026-12-08T13:51:26", "step": "08_export", "metric": "geojson_mb", "value": 2.41, "note": "target < 8"}
+{"ts": "2026-12-08T13:51:26", "step": "08_export", "metric": "outputs_written", "value": "/Users/DrewsLaptop/Documents/5_Professional/SpeedBay/speedbay-small-bay-map/outputs/2026-12-08", "note": ""}
+{"ts": "2026-12-08T13:51:26", "step": "run", "metric": "done_08_export", "value": 0.4, "note": "seconds"}
+{"ts": "2026-12-08T13:52:16", "step": "run", "metric": "start", "value": ["06_owners", "07_score", "08_export"], "note": "RUN_DATE=2026-12-08"}
+{"ts": "2026-12-08T13:52:58", "step": "06_owners", "metric": "entities_matched_to_sos", "value": 1761, "note": "of 2263"}
+{"ts": "2026-12-08T13:52:59", "step": "06_owners", "metric": "alias_parcels", "value": 309, "note": {"Prologis": 37, "Watumull Properties Corp (Honolulu)": 29, "First Industrial Realty Trust": 26, "Tebo (Stephen D. Tebo, Boulder)": 25, "Majestic Realty": 23, "LIT Industrial (Clarion Partners)": 22, "St. John Properties (Baltimore)": 18, "Public Storage": 18, "St. Paul Fire and Marine Insurance (Travelers)": 16, "Buckeye & 5th Street LLC (and co-tenants)": 14, "Thomas family (Dallas)": 14, "LBA Realty": 10, "Hyde Development": 10, "Brennan Investment Group": 10, "Port Jeff family of LLCs (Boulder)": 7, "Hines": 6, "United Properties (Pohlad)": 5, "Encompass (Central Development)": 5, "Cabot Properties": 4, "Becknell Industrial": 3, "NorthPoint Development": 3, "Ferguson": 2, "Easterly Government Properties": 2}}
+{"ts": "2026-12-08T13:52:59", "step": "06_owners", "metric": "owner_groups", "value": 2067, "note": ""}
+{"ts": "2026-12-08T13:52:59", "step": "06_owners", "metric": "corporate_user_parcels", "value": 163, "note": {"Public Storage": 18, "Molson Coors": 10, "Furniture Row (Denver Mattress)": 10, "U-Haul": 8, "Rio Grande Co (building supply)": 7, "Kroger (King Soopers)": 7, "Hunter Douglas": 6, "Hercules Industries (HVAC)": 5, "Alpine Lumber (Builders FirstSource)": 5, "Iron Mountain": 4, "CoorsTek": 4, "Boise Cascade": 3, "Safeway (Albertsons)": 3, "Hilleshog Seed (sugar beet seed)": 3, "UPS": 2, "International Paper": 2, "Shamrock Foods": 2, "WM": 2, "Winsupply": 2, "Ball Corporation": 2, "Veolia": 2, "Darling Ingredients": 2, "The Denver Post (MediaNews Group)": 2, "Wagner Equipment (Caterpillar dealer)": 2, "General Shale (brick)": 2, "Wright and McGill (Eagle Claw)": 2, "Dawn Foods": 2, "Nestle Purina": 2, "Gates and Sons (concrete forming)": 2, "Kyndryl (former IBM)": 2, "BAE Systems (former Ball Aerospace)": 2, "Terumo Blood and Cell Technologies": 2, "Comcast (NBCUniversal)": 1, "AutoNation": 1, "Jeppesen (Boeing)": 1, "Earle M. Jorgensen (Reliance)": 1, "US Foods": 1, "Builders FirstSource (BMC)": 1, "Gates Corporation": 1, "Thoutt Brothers Concrete": 1, "Emerson (Micro Motion)": 1, "UFP Industries": 1, "Lockheed Martin": 1, "PepsiCo": 1, "Performance Food Group (Vistar)": 1, "Stewart and Stevenson (Kirby Corp)": 1, "Thermo Fisher Scientific": 1, "Alter Trading (scrap metal)": 1, "Kaycan / KBP Coil Coaters": 1, "Gexpro (Rexel)": 1, "Occidental (Kerr-McGee gas gathering)": 1, "Amalgamated Sugar": 1, "Trader Joe's": 1, "Genuine Parts (NAPA)": 1, "Master Builders (construction chemicals, now Sika)": 1, "MYR Group (Sturgeon Electric)": 1, "Public Service Co (Xcel Energy)": 1, "Lowe's": 1, "Bimbo Bakeries USA": 1, "Dollar General": 1, "Amazon": 1, "McKesson": 1, "RRD (Frederic Printing)": 1, "Medline Industries": 1, "Cooper Lighting Solutions": 1, "Hoff Companies (Trimco Millwork)": 1}}
+{"ts": "2026-12-08T13:52:59", "step": "06_owners", "metric": "speed_bay_known_address_parcels", "value": 12, "note": "composite owners: ['5850 EAST 58TH AVENUE LLC', 'DC GROUP PROPERTIES LLC', 'KEW REALTY CORPORATION']"}
+{"ts": "2026-12-08T13:52:59", "step": "06_owners", "metric": "speed_bay_latest_grantees", "value": {"SB COMMERCE CITY EAT LLC, C/O SPEED BAY ACQUISITIONS LLC": 10, "DC GROUP PROPERTIES LLC": 1, "5850 EAST 58TH AVENUE LLC": 1}, "note": ""}
+{"ts": "2026-12-08T13:52:59", "step": "06_owners", "metric": "speed_bay_name_parcels", "value": 0, "note": ""}
+{"ts": "2026-12-08T13:52:59", "step": "06_owners", "metric": "speed_bay_parcels", "value": 10, "note": ""}
+{"ts": "2026-12-08T13:52:59", "step": "06_owners", "metric": "self_storage_parcels", "value": 35, "note": "SF 2913759"}
+{"ts": "2026-12-08T13:52:59", "step": "06_owners", "metric": "owner_user_parcels", "value": 623, "note": "street match 327, place match 173"}
+{"ts": "2026-12-08T13:52:59", "step": "06_owners", "metric": "review_flag_parcels", "value": 129, "note": ""}
+{"ts": "2026-12-08T13:53:28", "step": "06_owners", "metric": "Adams_status", "value": {"target": 457, "excluded: owner-user": 177, "institutional owner": 135, "excluded: government/utility/rail/church/school": 13, "excluded: Speed Bay owned": 10, "excluded: no owner name": 4}, "note": ""}
+{"ts": "2026-12-08T13:53:28", "step": "06_owners", "metric": "Arapahoe_status", "value": {"target": 213, "excluded: owner-user": 79, "institutional owner": 30, "excluded: government/utility/rail/church/school": 14, "excluded: no owner name": 5}, "note": ""}
+{"ts": "2026-12-08T13:53:28", "step": "06_owners", "metric": "Boulder_status", "value": {"target": 284, "excluded: owner-user": 51, "institutional owner": 14, "excluded: government/utility/rail/church/school": 2}, "note": ""}
+{"ts": "2026-12-08T13:53:28", "step": "06_owners", "metric": "Broomfield_status", "value": {"target": 58, "excluded: owner-user": 10, "institutional owner": 3, "excluded: government/utility/rail/church/school": 1}, "note": ""}
+{"ts": "2026-12-08T13:53:28", "step": "06_owners", "metric": "Denver_status", "value": {"target": 626, "excluded: owner-user": 194, "institutional owner": 81, "excluded: government/utility/rail/church/school": 56, "excluded: no owner name": 4}, "note": ""}
+{"ts": "2026-12-08T13:53:28", "step": "06_owners", "metric": "Douglas_status", "value": {"target": 87, "excluded: owner-user": 23, "excluded: government/utility/rail/church/school": 6, "institutional owner": 2}, "note": ""}
+{"ts": "2026-12-08T13:53:28", "step": "06_owners", "metric": "Jefferson_status", "value": {"target": 205, "excluded: owner-user": 77, "institutional owner": 6, "excluded: government/utility/rail/church/school": 2}, "note": ""}
+{"ts": "2026-12-08T13:53:28", "step": "run", "metric": "done_06_owners", "value": 71.6, "note": "seconds"}
+{"ts": "2026-12-08T13:53:28", "step": "07_score", "metric": "hold_unknown_watch_parcels", "value": 95, "note": ""}
+{"ts": "2026-12-08T13:53:28", "step": "07_score", "metric": "Adams_tiers", "value": {"targets": 457, "top_tier": 39, "call_first": 4}, "note": ""}
+{"ts": "2026-12-08T13:53:28", "step": "07_score", "metric": "Arapahoe_tiers", "value": {"targets": 213, "top_tier": 11, "call_first": 2}, "note": ""}
+{"ts": "2026-12-08T13:53:28", "step": "07_score", "metric": "Boulder_tiers", "value": {"targets": 284, "top_tier": 42, "call_first": 9}, "note": ""}
+{"ts": "2026-12-08T13:53:28", "step": "07_score", "metric": "Broomfield_tiers", "value": {"targets": 58, "top_tier": 5, "call_first": 1}, "note": ""}
+{"ts": "2026-12-08T13:53:28", "step": "07_score", "metric": "Denver_tiers", "value": {"targets": 626, "top_tier": 32, "call_first": 7}, "note": ""}
+{"ts": "2026-12-08T13:53:28", "step": "07_score", "metric": "Douglas_tiers", "value": {"targets": 87, "top_tier": 1, "call_first": 1}, "note": ""}
+{"ts": "2026-12-08T13:53:28", "step": "07_score", "metric": "Jefferson_tiers", "value": {"targets": 205, "top_tier": 8, "call_first": 1}, "note": ""}
+{"ts": "2026-12-08T13:53:28", "step": "07_score", "metric": "top_tier_buildings", "value": 138, "note": ""}
+{"ts": "2026-12-08T13:53:28", "step": "07_score", "metric": "call_first_buildings", "value": 25, "note": ""}
+{"ts": "2026-12-08T13:53:28", "step": "run", "metric": "done_07_score", "value": 0.0, "note": "seconds"}
+{"ts": "2026-12-08T13:53:28", "step": "08_export", "metric": "geojson_mb", "value": 2.41, "note": "target < 8"}
+{"ts": "2026-12-08T13:53:28", "step": "08_export", "metric": "outputs_written", "value": "/Users/DrewsLaptop/Documents/5_Professional/SpeedBay/speedbay-small-bay-map/outputs/2026-12-08", "note": ""}
+{"ts": "2026-12-08T13:53:28", "step": "run", "metric": "done_08_export", "value": 0.4, "note": "seconds"}
+{"ts": "2026-12-08T14:18:41", "step": "run", "metric": "start", "value": ["01_fetch_county"], "note": "RUN_DATE=2026-12-08"}
+{"ts": "2026-12-08T14:18:41", "step": "01_fetch_county", "metric": "downloads_ok", "value": "jefferson, broomfield, boulder x4", "note": ""}
+{"ts": "2026-12-08T14:19:04", "step": "01_fetch_county", "metric": "denver_values_rows", "value": 2526, "note": ""}
+{"ts": "2026-12-08T14:19:13", "step": "01_fetch_county", "metric": "adams_values_rows", "value": 8530, "note": ""}
+{"ts": "2026-12-08T14:19:14", "step": "01_fetch_county", "metric": "douglas_values_rows", "value": 1216, "note": ""}
+{"ts": "2026-12-08T14:19:15", "step": "run", "metric": "done_01_fetch_county", "value": 33.7, "note": "seconds"}
+{"ts": "2026-12-08T14:20:20", "step": "run", "metric": "start", "value": ["03_standardize", "04_details", "05_spatial", "06_owners", "07_score", "08_export"], "note": "RUN_DATE=2026-12-08"}
+{"ts": "2026-12-08T14:20:29", "step": "03_standardize", "metric": "Adams_industrial_type_parcels", "value": 1704, "note": "any size"}
+{"ts": "2026-12-08T14:20:29", "step": "03_standardize", "metric": "Arapahoe_industrial_type_parcels", "value": 1052, "note": "any size"}
+{"ts": "2026-12-08T14:20:29", "step": "03_standardize", "metric": "Boulder_industrial_type_parcels", "value": 1268, "note": "any size"}
+{"ts": "2026-12-08T14:20:29", "step": "03_standardize", "metric": "Broomfield_industrial_type_parcels", "value": 147, "note": "any size"}
+{"ts": "2026-12-08T14:20:29", "step": "03_standardize", "metric": "Denver_industrial_type_parcels", "value": 2526, "note": "any size"}
+{"ts": "2026-12-08T14:20:29", "step": "03_standardize", "metric": "Douglas_industrial_type_parcels", "value": 591, "note": "any size"}
+{"ts": "2026-12-08T14:20:29", "step": "03_standardize", "metric": "Jefferson_industrial_type_parcels", "value": 1822, "note": "any size"}
+{"ts": "2026-12-08T14:20:31", "step": "03_standardize", "metric": "Adams_matched_to_composite", "value": 1700, "note": "of 1704"}
+{"ts": "2026-12-08T14:20:31", "step": "03_standardize", "metric": "Arapahoe_matched_to_composite", "value": 1044, "note": "of 1052"}
+{"ts": "2026-12-08T14:20:31", "step": "03_standardize", "metric": "Boulder_matched_to_composite", "value": 1049, "note": "of 1268"}
+{"ts": "2026-12-08T14:20:31", "step": "03_standardize", "metric": "Broomfield_matched_to_composite", "value": 146, "note": "of 147"}
+{"ts": "2026-12-08T14:20:31", "step": "03_standardize", "metric": "Denver_matched_to_composite", "value": 2518, "note": "of 2526"}
+{"ts": "2026-12-08T14:20:31", "step": "03_standardize", "metric": "Douglas_matched_to_composite", "value": 586, "note": "of 591"}
+{"ts": "2026-12-08T14:20:31", "step": "03_standardize", "metric": "Jefferson_matched_to_composite", "value": 1816, "note": "of 1822"}
+{"ts": "2026-12-08T14:20:31", "step": "03_standardize", "metric": "Adams_sf_ge_20000", "value": 797, "note": "in composite 796"}
+{"ts": "2026-12-08T14:20:31", "step": "03_standardize", "metric": "Arapahoe_sf_ge_20000", "value": 342, "note": "in composite 341"}
+{"ts": "2026-12-08T14:20:31", "step": "03_standardize", "metric": "Boulder_sf_ge_20000", "value": 353, "note": "in composite 351"}
+{"ts": "2026-12-08T14:20:31", "step": "03_standardize", "metric": "Broomfield_sf_ge_20000", "value": 73, "note": "in composite 72"}
+{"ts": "2026-12-08T14:20:31", "step": "03_standardize", "metric": "Denver_sf_ge_20000", "value": 964, "note": "in composite 961"}
+{"ts": "2026-12-08T14:20:31", "step": "03_standardize", "metric": "Douglas_sf_ge_20000", "value": 118, "note": "in composite 118"}
+{"ts": "2026-12-08T14:20:31", "step": "03_standardize", "metric": "Jefferson_sf_ge_20000", "value": 294, "note": "in composite 290"}
+{"ts": "2026-12-08T14:20:31", "step": "03_standardize", "metric": "parcels_after_filter", "value": 2929, "note": "unmatched dropped 12"}
+{"ts": "2026-12-08T14:20:32", "step": "run", "metric": "done_03_standardize", "value": 11.3, "note": "seconds"}
+{"ts": "2026-12-08T14:20:32", "step": "04_details", "metric": "Adams_hold_start_known", "value": 565, "note": "of 796; nominal-only 98"}
+{"ts": "2026-12-08T14:20:32", "step": "04_details", "metric": "Arapahoe_hold_start_known", "value": 218, "note": "of 341; nominal-only 76"}
+{"ts": "2026-12-08T14:20:32", "step": "04_details", "metric": "Boulder_hold_start_known", "value": 299, "note": "of 351; nominal-only 44"}
+{"ts": "2026-12-08T14:20:32", "step": "04_details", "metric": "Broomfield_hold_start_known", "value": 52, "note": "of 72; nominal-only 14"}
+{"ts": "2026-12-08T14:20:32", "step": "04_details", "metric": "Denver_hold_start_known", "value": 594, "note": "of 961; nominal-only 222"}
+{"ts": "2026-12-08T14:20:32", "step": "04_details", "metric": "Douglas_hold_start_known", "value": 94, "note": "of 118; nominal-only 9"}
+{"ts": "2026-12-08T14:20:32", "step": "04_details", "metric": "Jefferson_hold_start_known", "value": 165, "note": "of 290; nominal-only 115"}
+{"ts": "2026-12-08T14:20:32", "step": "run", "metric": "done_04_details", "value": 0.0, "note": "seconds"}
+{"ts": "2026-12-08T14:20:32", "step": "05_spatial", "metric": "parcel_outlines_loaded", "value": 2926, "note": ""}
+{"ts": "2026-12-08T14:20:32", "step": "05_spatial", "metric": "Adams_multi_tenant_likely", "value": 24, "note": "of 796"}
+{"ts": "2026-12-08T14:20:32", "step": "05_spatial", "metric": "Arapahoe_multi_tenant_likely", "value": 79, "note": "of 341"}
+{"ts": "2026-12-08T14:20:32", "step": "05_spatial", "metric": "Boulder_multi_tenant_likely", "value": 17, "note": "of 351"}
+{"ts": "2026-12-08T14:20:32", "step": "05_spatial", "metric": "Broomfield_multi_tenant_likely", "value": 53, "note": "of 72"}
+{"ts": "2026-12-08T14:20:32", "step": "05_spatial", "metric": "Denver_multi_tenant_likely", "value": 144, "note": "of 961"}
+{"ts": "2026-12-08T14:20:32", "step": "05_spatial", "metric": "Douglas_multi_tenant_likely", "value": 20, "note": "of 118"}
+{"ts": "2026-12-08T14:20:32", "step": "05_spatial", "metric": "Jefferson_multi_tenant_likely", "value": 52, "note": "of 290"}
+{"ts": "2026-12-08T14:20:32", "step": "05_spatial", "metric": "Adams_footprint_agree_rate", "value": 0.862, "note": "n=768 median ratio 1.01"}
+{"ts": "2026-12-08T14:20:32", "step": "05_spatial", "metric": "Arapahoe_footprint_agree_rate", "value": 0.868, "note": "n=334 median ratio 1.0"}
+{"ts": "2026-12-08T14:20:32", "step": "05_spatial", "metric": "Boulder_footprint_agree_rate", "value": 0.732, "note": "n=351 median ratio 0.97"}
+{"ts": "2026-12-08T14:20:32", "step": "05_spatial", "metric": "Broomfield_footprint_agree_rate", "value": 0.899, "note": "n=69 median ratio 1.01"}
+{"ts": "2026-12-08T14:20:32", "step": "05_spatial", "metric": "Denver_footprint_agree_rate", "value": 0.852, "note": "n=944 median ratio 1.0"}
+{"ts": "2026-12-08T14:20:32", "step": "05_spatial", "metric": "Douglas_footprint_agree_rate", "value": 0.803, "note": "n=117 median ratio 1.0"}
+{"ts": "2026-12-08T14:20:32", "step": "05_spatial", "metric": "Jefferson_footprint_agree_rate", "value": 0.892, "note": "n=277 median ratio 1.0"}
+{"ts": "2026-12-08T14:20:32", "step": "05_spatial", "metric": "parcels_without_outline", "value": 0, "note": ""}
+{"ts": "2026-12-08T14:20:32", "step": "run", "metric": "done_05_spatial", "value": 0.3, "note": "seconds"}
+{"ts": "2026-12-08T14:21:14", "step": "06_owners", "metric": "entities_matched_to_sos", "value": 1761, "note": "of 2263"}
+{"ts": "2026-12-08T14:21:15", "step": "06_owners", "metric": "alias_parcels", "value": 309, "note": {"Prologis": 37, "Watumull Properties Corp (Honolulu)": 29, "First Industrial Realty Trust": 26, "Tebo (Stephen D. Tebo, Boulder)": 25, "Majestic Realty": 23, "LIT Industrial (Clarion Partners)": 22, "St. John Properties (Baltimore)": 18, "Public Storage": 18, "St. Paul Fire and Marine Insurance (Travelers)": 16, "Buckeye & 5th Street LLC (and co-tenants)": 14, "Thomas family (Dallas)": 14, "LBA Realty": 10, "Hyde Development": 10, "Brennan Investment Group": 10, "Port Jeff family of LLCs (Boulder)": 7, "Hines": 6, "United Properties (Pohlad)": 5, "Encompass (Central Development)": 5, "Cabot Properties": 4, "Becknell Industrial": 3, "NorthPoint Development": 3, "Ferguson": 2, "Easterly Government Properties": 2}}
+{"ts": "2026-12-08T14:21:15", "step": "06_owners", "metric": "owner_groups", "value": 2067, "note": ""}
+{"ts": "2026-12-08T14:21:15", "step": "06_owners", "metric": "corporate_user_parcels", "value": 163, "note": {"Public Storage": 18, "Molson Coors": 10, "Furniture Row (Denver Mattress)": 10, "U-Haul": 8, "Rio Grande Co (building supply)": 7, "Kroger (King Soopers)": 7, "Hunter Douglas": 6, "Hercules Industries (HVAC)": 5, "Alpine Lumber (Builders FirstSource)": 5, "Iron Mountain": 4, "CoorsTek": 4, "Boise Cascade": 3, "Safeway (Albertsons)": 3, "Hilleshog Seed (sugar beet seed)": 3, "UPS": 2, "International Paper": 2, "Shamrock Foods": 2, "WM": 2, "Winsupply": 2, "Ball Corporation": 2, "Veolia": 2, "Darling Ingredients": 2, "The Denver Post (MediaNews Group)": 2, "Wagner Equipment (Caterpillar dealer)": 2, "General Shale (brick)": 2, "Wright and McGill (Eagle Claw)": 2, "Dawn Foods": 2, "Nestle Purina": 2, "Gates and Sons (concrete forming)": 2, "Kyndryl (former IBM)": 2, "BAE Systems (former Ball Aerospace)": 2, "Terumo Blood and Cell Technologies": 2, "Comcast (NBCUniversal)": 1, "AutoNation": 1, "Jeppesen (Boeing)": 1, "Earle M. Jorgensen (Reliance)": 1, "US Foods": 1, "Builders FirstSource (BMC)": 1, "Gates Corporation": 1, "Thoutt Brothers Concrete": 1, "Emerson (Micro Motion)": 1, "UFP Industries": 1, "Lockheed Martin": 1, "PepsiCo": 1, "Performance Food Group (Vistar)": 1, "Stewart and Stevenson (Kirby Corp)": 1, "Thermo Fisher Scientific": 1, "Alter Trading (scrap metal)": 1, "Kaycan / KBP Coil Coaters": 1, "Gexpro (Rexel)": 1, "Occidental (Kerr-McGee gas gathering)": 1, "Amalgamated Sugar": 1, "Trader Joe's": 1, "Genuine Parts (NAPA)": 1, "Master Builders (construction chemicals, now Sika)": 1, "MYR Group (Sturgeon Electric)": 1, "Public Service Co (Xcel Energy)": 1, "Lowe's": 1, "Bimbo Bakeries USA": 1, "Dollar General": 1, "Amazon": 1, "McKesson": 1, "RRD (Frederic Printing)": 1, "Medline Industries": 1, "Cooper Lighting Solutions": 1, "Hoff Companies (Trimco Millwork)": 1}}
+{"ts": "2026-12-08T14:21:15", "step": "06_owners", "metric": "speed_bay_known_address_parcels", "value": 12, "note": "composite owners: ['5850 EAST 58TH AVENUE LLC', 'DC GROUP PROPERTIES LLC', 'KEW REALTY CORPORATION']"}
+{"ts": "2026-12-08T14:21:15", "step": "06_owners", "metric": "speed_bay_latest_grantees", "value": {"SB COMMERCE CITY EAT LLC, C/O SPEED BAY ACQUISITIONS LLC": 10, "DC GROUP PROPERTIES LLC": 1, "5850 EAST 58TH AVENUE LLC": 1}, "note": ""}
+{"ts": "2026-12-08T14:21:15", "step": "06_owners", "metric": "speed_bay_name_parcels", "value": 0, "note": ""}
+{"ts": "2026-12-08T14:21:15", "step": "06_owners", "metric": "speed_bay_parcels", "value": 10, "note": ""}
+{"ts": "2026-12-08T14:21:15", "step": "06_owners", "metric": "self_storage_parcels", "value": 35, "note": "SF 2913759"}
+{"ts": "2026-12-08T14:21:15", "step": "06_owners", "metric": "owner_user_parcels", "value": 623, "note": "street match 327, place match 173"}
+{"ts": "2026-12-08T14:21:15", "step": "06_owners", "metric": "review_flag_parcels", "value": 129, "note": ""}
+{"ts": "2026-12-08T14:21:44", "step": "06_owners", "metric": "Adams_status", "value": {"target": 457, "excluded: owner-user": 177, "institutional owner": 135, "excluded: government/utility/rail/church/school": 13, "excluded: Speed Bay owned": 10, "excluded: no owner name": 4}, "note": ""}
+{"ts": "2026-12-08T14:21:44", "step": "06_owners", "metric": "Arapahoe_status", "value": {"target": 213, "excluded: owner-user": 79, "institutional owner": 30, "excluded: government/utility/rail/church/school": 14, "excluded: no owner name": 5}, "note": ""}
+{"ts": "2026-12-08T14:21:44", "step": "06_owners", "metric": "Boulder_status", "value": {"target": 284, "excluded: owner-user": 51, "institutional owner": 14, "excluded: government/utility/rail/church/school": 2}, "note": ""}
+{"ts": "2026-12-08T14:21:44", "step": "06_owners", "metric": "Broomfield_status", "value": {"target": 58, "excluded: owner-user": 10, "institutional owner": 3, "excluded: government/utility/rail/church/school": 1}, "note": ""}
+{"ts": "2026-12-08T14:21:44", "step": "06_owners", "metric": "Denver_status", "value": {"target": 626, "excluded: owner-user": 194, "institutional owner": 81, "excluded: government/utility/rail/church/school": 56, "excluded: no owner name": 4}, "note": ""}
+{"ts": "2026-12-08T14:21:44", "step": "06_owners", "metric": "Douglas_status", "value": {"target": 87, "excluded: owner-user": 23, "excluded: government/utility/rail/church/school": 6, "institutional owner": 2}, "note": ""}
+{"ts": "2026-12-08T14:21:44", "step": "06_owners", "metric": "Jefferson_status", "value": {"target": 205, "excluded: owner-user": 77, "institutional owner": 6, "excluded: government/utility/rail/church/school": 2}, "note": ""}
+{"ts": "2026-12-08T14:21:44", "step": "run", "metric": "done_06_owners", "value": 72.2, "note": "seconds"}
+{"ts": "2026-12-08T14:21:44", "step": "07_score", "metric": "hold_unknown_watch_parcels", "value": 95, "note": ""}
+{"ts": "2026-12-08T14:21:44", "step": "07_score", "metric": "Adams_tiers", "value": {"targets": 457, "top_tier": 39, "call_first": 4}, "note": ""}
+{"ts": "2026-12-08T14:21:44", "step": "07_score", "metric": "Arapahoe_tiers", "value": {"targets": 213, "top_tier": 11, "call_first": 2}, "note": ""}
+{"ts": "2026-12-08T14:21:44", "step": "07_score", "metric": "Boulder_tiers", "value": {"targets": 284, "top_tier": 42, "call_first": 9}, "note": ""}
+{"ts": "2026-12-08T14:21:44", "step": "07_score", "metric": "Broomfield_tiers", "value": {"targets": 58, "top_tier": 5, "call_first": 1}, "note": ""}
+{"ts": "2026-12-08T14:21:44", "step": "07_score", "metric": "Denver_tiers", "value": {"targets": 626, "top_tier": 32, "call_first": 7}, "note": ""}
+{"ts": "2026-12-08T14:21:44", "step": "07_score", "metric": "Douglas_tiers", "value": {"targets": 87, "top_tier": 1, "call_first": 1}, "note": ""}
+{"ts": "2026-12-08T14:21:44", "step": "07_score", "metric": "Jefferson_tiers", "value": {"targets": 205, "top_tier": 8, "call_first": 1}, "note": ""}
+{"ts": "2026-12-08T14:21:44", "step": "07_score", "metric": "top_tier_buildings", "value": 138, "note": ""}
+{"ts": "2026-12-08T14:21:44", "step": "07_score", "metric": "call_first_buildings", "value": 25, "note": ""}
+{"ts": "2026-12-08T14:21:44", "step": "run", "metric": "done_07_score", "value": 0.0, "note": "seconds"}
+{"ts": "2026-12-08T14:21:45", "step": "08_export", "metric": "geojson_mb", "value": 2.41, "note": "target < 8"}
+{"ts": "2026-12-08T14:21:45", "step": "08_export", "metric": "outputs_written", "value": "/Users/DrewsLaptop/Documents/5_Professional/SpeedBay/speedbay-small-bay-map/outputs/2026-12-08", "note": ""}
+{"ts": "2026-12-08T14:21:45", "step": "run", "metric": "done_08_export", "value": 0.4, "note": "seconds"}
+{"ts": "2026-12-08T14:22:11", "step": "run", "metric": "start", "value": ["03_standardize", "04_details", "05_spatial", "06_owners", "07_score", "08_export"], "note": "RUN_DATE=2026-12-08"}
+{"ts": "2026-12-08T14:22:19", "step": "03_standardize", "metric": "Adams_industrial_type_parcels", "value": 1704, "note": "any size"}
+{"ts": "2026-12-08T14:22:19", "step": "03_standardize", "metric": "Arapahoe_industrial_type_parcels", "value": 1052, "note": "any size"}
+{"ts": "2026-12-08T14:22:19", "step": "03_standardize", "metric": "Boulder_industrial_type_parcels", "value": 1268, "note": "any size"}
+{"ts": "2026-12-08T14:22:19", "step": "03_standardize", "metric": "Broomfield_industrial_type_parcels", "value": 147, "note": "any size"}
+{"ts": "2026-12-08T14:22:19", "step": "03_standardize", "metric": "Denver_industrial_type_parcels", "value": 2526, "note": "any size"}
+{"ts": "2026-12-08T14:22:19", "step": "03_standardize", "metric": "Douglas_industrial_type_parcels", "value": 591, "note": "any size"}
+{"ts": "2026-12-08T14:22:19", "step": "03_standardize", "metric": "Jefferson_industrial_type_parcels", "value": 1822, "note": "any size"}
+{"ts": "2026-12-08T14:22:21", "step": "03_standardize", "metric": "Adams_matched_to_composite", "value": 1700, "note": "of 1704"}
+{"ts": "2026-12-08T14:22:21", "step": "03_standardize", "metric": "Arapahoe_matched_to_composite", "value": 1044, "note": "of 1052"}
+{"ts": "2026-12-08T14:22:21", "step": "03_standardize", "metric": "Boulder_matched_to_composite", "value": 1049, "note": "of 1268"}
+{"ts": "2026-12-08T14:22:21", "step": "03_standardize", "metric": "Broomfield_matched_to_composite", "value": 146, "note": "of 147"}
+{"ts": "2026-12-08T14:22:21", "step": "03_standardize", "metric": "Denver_matched_to_composite", "value": 2518, "note": "of 2526"}
+{"ts": "2026-12-08T14:22:21", "step": "03_standardize", "metric": "Douglas_matched_to_composite", "value": 586, "note": "of 591"}
+{"ts": "2026-12-08T14:22:21", "step": "03_standardize", "metric": "Jefferson_matched_to_composite", "value": 1816, "note": "of 1822"}
+{"ts": "2026-12-08T14:22:21", "step": "03_standardize", "metric": "Adams_sf_ge_20000", "value": 797, "note": "in composite 796"}
+{"ts": "2026-12-08T14:22:21", "step": "03_standardize", "metric": "Arapahoe_sf_ge_20000", "value": 342, "note": "in composite 341"}
+{"ts": "2026-12-08T14:22:21", "step": "03_standardize", "metric": "Boulder_sf_ge_20000", "value": 353, "note": "in composite 351"}
+{"ts": "2026-12-08T14:22:21", "step": "03_standardize", "metric": "Broomfield_sf_ge_20000", "value": 73, "note": "in composite 72"}
+{"ts": "2026-12-08T14:22:21", "step": "03_standardize", "metric": "Denver_sf_ge_20000", "value": 964, "note": "in composite 961"}
+{"ts": "2026-12-08T14:22:21", "step": "03_standardize", "metric": "Douglas_sf_ge_20000", "value": 118, "note": "in composite 118"}
+{"ts": "2026-12-08T14:22:21", "step": "03_standardize", "metric": "Jefferson_sf_ge_20000", "value": 294, "note": "in composite 290"}
+{"ts": "2026-12-08T14:22:21", "step": "03_standardize", "metric": "parcels_after_filter", "value": 2929, "note": "unmatched dropped 12"}
+{"ts": "2026-12-08T14:22:21", "step": "run", "metric": "done_03_standardize", "value": 10.9, "note": "seconds"}
+{"ts": "2026-12-08T14:22:21", "step": "04_details", "metric": "Adams_hold_start_known", "value": 565, "note": "of 796; nominal-only 98"}
+{"ts": "2026-12-08T14:22:21", "step": "04_details", "metric": "Arapahoe_hold_start_known", "value": 218, "note": "of 341; nominal-only 76"}
+{"ts": "2026-12-08T14:22:21", "step": "04_details", "metric": "Boulder_hold_start_known", "value": 299, "note": "of 351; nominal-only 44"}
+{"ts": "2026-12-08T14:22:22", "step": "04_details", "metric": "Broomfield_hold_start_known", "value": 52, "note": "of 72; nominal-only 14"}
+{"ts": "2026-12-08T14:22:22", "step": "04_details", "metric": "Denver_hold_start_known", "value": 594, "note": "of 961; nominal-only 222"}
+{"ts": "2026-12-08T14:22:22", "step": "04_details", "metric": "Douglas_hold_start_known", "value": 94, "note": "of 118; nominal-only 9"}
+{"ts": "2026-12-08T14:22:22", "step": "04_details", "metric": "Jefferson_hold_start_known", "value": 165, "note": "of 290; nominal-only 115"}
+{"ts": "2026-12-08T14:22:22", "step": "run", "metric": "done_04_details", "value": 0.0, "note": "seconds"}
+{"ts": "2026-12-08T14:22:22", "step": "05_spatial", "metric": "parcel_outlines_loaded", "value": 2926, "note": ""}
+{"ts": "2026-12-08T14:22:22", "step": "05_spatial", "metric": "Adams_multi_tenant_likely", "value": 24, "note": "of 796"}
+{"ts": "2026-12-08T14:22:22", "step": "05_spatial", "metric": "Arapahoe_multi_tenant_likely", "value": 79, "note": "of 341"}
+{"ts": "2026-12-08T14:22:22", "step": "05_spatial", "metric": "Boulder_multi_tenant_likely", "value": 17, "note": "of 351"}
+{"ts": "2026-12-08T14:22:22", "step": "05_spatial", "metric": "Broomfield_multi_tenant_likely", "value": 53, "note": "of 72"}
+{"ts": "2026-12-08T14:22:22", "step": "05_spatial", "metric": "Denver_multi_tenant_likely", "value": 144, "note": "of 961"}
+{"ts": "2026-12-08T14:22:22", "step": "05_spatial", "metric": "Douglas_multi_tenant_likely", "value": 20, "note": "of 118"}
+{"ts": "2026-12-08T14:22:22", "step": "05_spatial", "metric": "Jefferson_multi_tenant_likely", "value": 52, "note": "of 290"}
+{"ts": "2026-12-08T14:22:22", "step": "05_spatial", "metric": "Adams_footprint_agree_rate", "value": 0.862, "note": "n=768 median ratio 1.01"}
+{"ts": "2026-12-08T14:22:22", "step": "05_spatial", "metric": "Arapahoe_footprint_agree_rate", "value": 0.868, "note": "n=334 median ratio 1.0"}
+{"ts": "2026-12-08T14:22:22", "step": "05_spatial", "metric": "Boulder_footprint_agree_rate", "value": 0.732, "note": "n=351 median ratio 0.97"}
+{"ts": "2026-12-08T14:22:22", "step": "05_spatial", "metric": "Broomfield_footprint_agree_rate", "value": 0.899, "note": "n=69 median ratio 1.01"}
+{"ts": "2026-12-08T14:22:22", "step": "05_spatial", "metric": "Denver_footprint_agree_rate", "value": 0.852, "note": "n=944 median ratio 1.0"}
+{"ts": "2026-12-08T14:22:22", "step": "05_spatial", "metric": "Douglas_footprint_agree_rate", "value": 0.803, "note": "n=117 median ratio 1.0"}
+{"ts": "2026-12-08T14:22:22", "step": "05_spatial", "metric": "Jefferson_footprint_agree_rate", "value": 0.892, "note": "n=277 median ratio 1.0"}
+{"ts": "2026-12-08T14:22:22", "step": "05_spatial", "metric": "parcels_without_outline", "value": 0, "note": ""}
+{"ts": "2026-12-08T14:22:22", "step": "run", "metric": "done_05_spatial", "value": 0.3, "note": "seconds"}
+{"ts": "2026-12-08T14:23:04", "step": "06_owners", "metric": "entities_matched_to_sos", "value": 1761, "note": "of 2263"}
+{"ts": "2026-12-08T14:23:05", "step": "06_owners", "metric": "alias_parcels", "value": 309, "note": {"Prologis": 37, "Watumull Properties Corp (Honolulu)": 29, "First Industrial Realty Trust": 26, "Tebo (Stephen D. Tebo, Boulder)": 25, "Majestic Realty": 23, "LIT Industrial (Clarion Partners)": 22, "St. John Properties (Baltimore)": 18, "Public Storage": 18, "St. Paul Fire and Marine Insurance (Travelers)": 16, "Buckeye & 5th Street LLC (and co-tenants)": 14, "Thomas family (Dallas)": 14, "LBA Realty": 10, "Hyde Development": 10, "Brennan Investment Group": 10, "Port Jeff family of LLCs (Boulder)": 7, "Hines": 6, "United Properties (Pohlad)": 5, "Encompass (Central Development)": 5, "Cabot Properties": 4, "Becknell Industrial": 3, "NorthPoint Development": 3, "Ferguson": 2, "Easterly Government Properties": 2}}
+{"ts": "2026-12-08T14:23:05", "step": "06_owners", "metric": "owner_groups", "value": 2067, "note": ""}
+{"ts": "2026-12-08T14:23:05", "step": "06_owners", "metric": "corporate_user_parcels", "value": 163, "note": {"Public Storage": 18, "Molson Coors": 10, "Furniture Row (Denver Mattress)": 10, "U-Haul": 8, "Rio Grande Co (building supply)": 7, "Kroger (King Soopers)": 7, "Hunter Douglas": 6, "Hercules Industries (HVAC)": 5, "Alpine Lumber (Builders FirstSource)": 5, "Iron Mountain": 4, "CoorsTek": 4, "Boise Cascade": 3, "Safeway (Albertsons)": 3, "Hilleshog Seed (sugar beet seed)": 3, "UPS": 2, "International Paper": 2, "Shamrock Foods": 2, "WM": 2, "Winsupply": 2, "Ball Corporation": 2, "Veolia": 2, "Darling Ingredients": 2, "The Denver Post (MediaNews Group)": 2, "Wagner Equipment (Caterpillar dealer)": 2, "General Shale (brick)": 2, "Wright and McGill (Eagle Claw)": 2, "Dawn Foods": 2, "Nestle Purina": 2, "Gates and Sons (concrete forming)": 2, "Kyndryl (former IBM)": 2, "BAE Systems (former Ball Aerospace)": 2, "Terumo Blood and Cell Technologies": 2, "Comcast (NBCUniversal)": 1, "AutoNation": 1, "Jeppesen (Boeing)": 1, "Earle M. Jorgensen (Reliance)": 1, "US Foods": 1, "Builders FirstSource (BMC)": 1, "Gates Corporation": 1, "Thoutt Brothers Concrete": 1, "Emerson (Micro Motion)": 1, "UFP Industries": 1, "Lockheed Martin": 1, "PepsiCo": 1, "Performance Food Group (Vistar)": 1, "Stewart and Stevenson (Kirby Corp)": 1, "Thermo Fisher Scientific": 1, "Alter Trading (scrap metal)": 1, "Kaycan / KBP Coil Coaters": 1, "Gexpro (Rexel)": 1, "Occidental (Kerr-McGee gas gathering)": 1, "Amalgamated Sugar": 1, "Trader Joe's": 1, "Genuine Parts (NAPA)": 1, "Master Builders (construction chemicals, now Sika)": 1, "MYR Group (Sturgeon Electric)": 1, "Public Service Co (Xcel Energy)": 1, "Lowe's": 1, "Bimbo Bakeries USA": 1, "Dollar General": 1, "Amazon": 1, "McKesson": 1, "RRD (Frederic Printing)": 1, "Medline Industries": 1, "Cooper Lighting Solutions": 1, "Hoff Companies (Trimco Millwork)": 1}}
+{"ts": "2026-12-08T14:23:05", "step": "06_owners", "metric": "speed_bay_known_address_parcels", "value": 12, "note": "composite owners: ['5850 EAST 58TH AVENUE LLC', 'DC GROUP PROPERTIES LLC', 'KEW REALTY CORPORATION']"}
+{"ts": "2026-12-08T14:23:05", "step": "06_owners", "metric": "speed_bay_latest_grantees", "value": {"SB COMMERCE CITY EAT LLC, C/O SPEED BAY ACQUISITIONS LLC": 10, "DC GROUP PROPERTIES LLC": 1, "5850 EAST 58TH AVENUE LLC": 1}, "note": ""}
+{"ts": "2026-12-08T14:23:05", "step": "06_owners", "metric": "speed_bay_name_parcels", "value": 0, "note": ""}
+{"ts": "2026-12-08T14:23:05", "step": "06_owners", "metric": "speed_bay_parcels", "value": 10, "note": ""}
+{"ts": "2026-12-08T14:23:06", "step": "06_owners", "metric": "self_storage_parcels", "value": 35, "note": "SF 2913759"}
+{"ts": "2026-12-08T14:23:06", "step": "06_owners", "metric": "owner_user_parcels", "value": 623, "note": "street match 327, place match 173"}
+{"ts": "2026-12-08T14:23:06", "step": "06_owners", "metric": "review_flag_parcels", "value": 129, "note": ""}
+{"ts": "2026-12-08T14:23:34", "step": "06_owners", "metric": "Adams_status", "value": {"target": 457, "excluded: owner-user": 177, "institutional owner": 135, "excluded: government/utility/rail/church/school": 13, "excluded: Speed Bay owned": 10, "excluded: no owner name": 4}, "note": ""}
+{"ts": "2026-12-08T14:23:34", "step": "06_owners", "metric": "Arapahoe_status", "value": {"target": 213, "excluded: owner-user": 79, "institutional owner": 30, "excluded: government/utility/rail/church/school": 14, "excluded: no owner name": 5}, "note": ""}
+{"ts": "2026-12-08T14:23:34", "step": "06_owners", "metric": "Boulder_status", "value": {"target": 284, "excluded: owner-user": 51, "institutional owner": 14, "excluded: government/utility/rail/church/school": 2}, "note": ""}
+{"ts": "2026-12-08T14:23:34", "step": "06_owners", "metric": "Broomfield_status", "value": {"target": 58, "excluded: owner-user": 10, "institutional owner": 3, "excluded: government/utility/rail/church/school": 1}, "note": ""}
+{"ts": "2026-12-08T14:23:34", "step": "06_owners", "metric": "Denver_status", "value": {"target": 626, "excluded: owner-user": 194, "institutional owner": 81, "excluded: government/utility/rail/church/school": 56, "excluded: no owner name": 4}, "note": ""}
+{"ts": "2026-12-08T14:23:34", "step": "06_owners", "metric": "Douglas_status", "value": {"target": 87, "excluded: owner-user": 23, "excluded: government/utility/rail/church/school": 6, "institutional owner": 2}, "note": ""}
+{"ts": "2026-12-08T14:23:34", "step": "06_owners", "metric": "Jefferson_status", "value": {"target": 205, "excluded: owner-user": 77, "institutional owner": 6, "excluded: government/utility/rail/church/school": 2}, "note": ""}
+{"ts": "2026-12-08T14:23:34", "step": "run", "metric": "done_06_owners", "value": 72.7, "note": "seconds"}
+{"ts": "2026-12-08T14:23:34", "step": "07_score", "metric": "hold_unknown_watch_parcels", "value": 95, "note": ""}
+{"ts": "2026-12-08T14:23:34", "step": "07_score", "metric": "Adams_tiers", "value": {"targets": 457, "top_tier": 39, "call_first": 4}, "note": ""}
+{"ts": "2026-12-08T14:23:34", "step": "07_score", "metric": "Arapahoe_tiers", "value": {"targets": 213, "top_tier": 11, "call_first": 2}, "note": ""}
+{"ts": "2026-12-08T14:23:34", "step": "07_score", "metric": "Boulder_tiers", "value": {"targets": 284, "top_tier": 42, "call_first": 9}, "note": ""}
+{"ts": "2026-12-08T14:23:34", "step": "07_score", "metric": "Broomfield_tiers", "value": {"targets": 58, "top_tier": 5, "call_first": 1}, "note": ""}
+{"ts": "2026-12-08T14:23:34", "step": "07_score", "metric": "Denver_tiers", "value": {"targets": 626, "top_tier": 32, "call_first": 7}, "note": ""}
+{"ts": "2026-12-08T14:23:34", "step": "07_score", "metric": "Douglas_tiers", "value": {"targets": 87, "top_tier": 1, "call_first": 1}, "note": ""}
+{"ts": "2026-12-08T14:23:34", "step": "07_score", "metric": "Jefferson_tiers", "value": {"targets": 205, "top_tier": 8, "call_first": 1}, "note": ""}
+{"ts": "2026-12-08T14:23:34", "step": "07_score", "metric": "top_tier_buildings", "value": 138, "note": ""}
+{"ts": "2026-12-08T14:23:34", "step": "07_score", "metric": "call_first_buildings", "value": 25, "note": ""}
+{"ts": "2026-12-08T14:23:35", "step": "run", "metric": "done_07_score", "value": 0.0, "note": "seconds"}
+{"ts": "2026-12-08T14:23:35", "step": "08_export", "metric": "geojson_mb", "value": 2.41, "note": "target < 8"}
+{"ts": "2026-12-08T14:23:35", "step": "08_export", "metric": "outputs_written", "value": "/Users/DrewsLaptop/Documents/5_Professional/SpeedBay/speedbay-small-bay-map/outputs/2026-12-08", "note": ""}
+{"ts": "2026-12-08T14:23:35", "step": "run", "metric": "done_08_export", "value": 0.4, "note": "seconds"}
