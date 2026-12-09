@@ -3,6 +3,10 @@
 Building SF is the sum of the industrial, warehouse and flex buildings on the parcel (config
 industrial_types). Year built: oldest, and SF-weighted. Owner, mailing address, situs, land use,
 last sale and centroid come from the statewide composite (Denver: the city's own parcel layer).
+Assessor values: actual_value is the county's own total actual value where its source is newer than the
+composite (Denver, Adams, Douglas, Boulder: current tax year pulls), else the composite apprValTot
+(Jefferson: its 2025 reappraisal sheet is the same cycle, used only when the composite has none; Arapahoe:
+CAMA Market_Val is not a total value; Broomfield: no value in its extract). assessed_value only where a county publishes it (Denver, Adams, Douglas, Boulder); never computed.
 Funnel counts per county are logged at each stage and saved for the summary.
 """
 from __future__ import annotations
@@ -19,7 +23,7 @@ from lib.common import interim_dir, load_config, log, raw_dir
 
 STEP = "03_standardize"
 COMP_COLS = ["parcel_id", "account", "owner", "owner2", "ownerAdd", "ownAddCty", "ownAddStt", "ownAddZip",
-             "situsAdd", "sitAddCty", "landUseDsc", "saleDate", "salePrice", "_lat", "_lon"]
+             "situsAdd", "sitAddCty", "landUseDsc", "saleDate", "salePrice", "apprValTot", "_lat", "_lon"]
 
 
 def num(s) -> pd.Series:
@@ -49,6 +53,45 @@ def rollup(b: pd.DataFrame, key: str, county: str) -> pd.DataFrame:
     return out
 
 
+def pos(s) -> pd.Series:
+    """Values of 0 or less are blanks in the assessor files."""
+    v = num(s)
+    return v.where(v > 0)
+
+
+def county_values(rd: Path) -> dict[str, pd.DataFrame]:
+    """Per county: key -> src_actual_value, src_assessed_value, src_value_source (newer than the composite)."""
+    out = {}
+    d = pd.read_parquet(rd / "denver_values.parquet").drop_duplicates("SCHEDNUM")
+    out["Denver"] = pd.DataFrame({"key": d.SCHEDNUM.astype(str), "src_actual_value": pos(d.APPRAISED_TOTAL_VALUE),
+                                  "src_assessed_value": pos(d.ASSESSED_TOTAL_VALUE_LOCAL),
+                                  "src_value_source": "Denver parcels layer"})
+    a = pd.read_parquet(rd / "adams_values.parquet").drop_duplicates("ACCOUNTNO")
+    a = a.groupby("PARCELNB")[["ACTTOTALVAL", "ASDTOTALVAL"]].sum(min_count=1).reset_index()
+    out["Adams"] = pd.DataFrame({"key": a.PARCELNB.astype(str), "src_actual_value": pos(a.ACTTOTALVAL),
+                                 "src_assessed_value": pos(a.ASDTOTALVAL), "src_value_source": "Adams Property_Values"})
+    g = pd.read_parquet(rd / "douglas_values.parquet").drop_duplicates("ValueKey")
+    g = g.groupby("ACCOUNT_NO")[["ACTUAL_VALUE", "ASSESSED_VALUE"]].sum(min_count=1).reset_index()
+    out["Douglas"] = pd.DataFrame({"key": g.ACCOUNT_NO.astype(str), "src_actual_value": pos(g.ACTUAL_VALUE),
+                                   "src_assessed_value": pos(g.ASSESSED_VALUE),
+                                   "src_value_source": "Douglas Property_Values_Data"})
+    # Arapahoe CAMA Market_Val is not the total actual value (median about 30% of the composite total), so
+    # Arapahoe uses the composite apprValTot.
+    b = pd.read_csv(rd / "boulder_Values.csv", dtype=str)
+    b = b[b.tax_yr.str.strip() == b.tax_yr.str.strip().min()]
+    b = b.assign(strap=b.strap.str.strip()).drop_duplicates("strap")
+    out["Boulder"] = pd.DataFrame({"key": b.strap, "src_actual_value": pos(b.totalActualVal),
+                                   "src_assessed_value": pos(b.totalAssessedVal),
+                                   "src_value_source": "Boulder Values.csv tax year " + b.tax_yr.str.strip()})
+    for c, v in out.items():
+        out[c] = v.drop_duplicates("key")
+    return out
+
+
+def add_values(part: pd.DataFrame, vals: pd.DataFrame, key: str) -> pd.DataFrame:
+    return part.merge(vals.rename(columns={"key": key}), on=key, how="left")
+
+
 def load_composite(cfg: dict) -> pd.DataFrame:
     frames = []
     for c in cfg["counties"]:
@@ -73,6 +116,7 @@ def main() -> None:
     for c, n in comp.groupby("county").size().items():
         funnel[c]["composite_parcels"] = int(n)
 
+    vals = county_values(rd)
     parts = []
     # ---- Denver (parcel level, city layer)
     d = pd.read_parquet(rd / "denver_parcels.parquet")
@@ -83,6 +127,7 @@ def main() -> None:
         ["parcel_id", "OWNER_NAME", "OWNER_ADDRESS_LINE1", "OWNER_CITY", "OWNER_STATE", "OWNER_ZIP",
          "SITUS_ADDRESS_LINE1", "SALE_DATE", "SALE_PRICE"]], on="parcel_id", how="left")
     den["join_key"] = den.parcel_id
+    den = add_values(den, vals["Denver"], "parcel_id")
     parts.append(den)
 
     # ---- Adams (building level)
@@ -91,6 +136,7 @@ def main() -> None:
     ad = rollup(b, "parcel_id", "Adams")
     ad["account"] = ad.parcel_id.map(a.drop_duplicates("parcelnb").set_index("parcelnb").accountno)
     ad["join_key"] = ad.parcel_id
+    ad = add_values(ad, vals["Adams"], "parcel_id")
     parts.append(ad)
 
     # ---- Douglas (building level, keyed by account)
@@ -100,6 +146,7 @@ def main() -> None:
                       "units": num(a.NO_OF_UNIT).where(lambda u: u > 0)})
     dg = rollup(b, "account", "Douglas")
     dg["join_key"] = dg.account
+    dg = add_values(dg, vals["Douglas"], "account")
     parts.append(dg)
 
     # ---- Arapahoe (parcel level, primary building)
@@ -126,6 +173,7 @@ def main() -> None:
         "county_units": num(j["Total # of Units"]),
         "bldg_types": j["Impr Type"].astype(str),
         "jeff_pin": j.PIN.astype("int64").astype(str),
+        "jeff_actual_value": pos(j["Total Actual Value"]),
     })
     jf["year_built_wtd"] = jf.year_built_oldest
     jf["county"] = "Jefferson"
@@ -147,6 +195,7 @@ def main() -> None:
     ap = pd.read_csv(rd / "boulder_Account_Parcels.csv", dtype=str)
     bo["parcel_id"] = bo.account.map(ap.drop_duplicates("strap").set_index("strap").Parcelno)
     bo["join_key"] = bo.account
+    bo = add_values(bo, vals["Boulder"], "account")
     parts.append(bo)
 
     # ---- Broomfield (building rows)
@@ -186,6 +235,21 @@ def main() -> None:
     for dst, src in [("owner", "OWNER_NAME"), ("ownerAdd", "OWNER_ADDRESS_LINE1"), ("ownAddCty", "OWNER_CITY"),
                      ("ownAddStt", "OWNER_STATE"), ("ownAddZip", "OWNER_ZIP"), ("situsAdd", "SITUS_ADDRESS_LINE1")]:
         df.loc[den_m, dst] = df.loc[den_m, src].where(df.loc[den_m, src].notna(), df.loc[den_m, dst])
+
+    # ---- assessor values (county source when newer than the composite, else composite apprValTot)
+    comp_val = pos(df.apprValTot)
+    df["actual_value_composite"] = comp_val
+    use_src = df.src_actual_value.notna()
+    df["actual_value"] = df.src_actual_value.where(use_src, comp_val)
+    df["actual_value_source"] = np.where(use_src, df.src_value_source,
+                                         np.where(comp_val.notna(), "composite apprValTot", None))
+    jeff_fill = (df.county == "Jefferson") & df.actual_value.isna() & df.jeff_actual_value.notna()
+    df.loc[jeff_fill, "actual_value"] = df.loc[jeff_fill, "jeff_actual_value"]
+    df.loc[jeff_fill, "actual_value_source"] = "Jefferson 2025 reappraisal sheet"
+    df["assessed_value"] = df.src_assessed_value
+    df["assessed_value_source"] = np.where(df.assessed_value.notna(), df.src_value_source, None)
+    df = df.drop(columns=["src_actual_value", "src_assessed_value", "src_value_source", "jeff_actual_value",
+                          "apprValTot"])
 
     # ---- size filter
     fcfg = cfg["filter"]

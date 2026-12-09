@@ -18,11 +18,45 @@ ARAP_CAMA = "https://gis.arapahoegov.com/arcgis/rest/services/CustomCAMA_WM/MapS
 JEFF_XLSX = "https://www.jeffco.us/DocumentCenter/View/51078/Commercial-Values-2025-Reappraisal-XLS"
 BOULDER = "https://assessor.boco.solutions/ASR_PublicDataFiles"
 BROOM_XLSX = "https://broomfield.org/DocumentCenter/View/39342/GIS-Commercial-Extract"
+ADAMS_VALUES = "https://services3.arcgis.com/4PNQOtAivErR7nbT/ArcGIS/rest/services/Property_Values/FeatureServer/0"
+DOUGLAS_VALUES = f"{DOUGLAS}/4"
 
 
 def save(df: pd.DataFrame, name: str) -> None:
     df.to_parquet(raw_dir() / f"{name}.parquet", index=False)
     log(STEP, f"{name}_rows", len(df))
+
+
+def by_accounts(layer: str, key: str, accounts, fields: str, chunk: int = 200) -> pd.DataFrame:
+    """Query a layer for a list of account numbers, in chunks."""
+    acc = sorted({str(a).strip() for a in accounts if pd.notna(a) and str(a).strip()})
+    rows = []
+    for i in range(0, len(acc), chunk):
+        rows += arcgis_query(layer, f"{key} IN ({sql_in(acc[i:i + chunk])})", fields, page=2000)
+    return pd.DataFrame(rows)
+
+
+def fetch_values(rd, it: dict) -> None:
+    """Assessor actual and assessed values, where the county publishes them (Arapahoe Market_Val and
+    Jefferson Total Actual Value already come with the building pulls; Broomfield's extract has none)."""
+    p = rd / "denver_values.parquet"
+    if not p.exists():
+        rows = arcgis_query(DENVER, f"D_CLASS_CN IN ({sql_in(it['Denver'])})",
+                            "SCHEDNUM,APPRAISED_TOTAL_VALUE,ASSESSED_TOTAL_VALUE_LOCAL,ASSESSED_TOTAL_VALUE_SCH",
+                            page=2000)
+        save(pd.DataFrame(rows), "denver_values")
+    p = rd / "adams_values.parquet"
+    if not p.exists():
+        a = pd.read_parquet(rd / "adams_improvements.parquet")
+        save(by_accounts(ADAMS_VALUES, "ACCOUNTNO", a.accountno,
+                         "ACCOUNTNO,PARCELNB,DATECHG,ACTTOTALVAL,ASDTOTALVAL,ALTASDTOTALVAL"), "adams_values")
+    p = rd / "douglas_values.parquet"
+    if not p.exists():
+        a = pd.read_parquet(rd / "douglas_improvements.parquet")
+        save(by_accounts(DOUGLAS_VALUES, "ACCOUNT_NO", a.ACCOUNT_NO,
+                         "ACCOUNT_NO,ValueKey,ACTUAL_VALUE,ASSESSED_VALUE,VALUATION_TYPE_CODE,etl_write_date"),
+             "douglas_values")
+    download(f"{BOULDER}/Values.csv", rd / "boulder_Values.csv")
 
 
 def main() -> None:
@@ -68,6 +102,7 @@ def main() -> None:
     for f in ["Buildings", "Account_Parcels", "Owner_Address", "Sales"]:
         download(f"{BOULDER}/{f}.csv", rd / f"boulder_{f}.csv")
     log(STEP, "downloads_ok", "jefferson, broomfield, boulder x4")
+    fetch_values(rd, it)
 
 
 if __name__ == "__main__":

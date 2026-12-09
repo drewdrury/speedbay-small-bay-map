@@ -1,0 +1,51 @@
+{
+ "Denver": {
+  "composite_parcels": 240257,
+  "industrial_type_parcels": 2526,
+  "matched_to_composite": 2518,
+  "sf_ge_min": 964,
+  "sf_ge_min_in_composite": 961
+ },
+ "Jefferson": {
+  "composite_parcels": 258817,
+  "industrial_type_parcels": 1822,
+  "matched_to_composite": 1816,
+  "sf_ge_min": 294,
+  "sf_ge_min_in_composite": 290
+ },
+ "Arapahoe": {
+  "composite_parcels": 231438,
+  "industrial_type_parcels": 1052,
+  "matched_to_composite": 1044,
+  "sf_ge_min": 342,
+  "sf_ge_min_in_composite": 341
+ },
+ "Adams": {
+  "composite_parcels": 188475,
+  "industrial_type_parcels": 1704,
+  "matched_to_composite": 1700,
+  "sf_ge_min": 797,
+  "sf_ge_min_in_composite": 796
+ },
+ "Douglas": {
+  "composite_parcels": 164818,
+  "industrial_type_parcels": 591,
+  "matched_to_composite": 586,
+  "sf_ge_min": 118,
+  "sf_ge_min_in_composite": 118
+ },
+ "Broomfield": {
+  "composite_parcels": 27476,
+  "industrial_type_parcels": 147,
+  "matched_to_composite": 146,
+  "sf_ge_min": 73,
+  "sf_ge_min_in_composite": 72
+ },
+ "Boulder": {
+  "composite_parcels": 144551,
+  "industrial_type_parcels": 1268,
+  "matched_to_composite": 1049,
+  "sf_ge_min": 353,
+  "sf_ge_min_in_composite": 351
+ }
+}

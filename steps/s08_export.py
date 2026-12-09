@@ -25,6 +25,7 @@ COLS = ["county", "parcel_id", "account", "situs", "situs_city", "landUseDsc", "
         "owner_name", "owner_name2", "owner_class", "institution_name", "mail_street", "mail_city", "mail_state",
         "mail_zip", "out_of_state", "group_key", "group_name", "group_member_names", "sos_link_reason", "alias_evidence",
         "owner_qualifying_parcels", "owner_qualifying_buildings", "owner_qualifying_sf",
+        "actual_value", "actual_value_source", "actual_value_composite", "assessed_value", "assessed_value_source",
         "hold_start_date", "hold_start_price", "hold_start_source", "hold_source", "hold_unknown", "sos_formed_date", "hold_start_note", "last_transfer_date",
         "last_transfer_price", "sale_records", "years_held", "pts_years_held", "pts_building_sf", "pts_owner_type",
         "pts_older_building", "pts_out_of_state", "pts_multi_building", "fit_score", "owner_fit_score", "tier",
@@ -43,6 +44,9 @@ def owner_rollup(t: pd.DataFrame) -> pd.DataFrame:
         "buildings": g.bldg_count.sum(),
         "parcels": g.size(),
         "total_sf": g.bldg_sf.sum(),
+        "owner_actual_value": g.actual_value.sum(min_count=1),
+        "owner_assessed_value": g.assessed_value.sum(min_count=1),
+        "parcels_with_actual_value": g.actual_value.count(),
         "top_tier_parcels": g.top_tier.sum(),
         "hold_unknown_watch_parcels": g.hold_unknown_watch.sum(),
         "max_years_held": g.years_held.max(),
@@ -153,6 +157,24 @@ def main() -> None:
         parcels=("parcel_id", "size"), sf=("bldg_sf", "sum"), evidence=("corporate_user_evidence", "first"))
     sb = pd.read_csv(interim_dir() / "speed_bay_known_parcels.csv") if (interim_dir() / "speed_bay_known_parcels.csv").exists() else pd.DataFrame()
 
+    def value_block(x):
+        return {"parcels": len(x), "with_actual_value": int(x.actual_value.notna().sum()),
+                "actual_value_coverage": round(float(x.actual_value.notna().mean()), 4) if len(x) else None,
+                "total_actual_value": int(x.actual_value.sum()),
+                "with_assessed_value": int(x.assessed_value.notna().sum()),
+                "total_assessed_value": int(x.assessed_value.sum())}
+
+    assessor_values = {
+        "note": "actual_value is the county's own total actual value where that source is newer than the statewide "
+                "composite, else the composite apprValTot. assessed_value only where the county publishes it "
+                "(Denver, Adams, Douglas, Boulder); never computed. Totals cover parcels with a value.",
+        "targets": value_block(t),
+        "targets_by_county": {c: value_block(t[t.county == c]) for c in sorted(df.county.unique())},
+        "top_tier": value_block(df[df.top_tier]),
+        "call_first": value_block(df[df.call_first]),
+        "actual_value_source_counts_targets": t.actual_value_source.fillna("none").value_counts().to_dict(),
+    }
+
     def tier_block(m):
         x = df[m]
         return {"buildings": int(x.bldg_count.sum()), "parcels": len(x), "owners": int(x.group_key.nunique()),
@@ -182,6 +204,7 @@ def main() -> None:
                    "review_flag_targets": int((t.review_flag != "").sum()),
                    "hold_start_unknown_targets": int(t.hold_start_date.isna().sum())},
         "hold_unknown_hint": hold_hint,
+        "assessor_values": assessor_values,
         "corporate_users": cu.sort_values("sf", ascending=False).reset_index().to_dict("records"),
         "score_distribution_targets": {f"{b}-{b + 9}": int(((t.fit_score >= b) & (t.fit_score <= b + 9)).sum())
                                        for b in range(0, 100, 10)},
